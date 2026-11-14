@@ -54,6 +54,17 @@ Register-ScheduledTask -TaskName "SuwaneeGamersFreeAgentPort" -Action $freeActio
   -Description "On-demand, elevated: kills a stale Myra worker holding port 8081 (triggered by the voice watchdog)." | Out-Null
 Write-Host "Registered 'SuwaneeGamersFreeAgentPort'." -ForegroundColor Green
 
+# On-demand ELEVATED helper that stops livekit-server so the stack task relaunches it
+# with fresh interface IPs after this PC's DHCP address changes.
+$lkScript = "C:\Users\Larry McHale\Desktop\suwaneegamers-poc\scripts\restart-livekit-elevated.ps1"
+if (-not (Test-Path $lkScript)) { throw "Helper script not found: $lkScript" }
+$lkAction = New-ScheduledTaskAction -Execute "powershell.exe" `
+  -Argument "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$lkScript`""
+Register-ScheduledTask -TaskName "SuwaneeGamersRestartLiveKit" -Action $lkAction `
+  -Principal $freePrincipal -Settings $freeSettings -Force `
+  -Description "On-demand, elevated: stops livekit-server after a LAN IP change (triggered by the voice watchdog)." | Out-Null
+Write-Host "Registered 'SuwaneeGamersRestartLiveKit'." -ForegroundColor Green
+
 Start-ScheduledTask -TaskName $taskName
 Start-Sleep -Seconds 3
 Write-Host "Registered and started '$taskName'." -ForegroundColor Green

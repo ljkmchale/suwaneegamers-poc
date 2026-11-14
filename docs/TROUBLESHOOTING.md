@@ -50,6 +50,22 @@ Logs for the voice stack live in `%LOCALAPPDATA%\SuwaneeGamers\logs`
   `livekit.err.log`.
 - Don't start the worker from an elevated shell; that is how the stale one arises.
 
+### Same error, worker registered, ICE fails for a client on the LAN
+- **Cause (seen 2026-11-14):** the PC's DHCP address changed (192.168.4.25 ->
+  .104) while `livekit-server` was running. LiveKit reads interface IPs at start,
+  so it kept advertising the old LAN IP and offered only the public IP, which a
+  LAN client cannot reach (eero does not hairpin). `livekit.err.log` shows
+  `ICE candidate pair stats` all `failed`, `requestsReceived: 0`.
+- **Check:** compare `ipconfig` with the `192.168.4.x:7882` host candidates in the
+  failed session's stats.
+- **Fix:** restart `livekit-server` (elevated kill, then `Start-ScheduledTask
+  SuwaneeGamersVoiceStack`). Durable fix: DHCP reservation for this PC in eero.
+- **Auto-heal:** the watchdog stores the PC's LAN IPv4 set; on a change it logs
+  `lan_ip_changed` and, if `livekit-server` started before that, stops it
+  (`livekit_stopped_for_ip_change`; elevated helper task
+  `SuwaneeGamersRestartLiveKit` if a plain kill is denied) and relaunches via the
+  stack task. `lan_ip_stale_unresolved` = helper task missing, rerun the installer.
+
 ### Voice only works on the LAN
 - Three `livekit.yaml` faults, not port forwarding: `skip_external_ip_validation`
   (the router cannot hairpin), `stun_servers` (a TURN-only list leaves CGNAT

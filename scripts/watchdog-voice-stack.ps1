@@ -52,13 +52,42 @@ function Test-Port([int]$port) {
 # ---- load persisted state ----
 $lastRestart = $null
 $hungCount = 0
+$lanIpsPrev = $null
+$lanChangedAt = $null
 if (Test-Path $statePath) {
   try {
     $s = Get-Content -LiteralPath $statePath -Raw | ConvertFrom-Json
     if ($s.lastRestart) { $lastRestart = [datetime]$s.lastRestart }
     if ($s.hungCount)   { $hungCount = [int]$s.hungCount }
+    if ($s.lanIps)      { $lanIpsPrev = [string]$s.lanIps }
+    if ($s.lanChangedAt) { $lanChangedAt = [datetime]$s.lanChangedAt }
   } catch { }
 }
+
+# ---- LAN address drift ----
+# LiveKit reads this PC's interface IPs ONCE at startup. If DHCP hands the PC a new
+# LAN address afterwards, LiveKit keeps advertising the old one and offers LAN
+# clients only the public IP, which the router cannot hairpin -- ICE fails for every
+# client on the LAN ("could not establish pc connection") while the process looks
+# healthy. So: remember the LAN IP set, note when it changes, and restart LiveKit if
+# it started BEFORE that change.
+$lanIps = (
+  Get-NetIPAddress -AddressFamily IPv4 -ErrorAction SilentlyContinue |
+    Where-Object {
+      $_.IPAddress -notlike "169.254.*" -and $_.IPAddress -ne "127.0.0.1" -and
+      $_.InterfaceAlias -notmatch "vEthernet|Loopback|WSL|Docker|VMware|VirtualBox|Hyper-V"
+    } | ForEach-Object { $_.IPAddress } | Sort-Object
+) -join ","
+if ($lanIps -and $lanIpsPrev -and ($lanIps -ne $lanIpsPrev)) {
+  $lanChangedAt = Get-Date
+  Write-Log "WARN" @{ event = "lan_ip_changed"; from = $lanIpsPrev; to = $lanIps }
+}
+# Only trust a non-empty reading (an interface blip must not look like a change).
+if (-not $lanIps) { $lanIps = $lanIpsPrev }
+
+$lkProc = Get-CimInstance Win32_Process -Filter "Name='livekit-server.exe'" -ErrorAction SilentlyContinue | Select-Object -First 1
+$lkStarted = if ($lkProc -and $lkProc.CreationDate) { [datetime]$lkProc.CreationDate } else { $null }
+$lanStale = [bool]($lanChangedAt -and $lkStarted -and ($lkStarted -lt $lanChangedAt))
 
 # ---- health checks ----
 $livekit  = Test-Port 7880
@@ -115,8 +144,10 @@ if ($hung) { $hungCount = $hungCount + 1 } else { $hungCount = 0 }
 
 $anyDown = (-not $livekit) -or (-not $speaches) -or (-not $parakeet) -or (-not $workerAlive)
 $forceHung = $hung -and ($hungCount -ge $hungThreshold)
-$needRecovery = $anyDown -or $forceHung -or $portConflict
+$needRecovery = $anyDown -or $forceHung -or $portConflict -or $lanStale
 $status.portConflict = $portConflict
+$status.lanStale = $lanStale
+$status.lanIps = $lanIps
 
 $now = Get-Date
 $inCooldown = $lastRestart -and (($now - $lastRestart).TotalSeconds -lt $restartCooldownSec)
@@ -136,6 +167,38 @@ else {
   if (-not $workerAlive) { $down += "worker" }
   if ($forceHung) { $down += "worker-hung" }
   if ($portConflict) { $down += "port-8081-conflict" }
+  if ($lanStale) { $down += "livekit-stale-lan-ip" }
+
+  # LiveKit is running but advertising a stale LAN address: stop it so the stack
+  # task relaunches it with the current interfaces. Plain kill first, then the
+  # elevated helper (livekit-server may be elevated).
+  if ($lanStale -and $lkProc) {
+    $stopped = $false
+    try {
+      Stop-Process -Id $lkProc.ProcessId -Force -ErrorAction Stop
+      $stopped = $true
+      Write-Log "WARN" @{ event = "livekit_stopped_for_ip_change"; pid = $lkProc.ProcessId; lanIps = $lanIps }
+    } catch {
+      $lkTask = "SuwaneeGamersRestartLiveKit"
+      if (Get-ScheduledTask -TaskName $lkTask -ErrorAction SilentlyContinue) {
+        try {
+          Start-ScheduledTask -TaskName $lkTask -ErrorAction Stop
+          Write-Log "WARN" @{ event = "restart_livekit_task_started"; task = $lkTask }
+          $stopped = $true
+        } catch {
+          Write-Log "ERROR" @{ event = "restart_livekit_task_failed"; error = $_.Exception.Message }
+        }
+      } else {
+        Write-Log "ERROR" @{ event = "lan_ip_stale_unresolved";
+          hint = "Run scripts\install-voice-watchdog.ps1 elevated to register $lkTask, or restart livekit-server from an elevated shell." }
+      }
+    }
+    if ($stopped) {
+      for ($i = 0; $i -lt 10 -and (Get-Process -Name "livekit-server" -ErrorAction SilentlyContinue); $i++) { Start-Sleep -Seconds 1 }
+      # Fresh start time now post-dates the change; clear the flag so it doesn't loop.
+      $lanChangedAt = $null
+    }
+  }
 
   # Free the port BEFORE relaunching, or the new worker dies on bind. Try a plain
   # kill first (works when the holder is ours); if access is denied the holder is
@@ -202,5 +265,7 @@ else {
 $out = @{
   lastRestart = if ($lastRestart) { $lastRestart.ToString("o") } else { $null }
   hungCount   = $hungCount
+  lanIps      = $lanIps
+  lanChangedAt = if ($lanChangedAt) { $lanChangedAt.ToString("o") } else { $null }
 }
 ($out | ConvertTo-Json -Compress) | Set-Content -LiteralPath $statePath -Encoding utf8
