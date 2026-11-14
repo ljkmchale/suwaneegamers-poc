@@ -30,6 +30,26 @@ Logs for the voice stack live in `%LOCALAPPDATA%\SuwaneeGamers\logs`
 - **Fix:** metadata is gzipped in the token route and inflated in `agent.py`.
   Do not add large data to it; have the agent fetch big context itself.
 
+### "could not establish pc connection" with LiveKit and the network healthy
+- **Cause (seen 2026-11-14):** a stale *elevated* worker held port 8081, so every
+  new worker died with `OSError 10048` and none registered. LiveKit logs
+  `not dispatching agent job since no worker is available`; the watchdog logs
+  `workerRegistered:false` / `recovery_result workerBack:false` every 2 min.
+- **Check:** `agent.log` for `worker failed ... 10048`; `netstat -ano | findstr :8081`.
+- **Auto-heal (added 2026-11-14):** the watchdog now checks the 8081 *listener*
+  by port (an elevated process's command line is unreadable, which is why the
+  old pid-by-cmdline check called it "worker down"). It tries a plain kill, then
+  starts the elevated on-demand task `SuwaneeGamersFreeAgentPort`
+  (`scripts\free-voice-agent-port.ps1`, only kills a python Myra worker), then
+  relaunches. Events in `watchdog.log`: `killed_port_holder`,
+  `port_holder_needs_elevation`, `free_port_task_started`,
+  `port_conflict_unresolved` (helper task missing -> rerun the installer),
+  `port_held_by_unknown_process` (not ours; helper refuses to kill it).
+- **Manual fix:** elevated `Stop-Process -Id <pid> -Force` on the 8081 owner,
+  then `scripts\restart-voice-agent.ps1`. Confirm `worker registered` in
+  `livekit.err.log`.
+- Don't start the worker from an elevated shell; that is how the stale one arises.
+
 ### Voice only works on the LAN
 - Three `livekit.yaml` faults, not port forwarding: `skip_external_ip_validation`
   (the router cannot hairpin), `stun_servers` (a TURN-only list leaves CGNAT

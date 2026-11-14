@@ -38,6 +38,22 @@ Register-ScheduledTask -TaskName $taskName -Action $action -Trigger $tLogon, $tR
   -Principal $principal -Settings $settings -Force `
   -Description "Self-healing watchdog for the Myra voice stack. Every 2 min checks LiveKit, Speaches, Parakeet, and the agent worker process; if any is down (or the worker is hung/unregistered) it triggers the idempotent SuwaneeGamersVoiceStack task to relaunch only what is missing. Logs to %LOCALAPPDATA%\SuwaneeGamers\logs\watchdog.log." | Out-Null
 
+# On-demand ELEVATED helper that frees port 8081 when a stale worker started from
+# an elevated shell holds it. No triggers: the user-level watchdog starts it with
+# Start-ScheduledTask (no UAC prompt, since the task is pre-registered here). It
+# only ever kills a python process whose command line is the Myra worker.
+$freeScript = "C:\Users\Larry McHale\Desktop\suwaneegamers-poc\scripts\free-voice-agent-port.ps1"
+if (-not (Test-Path $freeScript)) { throw "Helper script not found: $freeScript" }
+$freeAction = New-ScheduledTaskAction -Execute "powershell.exe" `
+  -Argument "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$freeScript`""
+$freePrincipal = New-ScheduledTaskPrincipal -UserId "Larry McHale" -LogonType Interactive -RunLevel Highest
+$freeSettings = New-ScheduledTaskSettingsSet -MultipleInstances IgnoreNew `
+  -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit (New-TimeSpan -Minutes 2)
+Register-ScheduledTask -TaskName "SuwaneeGamersFreeAgentPort" -Action $freeAction `
+  -Principal $freePrincipal -Settings $freeSettings -Force `
+  -Description "On-demand, elevated: kills a stale Myra worker holding port 8081 (triggered by the voice watchdog)." | Out-Null
+Write-Host "Registered 'SuwaneeGamersFreeAgentPort'." -ForegroundColor Green
+
 Start-ScheduledTask -TaskName $taskName
 Start-Sleep -Seconds 3
 Write-Host "Registered and started '$taskName'." -ForegroundColor Green

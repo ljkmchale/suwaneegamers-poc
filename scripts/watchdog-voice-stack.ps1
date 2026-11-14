@@ -87,6 +87,20 @@ if ($workerAlive) {
   $workerRegistered = [bool]$conn
 }
 
+# Port conflict: the worker's HTTP server binds 8081. A stale worker started from
+# an ELEVATED shell holds that port but has an unreadable command line, so the
+# schedule_agent match above misses it ("worker down"), every relaunch then dies
+# with WinError 10048, and the stack looks permanently dead. Detect the holder by
+# port instead of by command line.
+$agentPort = 8081
+$stalePortPids = @(
+  Get-NetTCPConnection -State Listen -LocalPort $agentPort -ErrorAction SilentlyContinue |
+    Select-Object -ExpandProperty OwningProcess -Unique |
+    Where-Object { $_ -and ($workerPids -notcontains $_) }
+)
+$portConflict = $stalePortPids.Count -gt 0
+$freeTask = "SuwaneeGamersFreeAgentPort"
+
 $status = @{
   livekit          = $livekit
   speaches         = $speaches
@@ -101,7 +115,8 @@ if ($hung) { $hungCount = $hungCount + 1 } else { $hungCount = 0 }
 
 $anyDown = (-not $livekit) -or (-not $speaches) -or (-not $parakeet) -or (-not $workerAlive)
 $forceHung = $hung -and ($hungCount -ge $hungThreshold)
-$needRecovery = $anyDown -or $forceHung
+$needRecovery = $anyDown -or $forceHung -or $portConflict
+$status.portConflict = $portConflict
 
 $now = Get-Date
 $inCooldown = $lastRestart -and (($now - $lastRestart).TotalSeconds -lt $restartCooldownSec)
@@ -120,6 +135,40 @@ else {
   if (-not $parakeet) { $down += "parakeet" }
   if (-not $workerAlive) { $down += "worker" }
   if ($forceHung) { $down += "worker-hung" }
+  if ($portConflict) { $down += "port-8081-conflict" }
+
+  # Free the port BEFORE relaunching, or the new worker dies on bind. Try a plain
+  # kill first (works when the holder is ours); if access is denied the holder is
+  # elevated, so hand off to the on-demand elevated helper task.
+  if ($portConflict) {
+    $needElevated = $false
+    foreach ($stalePid in $stalePortPids) {
+      try {
+        Stop-Process -Id $stalePid -Force -ErrorAction Stop
+        Write-Log "WARN" @{ event = "killed_port_holder"; port = $agentPort; pid = $stalePid }
+      } catch {
+        $needElevated = $true
+        Write-Log "WARN" @{ event = "port_holder_needs_elevation"; port = $agentPort; pid = $stalePid; error = $_.Exception.Message }
+      }
+    }
+    if ($needElevated) {
+      if (Get-ScheduledTask -TaskName $freeTask -ErrorAction SilentlyContinue) {
+        try {
+          Start-ScheduledTask -TaskName $freeTask -ErrorAction Stop
+          Write-Log "WARN" @{ event = "free_port_task_started"; task = $freeTask }
+          # Wait for the elevated helper to release the port.
+          for ($i = 0; $i -lt 10 -and (Get-NetTCPConnection -State Listen -LocalPort $agentPort -ErrorAction SilentlyContinue); $i++) {
+            Start-Sleep -Seconds 1
+          }
+        } catch {
+          Write-Log "ERROR" @{ event = "free_port_task_failed"; error = $_.Exception.Message }
+        }
+      } else {
+        Write-Log "ERROR" @{ event = "port_conflict_unresolved"; port = $agentPort; pids = ($stalePortPids -join ",");
+          hint = "Run scripts\install-voice-watchdog.ps1 elevated to register $freeTask, or kill the PID from an elevated shell." }
+      }
+    }
+  }
 
   # A hung worker won't be relaunched by the idempotent stack script (the processes
   # still exist), so kill all of ours first, then let the stack restart bring it back.
