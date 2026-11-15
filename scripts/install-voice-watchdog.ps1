@@ -17,8 +17,13 @@ $taskName = "SuwaneeGamersVoiceWatchdog"
 $script   = "C:\Users\Larry McHale\Desktop\suwaneegamers-poc\scripts\watchdog-voice-stack.ps1"
 if (-not (Test-Path $script)) { throw "Watchdog script not found: $script" }
 
-$action = New-ScheduledTaskAction -Execute "powershell.exe" `
-  -Argument "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$script`""
+# Launch through wscript + run-watchdog-hidden.vbs, NOT powershell.exe directly.
+# powershell.exe is a console-subsystem app: even with -WindowStyle Hidden, a
+# conhost window flashes on the desktop every 2-minute tick. wscript.exe is a GUI
+# host, so nothing flashes. Do not "simplify" this back to powershell.exe.
+$vbs = Join-Path (Split-Path -Parent $script) "run-watchdog-hidden.vbs"
+if (-not (Test-Path $vbs)) { throw "Hidden launcher not found: $vbs" }
+$action = New-ScheduledTaskAction -Execute "wscript.exe" -Argument "`"$vbs`""
 
 # Runs as the interactive user (the voice stack needs Larry's session + GPU), no
 # elevation, only while logged on -- matching SuwaneeGamersVoiceStack.
