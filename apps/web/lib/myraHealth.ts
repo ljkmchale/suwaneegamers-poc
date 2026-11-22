@@ -281,7 +281,12 @@ export function listHealthIncidents(limit = 100): IncidentRecord[] {
 export function calculateOverall(results: DiagnosticResult[]): HealthState {
   if (!results.length || results.every((r) => r.status === "unknown")) return "unknown";
   if (results.some((r) => r.status === "unavailable" && healthRegistry.find((c) => c.id === r.service)?.critical)) return "unavailable";
-  if (results.some((r) => r.status !== "healthy")) return "degraded";
+  // "unknown" means a check had no data (e.g. no voice turn has reported plan
+  // usage lately), not that anything is wrong. Only a critical check we could not
+  // verify may degrade the overall state; otherwise Myra reports "degraded" with
+  // nothing to name.
+  const isCritical = (service: string) => healthRegistry.find((c) => c.id === service)?.critical;
+  if (results.some((r) => r.status === "degraded" || r.status === "unavailable" || (r.status === "unknown" && isCritical(r.service)))) return "degraded";
   return "healthy";
 }
 

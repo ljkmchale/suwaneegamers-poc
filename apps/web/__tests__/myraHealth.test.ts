@@ -43,6 +43,12 @@ describe("Myra health aggregation", () => {
     expect(calculateOverall(diagnostics)).toBe("degraded");
     expect(conversationalSummary("degraded", diagnostics)).toContain("capability is limited");
   });
+  it("does not call a no-data reading from a noncritical check degraded", () => {
+    expect(calculateOverall([result("database", "healthy"), result("claude_plan", "unknown")])).toBe("healthy");
+  });
+  it("still degrades when a critical check cannot be verified", () => {
+    expect(calculateOverall([result("database", "unknown"), result("speaches", "healthy")])).toBe("degraded");
+  });
   it("does not claim health without evidence", () => {
     expect(calculateOverall([])).toBe("unknown");
     expect(conversationalSummary("unknown", [])).toContain("could not verify");

@@ -105,6 +105,15 @@ Claude Code CLI through the Agent SDK, using the owner's subscription.
 - Auth failures (401) put the subscription on a short cooldown and the API key
   serves. Fix by running `claude setup-token` again and updating both files.
 
+### Myra says "part of my system is degraded" but names nothing
+- Cause (fixed 2026-11-22): `claude_plan` reports `unknown` when no voice turn has
+  logged plan usage in the last 20 minutes, and `calculateOverall` used to count any
+  non-healthy result, `unknown` included, as degraded. The summary then had no impact
+  text to read out. Check with `GET http://127.0.0.1:4652/api/myra/health/summary`:
+  if `issues` holds only `status: "unknown"` entries and `capabilities` are all true,
+  nothing is broken. Only `degraded`/`unavailable` (or an unverifiable critical check)
+  now degrade the overall state.
+
 ### Retreat to the API key
 - Set `LLM_AUTH=api` in `.env.local` (root and `apps/web/`), restart the worker
   and the website. Remove it to return to the subscription.
