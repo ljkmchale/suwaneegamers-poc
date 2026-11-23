@@ -3618,6 +3618,30 @@
           },
           "sourceKey": "heroes-of-emberstran:session-37",
           "sourceHash": "4612a841f5b75281edb2047dc10de517bb6db6bff570c0921e98477cbf0c410e",
+          "current": false
+        },
+        {
+          "id": "auto-heroes-of-emberstran-session-38",
+          "locationId": "padstow",
+          "location": "Padstow",
+          "x": 58.2,
+          "y": 32.4,
+          "session": "Session 38",
+          "title": "Circle of Whispers",
+          "summary": "They stopped in Padstow to learn what the town knew of the blight and whether the road south still led toward Talonwood. At the Heavy Loaf a dying woodsman named Harl Finn brought them torn pages of the Circle of Whispers, and after Zymve drew the blight from his body into the marrowstone, Aurelius spoke with the dead and learned he had been attacked by a black tree. Ainslie’s sending placed the circle with the old Woodbound Order in Whistgrove, so the company rode south, found the air wrong at Stoneward Bank, and sent an invisible Ky’tha through the circle to scout.…",
+          "impact": {
+            "type": "battle",
+            "title": "Conflict reshaped Padstow",
+            "description": "At the Heavy Loaf a dying woodsman named Harl Finn brought them torn pages of the Circle of Whispers, and after Zymve drew the blight from his body into the marrowstone, Aurelius spoke with the dead and learned he had been attacked by a black tree."
+          },
+          "automatic": true,
+          "confidence": 1,
+          "route": {
+            "mode": "local",
+            "points": []
+          },
+          "sourceKey": "heroes-of-emberstran:session-38",
+          "sourceHash": "8fcffe92c7ebd57c5c360ba3a56185eb49bd7b9cfcf8550b3071ad77ec4bb82d",
           "current": true
         }
       ],
@@ -4485,10 +4509,10 @@
   ],
   "sync": {
     "mode": "automatic",
-    "lastGeneratedAt": "2026-11-22T15:50:08.520Z",
+    "lastGeneratedAt": "2026-11-23T15:50:46.225Z",
     "sessionSource": "content/suwaneegamers.db#session_summaries",
     "mapSource": "https://mapeditor.suwaneegamers.net/api/world-data",
-    "generatedStops": 137,
+    "generatedStops": 138,
     "routedSegments": 14,
     "impactLocations": 37
   },
@@ -5774,6 +5798,36 @@
       "crossCampaign": false
     },
     {
+      "id": "surface-padstow",
+      "locationId": "padstow",
+      "location": "Padstow",
+      "x": 58.2,
+      "y": 32.4,
+      "realm": "surface",
+      "campaignIds": [
+        "heroes-of-emberstran"
+      ],
+      "impacts": [
+        {
+          "campaignId": "heroes-of-emberstran",
+          "campaignName": "Heroes of Emberstran",
+          "session": "Session 37",
+          "title": "Arcane consequences at Padstow",
+          "type": "arcane",
+          "description": "At the House, Hap accepted membership in his father’s memory and took Meren’s plate, while Ogmund learned the Ascension Tree he had bonded to was injured and had been for a long time."
+        },
+        {
+          "campaignId": "heroes-of-emberstran",
+          "campaignName": "Heroes of Emberstran",
+          "session": "Session 38",
+          "title": "Conflict reshaped Padstow",
+          "type": "battle",
+          "description": "At the Heavy Loaf a dying woodsman named Harl Finn brought them torn pages of the Circle of Whispers, and after Zymve drew the blight from his body into the marrowstone, Aurelius spoke with the dead and learned he had been attacked by a black tree."
+        }
+      ],
+      "crossCampaign": false
+    },
+    {
       "id": "surface-southern-arch",
       "locationId": "southern-arch",
       "location": "Southern Arch",
@@ -5965,28 +6019,6 @@
           "title": "Khagdaruhl's balance shifted",
           "type": "political",
           "description": "Lucerion attuned to the Rimestone hoping to drive back a blizzard that had already started across the land, and then the group went to seal back the threat under the throne room."
-        }
-      ],
-      "crossCampaign": false
-    },
-    {
-      "id": "surface-padstow",
-      "locationId": "padstow",
-      "location": "Padstow",
-      "x": 58.2,
-      "y": 32.4,
-      "realm": "surface",
-      "campaignIds": [
-        "heroes-of-emberstran"
-      ],
-      "impacts": [
-        {
-          "campaignId": "heroes-of-emberstran",
-          "campaignName": "Heroes of Emberstran",
-          "session": "Session 37",
-          "title": "Arcane consequences at Padstow",
-          "type": "arcane",
-          "description": "At the House, Hap accepted membership in his father’s memory and took Meren’s plate, while Ogmund learned the Ascension Tree he had bonded to was injured and had been for a long time."
         }
       ],
       "crossCampaign": false
