@@ -9,13 +9,13 @@
       "name": "Chip",
       "character": "Theron Bahndoso",
       "className": "Paladin",
-      "level": "26",
+      "level": "27",
       "race": "Human",
       "professions": "Mining / Blacksmithing",
       "image": "/media/images/wow-forever/characters/theron-bahndoso-armory-v1.webp",
       "armoryUrl": "https://worldofwarcraft.blizzard.com/en-us/forever/us/armory/character/theron-bahndoso",
-      "specialization": "Protection (17 pts)",
-      "professionRanks": "Mining 131 / 150\nBlacksmithing 133 / 150\nCooking 149 / 225\nFishing 132 / 150\nFirst Aid 100 / 150"
+      "specialization": "Protection (18 pts)",
+      "professionRanks": "Mining 140 / 150\nBlacksmithing 133 / 150\nCooking 149 / 225\nFishing 137 / 225\nFirst Aid 104 / 150"
     },
     {
       "name": "Lesley",
@@ -25,7 +25,7 @@
       "armoryUrl": "https://worldofwarcraft.blizzard.com/en-us/forever/us/armory/character/gunnhilde-bronzebelly",
       "professions": "Leatherworking / Skinning",
       "race": "Dwarf",
-      "specialization": "Elemental Combat (16 pts) / Restoration (1 pts)",
+      "specialization": "Elemental Combat (16 pts) / Restoration (2 pts)",
       "professionRanks": "Leatherworking 111 / 150\nSkinning 175 / 225\nCooking 156 / 225\nFishing 136 / 225\nFirst Aid 100 / 150",
       "image": "/media/images/wow-forever/characters/gunnhilde-bronzebelly-armory-v1.webp"
     },
@@ -46,16 +46,16 @@
       "character": "Xikar Lionmaine",
       "className": "Hunter",
       "race": "Night Elf",
-      "level": "19",
+      "level": "22",
       "professions": "Leatherworking / Skinning",
-      "specialization": "Beast Mastery (9 pts) / Marksmanship (1 pts)",
-      "professionRanks": "Leatherworking 59 / 75\nSkinning 148 / 225\nCooking 109 / 150\nFishing 101 / 150\nFirst Aid 1 / 75",
+      "specialization": "Beast Mastery (9 pts) / Marksmanship (4 pts)",
+      "professionRanks": "Leatherworking 59 / 75\nSkinning 161 / 225\nCooking 127 / 150\nFishing 127 / 150\nFirst Aid 3 / 75",
       "armoryUrl": "https://worldofwarcraft.blizzard.com/en-us/forever/us/armory/character/xikar-lionmaine",
       "image": "/media/images/wow-forever/characters/xikar-lionmaine-armory-v1.webp",
       "pet": {
         "name": "Meriki",
         "family": "Cat",
-        "level": "18",
+        "level": "22",
         "image": "/media/images/wow-forever/characters/meriki-blizzard-v2.webp",
         "sourceUrl": "https://render.worldofwarcraft.com/forever-us/npcs/zoom/creature-display-954.jpg"
       }
@@ -101,13 +101,13 @@
           "name": "Chip",
           "character": "Theron Bahndoso",
           "className": "Paladin",
-          "level": "26",
+          "level": "27",
           "race": "Human",
           "professions": "Mining / Blacksmithing",
           "image": "/media/images/wow-forever/characters/theron-bahndoso-armory-v1.webp",
           "armoryUrl": "https://worldofwarcraft.blizzard.com/en-us/forever/us/armory/character/theron-bahndoso",
-          "specialization": "Protection (17 pts)",
-          "professionRanks": "Mining 131 / 150\nBlacksmithing 133 / 150\nCooking 149 / 225\nFishing 132 / 150\nFirst Aid 100 / 150"
+          "specialization": "Protection (18 pts)",
+          "professionRanks": "Mining 140 / 150\nBlacksmithing 133 / 150\nCooking 149 / 225\nFishing 137 / 225\nFirst Aid 104 / 150"
         },
         {
           "name": "Lesley",
@@ -118,7 +118,7 @@
           "armoryUrl": "https://worldofwarcraft.blizzard.com/en-us/forever/us/armory/character/gunnhilde-bronzebelly",
           "professions": "Leatherworking / Skinning",
           "gender": "Female",
-          "specialization": "Elemental Combat (16 pts) / Restoration (1 pts)",
+          "specialization": "Elemental Combat (16 pts) / Restoration (2 pts)",
           "professionRanks": "Leatherworking 111 / 150\nSkinning 175 / 225\nCooking 156 / 225\nFishing 136 / 225\nFirst Aid 100 / 150",
           "image": "/media/images/wow-forever/characters/gunnhilde-bronzebelly-armory-v1.webp"
         },
@@ -139,16 +139,16 @@
           "character": "Xikar Lionmaine",
           "className": "Hunter",
           "race": "Night Elf",
-          "level": "19",
+          "level": "22",
           "professions": "Leatherworking / Skinning",
-          "specialization": "Beast Mastery (9 pts) / Marksmanship (1 pts)",
-          "professionRanks": "Leatherworking 59 / 75\nSkinning 148 / 225\nCooking 109 / 150\nFishing 101 / 150\nFirst Aid 1 / 75",
+          "specialization": "Beast Mastery (9 pts) / Marksmanship (4 pts)",
+          "professionRanks": "Leatherworking 59 / 75\nSkinning 161 / 225\nCooking 127 / 150\nFishing 127 / 150\nFirst Aid 3 / 75",
           "armoryUrl": "https://worldofwarcraft.blizzard.com/en-us/forever/us/armory/character/xikar-lionmaine",
           "image": "/media/images/wow-forever/characters/xikar-lionmaine-armory-v1.webp",
           "pet": {
             "name": "Meriki",
             "family": "Cat",
-            "level": "18",
+            "level": "22",
             "image": "/media/images/wow-forever/characters/meriki-blizzard-v2.webp",
             "sourceUrl": "https://render.worldofwarcraft.com/forever-us/npcs/zoom/creature-display-954.jpg"
           }
@@ -182,8 +182,8 @@
           "professions": "Alchemy / Herbalism",
           "armoryUrl": "https://worldofwarcraft.blizzard.com/en-us/forever/us/armory/character/eve-everlast",
           "image": "/media/images/wow-forever/characters/eve-everlast-armory-v1.webp",
-          "specialization": "Restoration (16 pts)",
-          "professionRanks": "Alchemy 187 / 225\nHerbalism 196 / 225\nCooking 209 / 225\nFishing 225 / 225"
+          "specialization": "Restoration (17 pts)",
+          "professionRanks": "Alchemy 225 / 225\nHerbalism 199 / 225\nCooking 209 / 225\nFishing 225 / 225"
         }
       ],
       "nights": [],
@@ -212,7 +212,9 @@
             "nominatedBy": "390a0a45aadcfeb14b33989c"
           }
         ],
-        "votes": {}
+        "votes": {
+          "9565d8cf1dbd9e42bea14ae4": "f271d3b6-b7c7-4b77-bf4b-5828b2f87661"
+        }
       },
       "dungeonCompletions": {
         "hall-of-thanes": [
@@ -238,6 +240,12 @@
           "Larry",
           "Emma",
           "Evelyn"
+        ],
+        "shadowfang-keep": [
+          "character:cerenia shadethorn"
+        ],
+        "blackfathom-deeps": [
+          "character:cerenia shadethorn"
         ]
       }
     },
@@ -281,6 +289,20 @@
           "specialization": "Discipline (2 pts) / Shadow Magic (10 pts)",
           "professionRanks": "Tailoring 101 / 150\nEnchanting 103 / 150\nCooking 132 / 150\nFishing 150 / 225\nFirst Aid 81 / 150",
           "image": "/media/images/wow-forever/characters/mystee-thornwisp-armory-v1.webp"
+        },
+        {
+          "name": "Rochelle Rivengale",
+          "character": "Rochelle Rivengale",
+          "ownerName": "Evelyn",
+          "className": "Priest",
+          "level": "21",
+          "ownerProfileId": "9565d8cf1dbd9e42bea14ae4",
+          "armoryUrl": "https://worldofwarcraft.blizzard.com/en-us/forever/us/armory/character/rochelle-rivengale",
+          "race": "Human",
+          "specialization": "Discipline (2 pts) / Holy (10 pts)",
+          "professions": "Tailoring / Herbalism",
+          "professionRanks": "Tailoring 150 / 225\nHerbalism 70 / 75\nCooking 1 / 75",
+          "image": "/media/images/wow-forever/characters/rochelle-rivengale-armory-v1.webp"
         }
       ],
       "nights": [],
@@ -298,9 +320,9 @@
       "endsAt": "2026-11-17T08:00:00-08:00"
     },
     "armory": {
-      "checkedAt": "2026-11-23T12:04:17.200Z",
+      "checkedAt": "2026-11-24T11:58:56.071Z",
       "profilesPending": 0,
-      "lastVerifiedAt": "2026-11-23T12:04:17.200Z"
+      "lastVerifiedAt": "2026-11-24T11:58:56.071Z"
     }
   }
 }
