@@ -9,53 +9,53 @@
       "name": "Chip",
       "character": "Theron Bahndoso",
       "className": "Paladin",
-      "level": "29",
+      "level": "31",
       "race": "Human",
       "professions": "Mining / Blacksmithing",
-      "image": "/media/images/wow-forever/characters/theron-bahndoso-armory-ff5cbb11a7dab273.webp",
+      "image": "/media/images/wow-forever/characters/theron-bahndoso-armory-690029dcb6cfcef8.webp",
       "armoryUrl": "https://worldofwarcraft.blizzard.com/en-us/forever/us/armory/character/theron-bahndoso",
-      "specialization": "Protection (20 pts)",
-      "professionRanks": "Mining 141 / 225\nBlacksmithing 150 / 225\nCooking 149 / 225\nFishing 137 / 225\nFirst Aid 105 / 150"
+      "specialization": "Protection (22 pts)",
+      "professionRanks": "Mining 141 / 225\nBlacksmithing 150 / 225\nCooking 169 / 225\nFishing 181 / 225\nFirst Aid 105 / 150"
     },
     {
       "name": "Lesley",
       "character": "Gunnhilde Bronzebelly",
       "className": "Shaman",
-      "level": "29",
+      "level": "31",
       "armoryUrl": "https://worldofwarcraft.blizzard.com/en-us/forever/us/armory/character/gunnhilde-bronzebelly",
       "professions": "Leatherworking / Skinning",
       "race": "Dwarf",
-      "specialization": "Elemental Combat (17 pts) / Restoration (2 pts)",
-      "professionRanks": "Leatherworking 118 / 150\nSkinning 181 / 225\nCooking 179 / 225\nFishing 153 / 225\nFirst Aid 100 / 150",
+      "specialization": "Elemental Combat (20 pts) / Restoration (2 pts)",
+      "professionRanks": "Leatherworking 118 / 150\nSkinning 186 / 225\nCooking 179 / 225\nFishing 153 / 225\nFirst Aid 113 / 150",
       "image": "/media/images/wow-forever/characters/gunnhilde-bronzebelly-armory-698ff33cd76fb0c8.webp"
     },
     {
       "name": "Sean",
       "character": "Victoria Visconti",
       "className": "Warrior",
-      "level": "26",
+      "level": "29",
       "armoryUrl": "https://worldofwarcraft.blizzard.com/en-us/forever/us/armory/character/Victoria-Visconti",
       "professions": "Mining / Blacksmithing",
       "race": "Human",
-      "specialization": "Arms (17 pts)",
-      "professionRanks": "Mining 120 / 150\nBlacksmithing 99 / 150\nCooking 3 / 75\nFishing 1 / 75",
-      "image": "/media/images/wow-forever/characters/victoria-visconti-armory-e80f6699a674c6b6.webp"
+      "specialization": "Arms (17 pts) / Fury (3 pts)",
+      "professionRanks": "Mining 126 / 150\nBlacksmithing 99 / 150\nCooking 3 / 75\nFishing 1 / 75\nFirst Aid 47 / 75",
+      "image": "/media/images/wow-forever/characters/victoria-visconti-armory-24bf36f2fc2c26e6.webp"
     },
     {
       "name": "Larry",
       "character": "Xikar Lionmaine",
       "className": "Hunter",
       "race": "Night Elf",
-      "level": "25",
+      "level": "28",
       "professions": "Leatherworking / Skinning",
-      "specialization": "Beast Mastery (9 pts) / Marksmanship (7 pts)",
-      "professionRanks": "Leatherworking 75 / 150\nSkinning 186 / 225\nCooking 127 / 150\nFishing 150 / 150\nFirst Aid 3 / 75",
+      "specialization": "Beast Mastery (9 pts) / Marksmanship (10 pts)",
+      "professionRanks": "Leatherworking 86 / 150\nSkinning 192 / 225\nCooking 132 / 150\nFishing 150 / 150\nFirst Aid 3 / 75",
       "armoryUrl": "https://worldofwarcraft.blizzard.com/en-us/forever/us/armory/character/xikar-lionmaine",
-      "image": "/media/images/wow-forever/characters/xikar-lionmaine-armory-2969c9ff7ef05f16.webp",
+      "image": "/media/images/wow-forever/characters/xikar-lionmaine-armory-b56889e3c964cfa4.webp",
       "pet": {
         "name": "Meriki",
         "family": "Cat",
-        "level": "25",
+        "level": "27",
         "image": "/media/images/wow-forever/characters/meriki-blizzard-v2.webp",
         "sourceUrl": "https://render.worldofwarcraft.com/forever-us/npcs/zoom/creature-display-954.jpg"
       }
@@ -64,13 +64,13 @@
       "name": "Emma",
       "character": "Cerenia Shadethorn",
       "className": "Rogue",
-      "level": "28",
+      "level": "30",
       "race": "Night Elf",
       "professions": "Alchemy / Herbalism",
-      "image": "/media/images/wow-forever/characters/cerenia-shadethorn-armory-b4621a55e1547655.webp",
+      "image": "/media/images/wow-forever/characters/cerenia-shadethorn-armory-c1e5ca5c45511d8c.webp",
       "armoryUrl": "https://worldofwarcraft.blizzard.com/en-us/forever/us/armory/character/cerenia-shadethorn",
-      "specialization": "Assassination (2 pts) / Combat (2 pts) / Subtlety (15 pts)",
-      "professionRanks": "Alchemy 155 / 225\nHerbalism 156 / 225\nCooking 166 / 225\nFishing 154 / 225\nFirst Aid 150 / 150"
+      "specialization": "Assassination (2 pts) / Combat (2 pts) / Subtlety (17 pts)",
+      "professionRanks": "Alchemy 168 / 225\nHerbalism 163 / 225\nCooking 183 / 225\nFishing 165 / 225\nFirst Aid 153 / 225"
     },
     {
       "name": "Ty",
@@ -101,54 +101,54 @@
           "name": "Chip",
           "character": "Theron Bahndoso",
           "className": "Paladin",
-          "level": "29",
+          "level": "31",
           "race": "Human",
           "professions": "Mining / Blacksmithing",
-          "image": "/media/images/wow-forever/characters/theron-bahndoso-armory-ff5cbb11a7dab273.webp",
+          "image": "/media/images/wow-forever/characters/theron-bahndoso-armory-690029dcb6cfcef8.webp",
           "armoryUrl": "https://worldofwarcraft.blizzard.com/en-us/forever/us/armory/character/theron-bahndoso",
-          "specialization": "Protection (20 pts)",
-          "professionRanks": "Mining 141 / 225\nBlacksmithing 150 / 225\nCooking 149 / 225\nFishing 137 / 225\nFirst Aid 105 / 150"
+          "specialization": "Protection (22 pts)",
+          "professionRanks": "Mining 141 / 225\nBlacksmithing 150 / 225\nCooking 169 / 225\nFishing 181 / 225\nFirst Aid 105 / 150"
         },
         {
           "name": "Lesley",
           "character": "Gunnhilde Bronzebelly",
           "className": "Shaman",
-          "level": "29",
+          "level": "31",
           "race": "Dwarf",
           "armoryUrl": "https://worldofwarcraft.blizzard.com/en-us/forever/us/armory/character/gunnhilde-bronzebelly",
           "professions": "Leatherworking / Skinning",
           "gender": "Female",
-          "specialization": "Elemental Combat (17 pts) / Restoration (2 pts)",
-          "professionRanks": "Leatherworking 118 / 150\nSkinning 181 / 225\nCooking 179 / 225\nFishing 153 / 225\nFirst Aid 100 / 150",
+          "specialization": "Elemental Combat (20 pts) / Restoration (2 pts)",
+          "professionRanks": "Leatherworking 118 / 150\nSkinning 186 / 225\nCooking 179 / 225\nFishing 153 / 225\nFirst Aid 113 / 150",
           "image": "/media/images/wow-forever/characters/gunnhilde-bronzebelly-armory-698ff33cd76fb0c8.webp"
         },
         {
           "name": "Sean",
           "character": "Victoria Visconti",
           "className": "Warrior",
-          "level": "26",
+          "level": "29",
           "armoryUrl": "https://worldofwarcraft.blizzard.com/en-us/forever/us/armory/character/Victoria-Visconti",
           "professions": "Mining / Blacksmithing",
           "race": "Human",
-          "specialization": "Arms (17 pts)",
-          "professionRanks": "Mining 120 / 150\nBlacksmithing 99 / 150\nCooking 3 / 75\nFishing 1 / 75",
-          "image": "/media/images/wow-forever/characters/victoria-visconti-armory-e80f6699a674c6b6.webp"
+          "specialization": "Arms (17 pts) / Fury (3 pts)",
+          "professionRanks": "Mining 126 / 150\nBlacksmithing 99 / 150\nCooking 3 / 75\nFishing 1 / 75\nFirst Aid 47 / 75",
+          "image": "/media/images/wow-forever/characters/victoria-visconti-armory-24bf36f2fc2c26e6.webp"
         },
         {
           "name": "Larry",
           "character": "Xikar Lionmaine",
           "className": "Hunter",
           "race": "Night Elf",
-          "level": "25",
+          "level": "28",
           "professions": "Leatherworking / Skinning",
-          "specialization": "Beast Mastery (9 pts) / Marksmanship (7 pts)",
-          "professionRanks": "Leatherworking 75 / 150\nSkinning 186 / 225\nCooking 127 / 150\nFishing 150 / 150\nFirst Aid 3 / 75",
+          "specialization": "Beast Mastery (9 pts) / Marksmanship (10 pts)",
+          "professionRanks": "Leatherworking 86 / 150\nSkinning 192 / 225\nCooking 132 / 150\nFishing 150 / 150\nFirst Aid 3 / 75",
           "armoryUrl": "https://worldofwarcraft.blizzard.com/en-us/forever/us/armory/character/xikar-lionmaine",
-          "image": "/media/images/wow-forever/characters/xikar-lionmaine-armory-2969c9ff7ef05f16.webp",
+          "image": "/media/images/wow-forever/characters/xikar-lionmaine-armory-b56889e3c964cfa4.webp",
           "pet": {
             "name": "Meriki",
             "family": "Cat",
-            "level": "25",
+            "level": "27",
             "image": "/media/images/wow-forever/characters/meriki-blizzard-v2.webp",
             "sourceUrl": "https://render.worldofwarcraft.com/forever-us/npcs/zoom/creature-display-954.jpg"
           }
@@ -157,13 +157,13 @@
           "name": "Emma",
           "character": "Cerenia Shadethorn",
           "className": "Rogue",
-          "level": "28",
+          "level": "30",
           "race": "Night Elf",
           "professions": "Alchemy / Herbalism",
-          "image": "/media/images/wow-forever/characters/cerenia-shadethorn-armory-b4621a55e1547655.webp",
+          "image": "/media/images/wow-forever/characters/cerenia-shadethorn-armory-c1e5ca5c45511d8c.webp",
           "armoryUrl": "https://worldofwarcraft.blizzard.com/en-us/forever/us/armory/character/cerenia-shadethorn",
-          "specialization": "Assassination (2 pts) / Combat (2 pts) / Subtlety (15 pts)",
-          "professionRanks": "Alchemy 155 / 225\nHerbalism 156 / 225\nCooking 166 / 225\nFishing 154 / 225\nFirst Aid 150 / 150"
+          "specialization": "Assassination (2 pts) / Combat (2 pts) / Subtlety (17 pts)",
+          "professionRanks": "Alchemy 168 / 225\nHerbalism 163 / 225\nCooking 183 / 225\nFishing 165 / 225\nFirst Aid 153 / 225"
         },
         {
           "name": "Ty",
@@ -177,13 +177,13 @@
           "name": "Evelyn",
           "character": "Eve Everlast",
           "className": "Druid",
-          "level": "27",
+          "level": "30",
           "race": "High Order Skyborne",
           "professions": "Alchemy / Herbalism",
           "armoryUrl": "https://worldofwarcraft.blizzard.com/en-us/forever/us/armory/character/eve-everlast",
-          "image": "/media/images/wow-forever/characters/eve-everlast-armory-2ce1325a5ceb8802.webp",
-          "specialization": "Restoration (18 pts)",
-          "professionRanks": "Alchemy 225 / 225\nHerbalism 204 / 225\nCooking 209 / 225\nFishing 225 / 225"
+          "image": "/media/images/wow-forever/characters/eve-everlast-armory-892192bf302646af.webp",
+          "specialization": "Restoration (21 pts)",
+          "professionRanks": "Alchemy 225 / 225\nHerbalism 220 / 300\nCooking 210 / 225\nFishing 225 / 225"
         }
       ],
       "nights": [],
@@ -209,6 +209,11 @@
           {
             "id": "f271d3b6-b7c7-4b77-bf4b-5828b2f87661",
             "name": "Critical Misfits",
+            "nominatedBy": "390a0a45aadcfeb14b33989c"
+          },
+          {
+            "id": "66dfd9fa-169d-4f76-aa81-262c1939f0e3",
+            "name": "Yemc Enterprise",
             "nominatedBy": "390a0a45aadcfeb14b33989c"
           }
         ],
@@ -246,6 +251,9 @@
         ],
         "blackfathom-deeps": [
           "character:cerenia shadethorn"
+        ],
+        "the-stockade": [
+          "character:cerenia shadethorn"
         ]
       }
     },
@@ -274,7 +282,7 @@
           "professions": "Tailoring / Enchanting",
           "armoryUrl": "https://worldofwarcraft.blizzard.com/en-us/forever/us/armory/character/xypher-wingbrow",
           "specialization": "Arcane (2 pts) / Frost (11 pts)",
-          "professionRanks": "Tailoring 70 / 150\nEnchanting 103 / 150\nCooking 125 / 150\nFishing 150 / 150\nFirst Aid 54 / 75",
+          "professionRanks": "Tailoring 71 / 150\nEnchanting 103 / 150\nCooking 125 / 150\nFishing 150 / 150\nFirst Aid 54 / 75",
           "ownerProfileId": "390a0a45aadcfeb14b33989c"
         },
         {
@@ -286,9 +294,9 @@
           "ownerProfileId": "b2f082fa8ccad583d3523435",
           "professions": "Tailoring / Enchanting",
           "armoryUrl": "https://worldofwarcraft.blizzard.com/en-us/forever/us/armory/character/mystee-thornwisp",
-          "specialization": "Discipline (2 pts) / Shadow Magic (10 pts)",
-          "professionRanks": "Tailoring 115 / 150\nEnchanting 103 / 150\nCooking 132 / 150\nFishing 164 / 225\nFirst Aid 81 / 150",
-          "image": "/media/images/wow-forever/characters/mystee-thornwisp-armory-1f06e8d6a8fa83a3.webp"
+          "specialization": "Discipline (2 pts) / Shadow Magic (11 pts)",
+          "professionRanks": "Tailoring 117 / 150\nEnchanting 106 / 150\nCooking 132 / 150\nFishing 164 / 225\nFirst Aid 81 / 150",
+          "image": "/media/images/wow-forever/characters/mystee-thornwisp-armory-04512bd7286101da.webp"
         },
         {
           "name": "Rochelle Rivengale",
@@ -303,6 +311,20 @@
           "professions": "Tailoring / Herbalism",
           "professionRanks": "Tailoring 150 / 225\nHerbalism 92 / 150\nCooking 1 / 75",
           "image": "/media/images/wow-forever/characters/rochelle-rivengale-armory-5fed5c64fa183e57.webp"
+        },
+        {
+          "name": "Librella Nimsprocket",
+          "character": "Librella Nimsprocket",
+          "ownerName": "Emma",
+          "className": "Warlock",
+          "level": "16",
+          "ownerProfileId": "a4ac974e235cb8705e5e2824",
+          "professions": "Mining / Engineering",
+          "armoryUrl": "https://worldofwarcraft.blizzard.com/en-us/forever/us/armory/character/librella-nimsprocket",
+          "race": "Gnome",
+          "specialization": "Demonology (7 pts)",
+          "professionRanks": "Mining 61 / 150\nEngineering 54 / 75\nCooking 28 / 75\nFishing 1 / 75\nFirst Aid 21 / 75",
+          "image": "/media/images/wow-forever/characters/librella-nimsprocket-armory-2d41d6fa1c388c79.webp"
         }
       ],
       "nights": [],
@@ -320,9 +342,9 @@
       "endsAt": "2026-11-17T08:00:00-08:00"
     },
     "armory": {
-      "checkedAt": "2026-11-26T12:04:30.127Z",
+      "checkedAt": "2026-11-28T12:03:39.999Z",
       "profilesPending": 0,
-      "lastVerifiedAt": "2026-11-26T12:04:30.127Z"
+      "lastVerifiedAt": "2026-11-28T12:03:39.999Z"
     }
   }
 }
