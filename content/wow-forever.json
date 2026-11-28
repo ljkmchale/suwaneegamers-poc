@@ -253,7 +253,11 @@
           "character:cerenia shadethorn"
         ],
         "the-stockade": [
-          "character:cerenia shadethorn"
+          "character:cerenia shadethorn",
+          "character:xikar lionmaine"
+        ],
+        "excavation-site-wetlands": [
+          "character:xikar lionmaine"
         ]
       }
     },
@@ -330,7 +334,8 @@
       "nights": [],
       "partyName": "Azeroth Explorers",
       "dungeonCompletions": {
-        "hall-of-thanes": []
+        "hall-of-thanes": [],
+        "excavation-site-wetlands": []
       }
     }
   ],
