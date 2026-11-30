@@ -34,7 +34,7 @@ function Timing({ timing }: { timing: PriceTiming }) {
   return <div className={styles.timing} aria-label="Buy and sell timing">
     <p title={buy}><strong data-side="buy">Buy</strong> {timing.buyDay.slice(0, 3)} · {windowLabel(timing.buyHour)}</p>
     <p title={sell}><strong data-side="sell">Sell</strong> {timing.sellDay.slice(0, 3)} · {windowLabel(timing.sellHour)}</p>
-    <small>Eastern time · from the last 30 days of prices vs this item's own average</small>
+    <small>Eastern time · from the last {timing.spanDays} days of prices vs this item's own average</small>
   </div>;
 }
 

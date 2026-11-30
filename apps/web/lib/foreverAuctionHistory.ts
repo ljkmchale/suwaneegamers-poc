@@ -4,6 +4,8 @@ export type PriceTiming = {
   buyHour: number; buyHourPct: number; sellHour: number; sellHourPct: number;
   /** Weekday names and their % vs the item's average. */
   buyDay: string; buyDayPct: number; sellDay: string; sellDayPct: number;
+  /** How many days of prices the analysis actually used. */
+  spanDays: number;
   /** True when the gap between the cheap and dear windows is too small to act on. */
   weak: boolean;
 };
@@ -77,6 +79,7 @@ export function priceTiming(times: readonly number[], prices: readonly (number |
   return {
     buyHour: cheap.hour, buyHourPct: cheap.pct, sellHour: dear.hour, sellHourPct: dear.pct,
     buyDay: cheapDay.day, buyDayPct: cheapDay.pct, sellDay: dearDay.day, sellDayPct: dearDay.pct,
+    spanDays: Math.round((points[points.length - 1].t - points[0].t) / 86_400_000),
     weak: dear.pct - cheap.pct < 4,
   };
 }

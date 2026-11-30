@@ -46,6 +46,7 @@ describe("priceTiming", () => {
     expect(timing?.sellHour).toBe(21);
     expect(timing?.buyHourPct).toBeLessThan(-10);
     expect(timing?.weak).toBe(false);
+    expect(timing?.spanDays).toBe(14);
   });
 
   it("flags a flat price as having no clear pattern", () => {

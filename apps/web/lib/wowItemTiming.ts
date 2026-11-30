@@ -33,7 +33,11 @@ export function readItemTiming(house: number, itemId: number, now = Date.now()):
     .get(house, itemId) as { computed_at: number; timing_json: string | null } | undefined;
   if (!row || now - row.computed_at > TIMING_FRESH_MS) return;
   if (!row.timing_json) return null;
-  try { return JSON.parse(row.timing_json) as PriceTiming; } catch { return; }
+  try {
+    const timing = JSON.parse(row.timing_json) as PriceTiming;
+    // Results saved before spanDays existed are recomputed so the page can state the real period.
+    return typeof timing.spanDays === "number" ? timing : undefined;
+  } catch { return; }
 }
 
 /** Every item id at least one member is watching. */
