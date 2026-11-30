@@ -1996,6 +1996,30 @@
           },
           "sourceKey": "bloody-endeavor:session-45",
           "sourceHash": "627a73dcd04aa62ba5514dbde0e2da2cb22a9de015b6ff3f31fcec15a7e3c056",
+          "current": false
+        },
+        {
+          "id": "auto-bloody-endeavor-session-46",
+          "locationId": "gevakaln",
+          "location": "Gevakaln",
+          "x": 46.88,
+          "y": 64.68,
+          "session": "Session 46",
+          "title": "Intelligence and Assassinating a Count",
+          "summary": "The party sought both to locate Albross’s brother among the Sable Shadows and to assassinate Count Tetravin Teufel at the request of the Cloak of Defiance. Adelaide Teufel led them to the Dissent Ablation in the Pushing Crook, where they learned the brother and the Shadows’ fight clubs lay beneath the Villa of Passion. At the Spiral, Namys confirmed the details and agreed to guide them that night in exchange for the count’s death; Kibbit was initiated into the Cloak and given a humming silver crossbow. Under cover of darkness the party scaled the villa’s northern wall, descended through a dumbwaiter into an underground colosseum, and pickpocketed a key from the count’s right-hand man while he read.…",
+          "impact": {
+            "type": "discovery",
+            "title": "A new truth surfaced",
+            "description": "Adelaide Teufel led them to the Dissent Ablation in the Pushing Crook, where they learned the brother and the Shadows’ fight clubs lay beneath the Villa of Passion."
+          },
+          "automatic": true,
+          "confidence": 0.68,
+          "route": {
+            "mode": "local",
+            "points": []
+          },
+          "sourceKey": "bloody-endeavor:session-46",
+          "sourceHash": "929883e0ef0c78e28d37e07f7af09bb7d15fa5d0c002e5f784791c7d84220651",
           "current": true
         }
       ],
@@ -3676,7 +3700,7 @@
       "id": "souls-of-destiny",
       "name": "Souls of Destiny",
       "color": "#b892ff",
-      "status": "At Adsuren",
+      "status": "At Tirncall",
       "campaignHref": "/campaigns/souls-of-destiny",
       "stops": [
         {
@@ -4086,6 +4110,53 @@
           },
           "sourceKey": "souls-of-destiny:session-16",
           "sourceHash": "5c1dc9180a59d688cb80686cb24381ccded0e2b791229cc7f4304a541ea3dbab",
+          "current": false
+        },
+        {
+          "id": "auto-souls-of-destiny-session-17",
+          "locationId": "tirncall",
+          "location": "Tirncall",
+          "x": 24.55,
+          "y": 30.8,
+          "session": "Session 17",
+          "title": "Exiting Everest",
+          "summary": "Trapped inside the Everest Inn as it fell through open sky, the Souls of Destiny fought shifting halls, impossible doors, and shadows born of dying torches until they found the inn’s check-in register in the innkeeper’s cozy room. Writing a departure time and the word Free beside each name gave them the power to leave the dimensional space. One by one they spoke a final time with the innkeeper and vanished, reuniting at last in the ordinary woods of Myrdae. From there they traveled until evening and reached the walls of Tirncall.",
+          "impact": {
+            "type": "battle",
+            "title": "Conflict reshaped Tirncall",
+            "description": "Trapped inside the Everest Inn as it fell through open sky, the Souls of Destiny fought shifting halls, impossible doors, and shadows born of dying torches until they found the inn’s check-in register in the innkeeper’s cozy room."
+          },
+          "automatic": true,
+          "confidence": 1,
+          "route": {
+            "mode": "road",
+            "points": [
+              {
+                "x": 24.1,
+                "y": 28.6
+              },
+              {
+                "x": 24.04,
+                "y": 29.36
+              },
+              {
+                "x": 24.44,
+                "y": 29.97
+              },
+              {
+                "x": 24.55,
+                "y": 30.8
+              }
+            ],
+            "miles": 58.2,
+            "days": 2.9,
+            "roadIds": [
+              "tirncall-road-north"
+            ],
+            "roadNames": []
+          },
+          "sourceKey": "souls-of-destiny:session-17",
+          "sourceHash": "9e8b58820b20b3c084a56f150dd3eb561db8bd14863234b9c27848f166b78f56",
           "current": true
         }
       ],
@@ -4533,12 +4604,12 @@
   ],
   "sync": {
     "mode": "automatic",
-    "lastGeneratedAt": "2026-11-29T15:50:36.016Z",
+    "lastGeneratedAt": "2026-11-30T15:50:21.451Z",
     "sessionSource": "content/suwaneegamers.db#session_summaries",
     "mapSource": "https://mapeditor.suwaneegamers.net/api/world-data",
-    "generatedStops": 139,
-    "routedSegments": 14,
-    "impactLocations": 37
+    "generatedStops": 141,
+    "routedSegments": 15,
+    "impactLocations": 38
   },
   "locationImpacts": [
     {
@@ -5401,6 +5472,52 @@
       "crossCampaign": false
     },
     {
+      "id": "surface-gevakaln",
+      "locationId": "gevakaln",
+      "location": "Gevakaln",
+      "x": 46.88,
+      "y": 64.68,
+      "realm": "surface",
+      "campaignIds": [
+        "bloody-endeavor"
+      ],
+      "impacts": [
+        {
+          "campaignId": "bloody-endeavor",
+          "campaignName": "Bloody Endeavor II",
+          "session": "Session 41",
+          "title": "Gevakaln's balance shifted",
+          "type": "political",
+          "description": "Albross’s patron pointed them toward the jungle while chatty Jamaican trees spoke of a Lord of the Jungle who had brought them to life."
+        },
+        {
+          "campaignId": "bloody-endeavor",
+          "campaignName": "Bloody Endeavor II",
+          "session": "Session 43",
+          "title": "Conflict reshaped Gevakaln",
+          "type": "battle",
+          "description": "They coordinated through the fountain, met Esadi in her bubbling bath, and learned she wanted Zeldrigos’ gem in exchange for aid against the storm."
+        },
+        {
+          "campaignId": "bloody-endeavor",
+          "campaignName": "Bloody Endeavor II",
+          "session": "Session 45",
+          "title": "A new truth surfaced",
+          "type": "discovery",
+          "description": "When the smoke cleared, the girl introduced herself as Adelaide Teufel of Dissent Ablation, the party claimed twelve jars of the clear liquid from the cart, and they learned the Shadows’ poison explodes a victim’s head one minute after death before leaving the rest to burn with the building."
+        },
+        {
+          "campaignId": "bloody-endeavor",
+          "campaignName": "Bloody Endeavor II",
+          "session": "Session 46",
+          "title": "A new truth surfaced",
+          "type": "discovery",
+          "description": "Adelaide Teufel led them to the Dissent Ablation in the Pushing Crook, where they learned the brother and the Shadows’ fight clubs lay beneath the Villa of Passion."
+        }
+      ],
+      "crossCampaign": false
+    },
+    {
       "id": "surface-mount-emberstran",
       "locationId": "mount-emberstran",
       "location": "Mount Emberstran",
@@ -5488,44 +5605,6 @@
           "title": "Danger remains at Tratta",
           "type": "warning",
           "description": "No session summary has been recorded for this session yet."
-        }
-      ],
-      "crossCampaign": false
-    },
-    {
-      "id": "surface-gevakaln",
-      "locationId": "gevakaln",
-      "location": "Gevakaln",
-      "x": 46.88,
-      "y": 64.68,
-      "realm": "surface",
-      "campaignIds": [
-        "bloody-endeavor"
-      ],
-      "impacts": [
-        {
-          "campaignId": "bloody-endeavor",
-          "campaignName": "Bloody Endeavor II",
-          "session": "Session 41",
-          "title": "Gevakaln's balance shifted",
-          "type": "political",
-          "description": "Albross’s patron pointed them toward the jungle while chatty Jamaican trees spoke of a Lord of the Jungle who had brought them to life."
-        },
-        {
-          "campaignId": "bloody-endeavor",
-          "campaignName": "Bloody Endeavor II",
-          "session": "Session 43",
-          "title": "Conflict reshaped Gevakaln",
-          "type": "battle",
-          "description": "They coordinated through the fountain, met Esadi in her bubbling bath, and learned she wanted Zeldrigos’ gem in exchange for aid against the storm."
-        },
-        {
-          "campaignId": "bloody-endeavor",
-          "campaignName": "Bloody Endeavor II",
-          "session": "Session 45",
-          "title": "A new truth surfaced",
-          "type": "discovery",
-          "description": "When the smoke cleared, the girl introduced herself as Adelaide Teufel of Dissent Ablation, the party claimed twelve jars of the clear liquid from the cart, and they learned the Shadows’ poison explodes a victim’s head one minute after death before leaving the rest to burn with the building."
         }
       ],
       "crossCampaign": false
@@ -6158,6 +6237,28 @@
           "title": "A new truth surfaced",
           "type": "discovery",
           "description": "Intelligence Recovered – The party successfully cleared the facility and gathered the following high-signal intelligence: * *The Substance: Recovered vials of \"Troll's Blood.…"
+        }
+      ],
+      "crossCampaign": false
+    },
+    {
+      "id": "surface-tirncall",
+      "locationId": "tirncall",
+      "location": "Tirncall",
+      "x": 24.55,
+      "y": 30.8,
+      "realm": "surface",
+      "campaignIds": [
+        "souls-of-destiny"
+      ],
+      "impacts": [
+        {
+          "campaignId": "souls-of-destiny",
+          "campaignName": "Souls of Destiny",
+          "session": "Session 17",
+          "title": "Conflict reshaped Tirncall",
+          "type": "battle",
+          "description": "Trapped inside the Everest Inn as it fell through open sky, the Souls of Destiny fought shifting halls, impossible doors, and shadows born of dying torches until they found the inn’s check-in register in the innkeeper’s cozy room."
         }
       ],
       "crossCampaign": false
