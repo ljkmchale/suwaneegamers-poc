@@ -92,17 +92,10 @@
 }
 .quotes button:hover .quoteName, .quotes button[data-selected='true'] .quoteName { color: #ffdb96; }
 .market .quotes button:focus-visible { outline-offset: -3px; }
-/* More watched items than fit: loop them across the ticker, paused while you hover or focus. */
-.quotes[data-scrolling='true'] { -webkit-mask-image: linear-gradient(90deg, transparent, #000 1.5rem, #000 calc(100% - 1.5rem), transparent); mask-image: linear-gradient(90deg, transparent, #000 1.5rem, #000 calc(100% - 1.5rem), transparent); }
+/* More watched items than fit: loop them across the ticker like a marquee. */
 .quotes[data-scrolling='true'] .quotesTrack { width: max-content; animation: tickerScroll var(--ticker-duration, 30s) linear infinite; }
 .quotes[data-scrolling='true'] .quotesCopy, .quotes[data-scrolling='true'] button { flex: 0 0 auto; }
-.quotes[data-scrolling='true']:is(:hover, :focus-within) .quotesTrack { animation-play-state: paused; }
 @keyframes tickerScroll { to { transform: translateX(-50%); } }
-@media (prefers-reduced-motion: reduce) {
-  .quotes[data-scrolling='true'] { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
-  .quotes[data-scrolling='true'] .quotesTrack { animation: none; }
-  .quotes[data-scrolling='true'] .quotesCopy[aria-hidden='true'] { display: none; }
-}
 .quoteName { color: #e9d5b6; font-weight: 600; }
 .quotePrice { display: flex; align-items: baseline; gap: .35rem; }
 
