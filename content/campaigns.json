@@ -674,7 +674,10 @@
         "audioLinks": [
           {
             "label": "46 - Intelligence and Assassinating a Count.mp3",
-            "url": "https://drive.google.com/file/d/1TUd9xH4kggbj4O9T1GNIGy3xhCL5GIg6/view?usp=sharing"
+            "url": "/media/session-audio/bloody-endeavor/session-46-1TUd9xH4kggbj4O9T1GNIGy3xhCL5GIg6.mp3",
+            "sourceFileId": "1TUd9xH4kggbj4O9T1GNIGy3xhCL5GIg6",
+            "sourceFileName": "46 - Intelligence and Assassinating a Count.mp3",
+            "sourceUrl": "https://drive.google.com/file/d/1TUd9xH4kggbj4O9T1GNIGy3xhCL5GIg6/view?usp=sharing"
           }
         ]
       },
@@ -2099,7 +2102,10 @@
         "audioLinks": [
           {
             "label": "17 - Exiting Everest.mp3",
-            "url": "https://drive.google.com/file/d/1mKlD1Ii18Thzrnda8lySTO89ffxwq1FX/view?usp=sharing"
+            "url": "/media/session-audio/souls-of-destiny/session-17-1mKlD1Ii18Thzrnda8lySTO89ffxwq1FX.mp3",
+            "sourceFileId": "1mKlD1Ii18Thzrnda8lySTO89ffxwq1FX",
+            "sourceFileName": "17 - Exiting Everest.mp3",
+            "sourceUrl": "https://drive.google.com/file/d/1mKlD1Ii18Thzrnda8lySTO89ffxwq1FX/view?usp=sharing"
           }
         ]
       },
