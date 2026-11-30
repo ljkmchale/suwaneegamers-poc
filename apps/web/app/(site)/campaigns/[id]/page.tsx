@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { PageBlockList } from "@/components/blocks/PageBlockList";
+import { getCampaignArtworkVideo } from "@/lib/campaignArtworkMotion";
 import type { PageItem } from "@/lib/pageBlocks";
 import type { PortalCampaign } from "@/lib/campaigns";
 import { activeCampaigns, findCampaign, getActiveCampaigns } from "@/lib/campaigns";
@@ -12,6 +13,7 @@ import {
   replaceCampaignSessionsCard,
 } from "@/lib/campaignDetailLayouts";
 import { getPageLayout } from "@/lib/pageLayouts";
+import { findNewerPlayerSession, readSessionFreshness } from "@/lib/latestCampaignSession";
 import { getUserProfileContext } from "@/lib/userProfiles";
 import { getUserSession, isSignedIn } from "@/lib/userSession";
 
@@ -37,6 +39,7 @@ function replaceTrackedCampaignFields(items: PageItem[], campaign: PortalCampaig
           title: campaign.name,
           image: campaign.headerImage ?? "",
           imagePosition: campaign.headerImagePosition ?? "center",
+          artworkVideo: getCampaignArtworkVideo(campaign.id, campaign.headerImage),
         },
       };
     }
@@ -78,8 +81,9 @@ export default async function CampaignDetailPage({ params }: Props) {
     ? getUserProfileContext(session).profile.playerName
     : undefined;
   const trackedItems = replaceTrackedCampaignFields(getPageLayout(`/campaigns/${campaign.id}`), campaign);
+  const latest = await findNewerPlayerSession(campaign, await readSessionFreshness());
   const refreshedItems = enrichCampaignRosterCard(
-    replaceCampaignSessionsCard(replaceCampaignResourcesCard(trackedItems, campaign), campaign),
+    replaceCampaignSessionsCard(replaceCampaignResourcesCard(trackedItems, campaign), campaign, latest),
     campaign,
   );
   const items = personalizeCampaignDndBeyondLink(refreshedItems, campaign, playerName);

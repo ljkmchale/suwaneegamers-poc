@@ -21,7 +21,6 @@ import { SignInGate } from "@/components/auth/SignInGate";
 import { ScheduleVoiceAssistant } from "@/components/livekit/ScheduleVoiceAssistant";
 import { getOrCreateUserProfile } from "@/lib/userProfiles";
 import { isStorefrontEnabled } from "@/lib/store";
-import { isWarcraftInvitee, warcraftMenuForViewer } from "@/lib/warcraftInvitations";
 
 export default async function SiteLayout({
   children,
@@ -103,7 +102,7 @@ export default async function SiteLayout({
 
       {/* Navigation */}
       <Navbar
-        sections={warcraftMenuForViewer(navConfig.sections, isWarcraftInvitee(userSession.email))}
+        sections={navConfig.sections}
         isAdmin={isAdmin}
         editMode={editMode}
         user={navUser}

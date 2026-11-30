@@ -137,7 +137,7 @@ function renderSession(s){
   const h=hash(s.title+s.num); const sigil=SIGILS[h%SIGILS.length];
   const gx=18+(h%64), gy=58+((h>>4)%34);
   return `
-<section class="session" id="s${s.num}" data-theme-art="${theme}" style="--gx:${gx}%;--gy:${gy}%">
+<section class="session" id="s${s.anchor}" data-theme-art="${theme}" style="--gx:${gx}%;--gy:${gy}%">
   <header class="hero">
     <div class="hero-art" aria-hidden="true">
       <div class="hero-photo"></div>
@@ -165,36 +165,39 @@ function renderSession(s){
 const md=fs.readFileSync(DIR+'/might-of-dragons-chronicle.md','utf8');
 const lines=md.split('\n');
 const isSessionHead=l=>/^\d+\s*[–-]\s*\S/.test(l.trim());
-const starts=[]; const seenSessionNumbers=new Set(); let duplicateSessionStart=-1;
-lines.forEach((l,i)=>{
-  if(!isSessionHead(l)) return;
-  const sessionNumber=l.trim().match(/^(\d+)/)?.[1].padStart(2,'0');
-  if(!sessionNumber) return;
-  if(seenSessionNumbers.has(sessionNumber)){
-    if(duplicateSessionStart<0) duplicateSessionStart=i;
-    return;
-  }
-  seenSessionNumbers.add(sessionNumber);
-  starts.push(i);
-});
-// The doc ends each session run with a DM appendix (Quests / Campaign Prep / Session 0);
-// stop chapters at the first top-level heading that is not a numbered session.
-let appendix=lines.findIndex((line,index)=>index>starts[0] && /^Reputation:\s*$/.test(line.trim()));
-if(appendix<0) appendix=lines.length;
-if(duplicateSessionStart>-1) appendix=duplicateSessionStart;
-for(let i=starts[0]+1;i<lines.length;i++){ if(/^#\s/.test(lines[i]) && !isSessionHead(lines[i])){appendix=i;break;} }
-const preCampaignAppendix=lines.findIndex((line,index)=>index>starts[0] && /^(Pre-Campaign|Campaign Prep) Homework\s*$/.test(line.trim()));
-if(preCampaignAppendix>-1) appendix=Math.min(appendix,preCampaignAppendix);
-const sessions=starts.map((st,k)=>parseSession(lines.slice(st, Math.min(starts[k+1]??lines.length, appendix))));
+const firstSession = lines.findIndex(isSessionHead);
+if (firstSession < 0) throw new Error('Might of Dragons source contains no session headings.');
 
-const rail=sessions.map(s=>`<li class="on"><a href="#s${s.num}"><span class="rn">${parseInt(s.num,10)}</span><span class="rt">${inline(s.title)}</span></a></li>`).join('\n');
+// Stop at the first appendix marker before collecting numbered headings.
+const appendix = lines.findIndex((line, index) => index > firstSession && (
+  /^(Reputation:|(Pre-Campaign|Campaign Prep) Homework)\s*$/.test(line.trim()) ||
+  /^#\s/.test(line)
+));
+const sessionEnd = appendix < 0 ? lines.length : appendix;
+const starts = [];
+for (let index = firstSession; index < sessionEnd; index++) {
+  if (isSessionHead(lines[index])) starts.push(index);
+}
+
+// The notes can reuse a session number for distinct dated entries. Preserve the
+// source number and the original deep link, giving later entries unique anchors.
+const occurrences = new Map();
+const sessions = starts.map((start, index) => {
+  const session = parseSession(lines.slice(start, starts[index + 1] ?? sessionEnd));
+  const occurrence = (occurrences.get(session.num) ?? 0) + 1;
+  occurrences.set(session.num, occurrence);
+  session.anchor = occurrence === 1 ? session.num : `${session.num}-${occurrence}`;
+  return session;
+});
+
+const rail=sessions.map(s=>`<li class="on"><a href="#s${s.anchor}"><span class="rn">${parseInt(s.num,10)}</span><span class="rt">${inline(s.title)}</span></a></li>`).join('\n');
 const css=fs.readFileSync(DIR+'/chronicle.css','utf8');
 
 // Persistent per-session art. Seed the in-file editable map from session-images.json (if present)
 // so images survive every regeneration. Keys are chapter numbers ("01".."33"); values are image URLs.
 let seedImages={};
 try{ seedImages=JSON.parse(fs.readFileSync(DIR+'/session-images.json','utf8')); }catch{}
-const artSeed=sessions.map(s=>`    "${s.num}": ${JSON.stringify(seedImages[s.num]||"")}`).join(',\n');
+const artSeed=sessions.map(s=>`    "${s.anchor}": ${JSON.stringify(seedImages[s.anchor]||"")}`).join(',\n');
 
 const html=`<title>Might of Dragons · Chronicle</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">

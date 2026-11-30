@@ -955,3 +955,28 @@ Chronological record of ingests, queries, lint passes, and major wiki changes.
 ## [2026-11-10] synthesis | Quick Reference auto-curation
 
 - Refreshed [[quick/Bloody Endeavor Quick Reference]] from current Bloody Endeavor notes (claude-sonnet-5).
+
+## [2026-11-12] synthesis | Quick Reference auto-curation
+
+- Refreshed [[quick/Might of Dragons Quick Reference]] from current Might of Dragons notes (claude-sonnet-5).
+
+## [2026-11-14] synthesis | Quick Reference auto-curation
+
+- Refreshed [[quick/Might of Dragons Quick Reference]] from current Might of Dragons notes (claude-sonnet-5).
+
+## [2026-11-23] synthesis | Quick Reference auto-curation
+
+- Refreshed [[quick/HoE Quick Reference]] from current HoE notes (claude-sonnet-5).
+
+## [2026-11-24] synthesis | Quick Reference auto-curation
+
+- Refreshed [[quick/HoE Quick Reference]] from current HoE notes (claude-sonnet-5).
+
+## [2026-11-29] synthesis | Quick Reference auto-curation
+
+- Refreshed [[quick/SoD Quick Reference]] from current SoD notes (claude-sonnet-5).
+
+## [2026-11-30] synthesis | Quick Reference auto-curation
+
+- Refreshed [[quick/SoD Quick Reference]] from current SoD notes (claude-sonnet-5).
+- Refreshed [[quick/Bloody Endeavor Quick Reference]] from current Bloody Endeavor notes (claude-sonnet-5).

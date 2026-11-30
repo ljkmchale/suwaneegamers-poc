@@ -4,6 +4,9 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ChevronDown } from "lucide-react";
+import { CampaignArtworkMotion } from "@/components/fantasy/CampaignArtworkMotion";
+import { getCampaignArtworkVideo } from "@/lib/campaignArtworkMotion";
+import type { LatestPlayerSession } from "@/lib/latestCampaignSession";
 import { SessionRecordingPlayer } from "./SessionRecordingPlayer";
 import { recordUsageEvent } from "@/components/analytics/AnalyticsTracker";
 
@@ -16,10 +19,12 @@ export interface AdventureFoldCardProps {
   headerImageFit?: "cover" | "contain";
   dateLabel?: string;
   nextDateLabel?: string;
+  nextStart?: string;
   nextTimeLabel?: string;
   isToday?: boolean;
   sessionNumber?: number;
   sessionTitle: string;
+  latestPlayerSession?: LatestPlayerSession;
   summary?: string;
   audioUrl?: string;
 }
@@ -29,19 +34,24 @@ export function AdventureFoldCard({
   campaignName,
   href = `/campaigns/${campaignId}`,
   headerImage,
-  headerImagePosition,
+  headerImagePosition = "center",
   headerImageFit = "cover",
   dateLabel,
   nextDateLabel,
+  nextStart,
   nextTimeLabel,
   isToday = false,
   sessionNumber,
   sessionTitle,
+  latestPlayerSession,
   summary,
   audioUrl,
 }: AdventureFoldCardProps) {
   const [isOpen, setIsOpen] = useState(false);
   const hasSummary = Boolean(summary?.trim());
+  const artworkVideo = getCampaignArtworkVideo(campaignId, headerImage);
+  const priorSessionLabel = [sessionNumber === undefined ? "" : `Session ${sessionNumber}`, sessionTitle]
+    .filter(Boolean).join(" - ");
 
   const paragraphs = (summary ?? "")
     .split(/\n+/)
@@ -50,6 +60,7 @@ export function AdventureFoldCard({
 
   return (
     <article
+      data-next-game-start={nextStart}
       className="relative overflow-hidden rounded-lg border"
       style={{
         borderColor: "var(--color-bg-border)",
@@ -59,26 +70,31 @@ export function AdventureFoldCard({
     >
       <div className={headerImage ? "grid sm:grid-cols-[13rem_1fr]" : undefined}>
         {headerImage && (
-          <Link
-            href={href}
-            className={`relative block ${headerImageFit === "contain" ? "aspect-[3/2]" : "min-h-28 sm:min-h-full"}`}
-            aria-label={`Open ${campaignName}`}
-          >
-            <Image
-              src={headerImage}
-              alt={`${campaignName} artwork`}
-              fill
-              sizes="(min-width: 640px) 13rem, 100vw"
-              className={headerImageFit === "contain" ? "object-contain" : "object-cover"}
-              style={{ objectPosition: headerImagePosition ?? "center" }}
-            />
+          <div className={`relative ${headerImageFit === "contain" ? "aspect-[3/2]" : "min-h-28 sm:min-h-full"}`}>
+            <Link href={href} className="absolute inset-0" aria-label={`Open ${campaignName}`}>
+              <Image
+                src={headerImage}
+                alt={`${campaignName} artwork`}
+                fill
+                sizes="(min-width: 640px) 13rem, 100vw"
+                className={headerImageFit === "contain" ? "object-contain" : "object-cover"}
+                style={{ objectPosition: headerImagePosition }}
+              />
+            </Link>
+            {artworkVideo && (
+              <CampaignArtworkMotion
+                src={artworkVideo}
+                fit={headerImageFit}
+                position={headerImagePosition}
+              />
+            )}
             <div
-              className="absolute inset-0"
+              className="pointer-events-none absolute inset-0"
               style={{
                 background: "linear-gradient(180deg, rgba(8,5,15,.04), rgba(8,5,15,.34))",
               }}
             />
-          </Link>
+          </div>
         )}
 
         <div
@@ -101,7 +117,7 @@ export function AdventureFoldCard({
           onKeyDown={
             hasSummary
               ? (event) => {
-                  if (event.key === "Enter" || event.key === " ") {
+                  if (event.target === event.currentTarget && (event.key === "Enter" || event.key === " ")) {
                     event.preventDefault();
                     setIsOpen((open) => {
                       if (!open) {
@@ -146,7 +162,15 @@ export function AdventureFoldCard({
                 </span>
               </p>
             )}
-            {dateLabel && (
+            {latestPlayerSession && (
+              <p className="text-sm leading-relaxed">
+                <span className="font-cinzel mr-3 uppercase" style={{ color: "var(--color-accent-gold)" }}>
+                  Latest session
+                </span>
+                <span style={{ color: "var(--color-accent-arcane)" }}>{latestPlayerSession.title}</span>
+              </p>
+            )}
+            {dateLabel && !latestPlayerSession && (
               <p className="text-sm leading-relaxed">
                 <span
                   className="font-cinzel mr-3 uppercase"
@@ -155,9 +179,7 @@ export function AdventureFoldCard({
                   Prior session
                 </span>
                 <span style={{ color: "var(--color-accent-arcane)" }}>
-                  {dateLabel} -{" "}
-                  {sessionNumber !== undefined && <>Session {sessionNumber} - </>}
-                  {sessionTitle}
+                  {[dateLabel, priorSessionLabel].filter(Boolean).join(" - ")}
                 </span>
               </p>
             )}
@@ -183,7 +205,8 @@ export function AdventureFoldCard({
             {audioUrl && (
               <SessionRecordingPlayer
                 url={audioUrl}
-                label={`${campaignName} - ${sessionTitle}`}
+                label={`${campaignName} - ${priorSessionLabel}`}
+                controlLabel={latestPlayerSession ? `${priorSessionLabel} recording` : undefined}
               />
             )}
             {hasSummary && (
@@ -225,7 +248,7 @@ export function AdventureFoldCard({
             className="font-cinzel mb-3 text-xs uppercase tracking-[0.24em]"
             style={{ color: "var(--color-accent-gold)" }}
           >
-            Session Summary
+            {latestPlayerSession ? `${priorSessionLabel} Summary` : "Session Summary"}
           </p>
           <div className="space-y-3">
             {paragraphs.map((paragraph, index) => (

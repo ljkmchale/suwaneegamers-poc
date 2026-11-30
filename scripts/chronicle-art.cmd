@@ -1,9 +1,9 @@
 @echo off
 rem Daily Chronicle art drafts - run by the "SuwaneeGamers Chronicle Art"
 rem scheduled task (as Larry, after the 10:34 Chronicle Sync). Drafts hero art
-rem for new session chapters with Codex and publishes it when Codex's own
-rem review passes. A failed review waits for
-rem `node scripts\chronicle-art.mjs approve <campaign> <n>`.
+rem for new session chapters with Codex and publishes it when self-review and independent A2A
+rem review both pass. Failed reviews retry automatically with backoff;
+rem unverified artwork remains unpublished. No human review is required.
 rem Logs to logs\chronicle-art.log at the repo root.
 cd /d "%~dp0.."
 if not exist "logs" mkdir "logs"

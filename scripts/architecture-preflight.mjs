@@ -29,6 +29,9 @@ requirePath(contract.voice.healthDashboard, "Myra health dashboard");
 requirePath(contract.automation.scheduler, "content scheduler");
 requirePath(contract.automation.myraHealthMonitor, "Myra health monitor");
 requirePath(contract.automation.productionLauncher, "production launcher");
+requirePath(contract.chronicles.artCodexRunner, "Chronicle Codex runner");
+requirePath(contract.chronicles.artReviewer, "independent artwork reviewer");
+requirePath(contract.chronicles.artReviewClient, "A2A artwork review client");
 
 if (sourceOnly) {
   notices.push(

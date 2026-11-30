@@ -4,6 +4,9 @@ import {
   parseHeading,
   parseChapters,
   assessNotes,
+  checkScene,
+  chooseScene,
+  recentPublishedCasts,
   verifyBrief,
   slugify,
   asciiFold,
@@ -88,4 +91,51 @@ test("an unreadable mangled name is skipped, not fatal, while others still verif
   };
   assert.deepEqual(verifyBrief(brief, body), []);
   assert.match(verifyBrief({ ...brief, participants: [{ name: "A+on" }] }, body).join("|"), /checkable/);
+});
+
+test("only source-verified scenes with usable required portraits enter the draw", () => {
+  const body = "Relys slides the silver latch before Cerul steps through the gap. Cerul raises a torch and sees a stone staircase ahead.";
+  const brief = {
+    moment: "Opening the passage", action: "Opening a latch", location: "Stone staircase",
+    evidence: ["Relys slides the silver latch before Cerul steps through the gap", "Cerul raises a torch and sees a stone staircase ahead"],
+    participants: [{ name: "Relys", referencePortrait: "relys.webp" }], missingPortraits: [],
+  };
+  const resolve = name => name === "relys.webp" ? "assets/relys.webp" : null;
+  assert.deepEqual(checkScene(brief, body, resolve), { status: "eligible", brief, portraits: ["assets/relys.webp"] });
+  assert.equal(checkScene({ ...brief, missingPortraits: ["Relys"] }, body, resolve).status, "blocked");
+  assert.equal(checkScene(brief, body, () => null).status, "declined");
+  assert.equal(checkScene({ ...brief, evidence: [brief.evidence[0], "Relys fights a roaring dragon on the stone staircase"] }, body, resolve).status, "declined");
+});
+
+test("the weighted draw favors fresh casts and still allows a documented repeat", () => {
+  const repeat = { participants: [{ name: "Aurelius Valeheart", referencePortrait: "aury.webp" }] };
+  const fresh = { participants: [{ name: "Zymve" }] };
+  const history = [[{ name: 'Aurelius "Aury" Valeheart', referencePortrait: "old-aury.webp" }],
+    [{ name: "Aury", referencePortrait: "aury.webp" }]];
+  assert.equal(chooseScene([repeat, fresh], history, () => 0.04), fresh);
+  assert.equal(chooseScene([repeat, fresh], history, () => 0.01), repeat);
+  assert.equal(chooseScene([repeat, fresh], [], () => 0.49), repeat);
+  assert.equal(chooseScene([repeat, fresh], [], () => 0.51), fresh);
+  assert.equal(chooseScene([repeat], history), repeat);
+});
+
+test("history is bounded to earlier, currently published artwork from the same campaign", () => {
+  const cast = [{ name: "Relys" }];
+  const legacyCast = [{ name: "Cerul" }];
+  const images = { "01": "/one", "02": "/two", "03": "/three", "04": "/four", "05": "/new-five",
+    "06": "/six", "07": "/seven", "08": "/eight", "09": "/nine" };
+  const items = {
+    "ana/01": { status: "approved", published: "/one", publishedCast: cast },
+    "ana/05": { status: "approved", published: "/old-five", publishedCast: cast },
+    "ana/06": { status: "drafted", published: "/six", publishedCast: cast },
+    "other/07": { status: "approved", published: "/seven", publishedCast: cast },
+    "ana/04": { status: "approved", published: "/four" },
+    "ana/08": { status: "approved", published: "/eight", publishedCast: cast },
+    "ana/09": { status: "approved", published: "/nine", publishedCast: cast },
+  };
+  const readBrief = key => {
+    assert.equal(key, "04");
+    return { participants: legacyCast };
+  };
+  assert.deepEqual(recentPublishedCasts(images, items, "ana", 9, readBrief), [cast, [], [], [], legacyCast, []]);
 });

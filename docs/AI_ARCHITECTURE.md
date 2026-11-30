@@ -79,6 +79,13 @@ only when its body hash and player visibility match the successfully saved
 index. Index and catalog writes are atomic. Myra reads this manifest to detect
 dispatch lag, then uses the authenticated API for the actual answer. A failed
 newer lookup must never describe an older dispatch recap as the latest session.
+The home calendar, campaign detail, and Campaign Journeys use the stamped
+manifest to identify the latest session. Campaign detail and Journeys link to
+the numbered Living Chronicle chapter when its anchor is unambiguous, with the
+configured player-notes document as fallback. The calendar shows the latest
+title. The existing recap and playback controls retain their own session labels.
+Journeys keeps existing map stops anchored to the
+session summaries that produced them and displays newer notes separately.
 A New Adventure is supported in the web/tools campaign catalogs and worker
 aliases, with its player-notes document in the scheduled source configuration.
 Campaign abbreviations match whole words so ordinary words such as "analysis"
@@ -163,7 +170,10 @@ Before editing, identify every applicable row:
 Living Chronicle HTML is read directly from `content/chronicles/<campaign>.html`
 by `apps/web/app/(site)/campaigns/[id]/chronicle/route.ts`; it is not a
 `content_documents` row. `scripts/sync-chronicle.mjs` rebuilds it from each
-campaign's notes and builder. HOE and SoD additionally read their own
+campaign's notes and builder. It retries when the source or generated output
+is newer than the served file, even if the source export is unchanged.
+The served HTML is replaced atomically after a successful build.
+HOE and SoD additionally read their own
 `session-sequences.json` beside `session-images.json`, through
 `scripts/lib/chronicle-story.mjs`. Sequences cycle in the existing hero area
 without controls; the original single-image map remains the fallback. Keep
@@ -184,19 +194,57 @@ desktop executable can remain behind after updates and must not take priority.
 Failed chapter runs return a nonzero exit code, including exhausted failures
 on subsequent daily runs, so Task Scheduler exposes the stalled queue. It runs
 with each campaign's skill in `~/.codex/skills/<campaign>-chronicle-scenes`.
-A chapter is drafted only when it is newer than the highest key in that
-campaign's `session-images.json`, has real notes (400+ words) unchanged for 12h,
-Codex's scene brief quotes the notes verbatim (verified by the script), and the
-skill reports no missing required portrait. Drafts, briefs and the ledger live in
+A chapter enters the queue when it is newer than the highest key in that
+campaign's `session-images.json` and has real notes (400+ words) unchanged for 12h.
+Codex proposes up to four distinct moments from those notes, varying the focal
+character where the source supports it. The queue checks each candidate's
+verbatim evidence and available portrait references before drawing one eligible
+scene. The random draw gives better odds to scenes whose casts have appeared less
+often in the prior six illustrated chapters of the same campaign, with extra
+weight on repetition from the immediately preceding illustration. A single
+eligible scene can still be used. Cast history comes from the approved queue
+entry matching the current image URL, using its saved cast or legacy brief.
+Artwork without a matching cast record contributes no appearances.
+Drafts, selected briefs and the ledger live in
 `artwork-drafts/chronicle-queue/` (git-ignored, never served); the only writer
 of served files is the publish step (`approve`, or automatically after a draft
-whose Codex self-review passed; `CHRONICLE_ART_AUTO_APPROVE=0` disables that),
+whose Codex self-review and independent A2A review both passed; `CHRONICLE_ART_AUTO_APPROVE=0` disables that),
 which writes the WebP under
 `apps/web/media/images/chronicles/<campaign>/`, the chapter's key in
 `session-images.json`, then rebuilds and copies `content/chronicles/<campaign>.html`
-exactly as `sync-chronicle.mjs` does. A draft whose self-review failed stays
-queued for manual `approve`/`reject`. Auto-published files are working-tree
+exactly as `sync-chronicle.mjs` does. A draft whose self-review or independent review failed stays
+unpublished for automatic retries. Manual commands remain optional operator tools. Auto-published files are working-tree
 changes: they are not committed or pushed by the task.
+
+Independent artwork review runs through `scripts/lib/chronicle-art-review.mjs`
+and a separate `scripts/chronicle-art-reviewer.mjs` process. The worker binds only
+127.0.0.1 on an ephemeral port with a per-run bearer secret. It exposes an A2A
+0.3.0 Agent Card, JSON-RPC `message/send` (blocking) and `tasks/get`; streaming,
+push notifications, and continuation are not supported. Tasks expire with the
+worker. Local file references are private, campaign-scoped paths, not public URLs.
+The worker rereads canonical player notes, verifies the scene brief, and supplies
+the actual bitmap, approved portraits, and campaign review rules to a fresh,
+read-only Codex session through `scripts/lib/chronicle-art-codex.mjs`. It has no
+publish operation and never receives the generator's self-review. Its verdict is
+`pass`, `needs-revision`, or `unable-to-verify`, with specific findings. A failed
+visual review permits one new generation with those findings and another fresh
+review. Review errors, malformed results, and exhausted revisions hold the draft
+unpublished for automatic retries; they never fall back to self-review-only auto-publication.
+No routine human review is required. Unavailable reviews retry the same bitmap;
+visible defects trigger redrafting with review feedback and a simpler documented
+composition. Persistent failures back off from one day to at most seven days.
+Missing sources or required portraits remain unpublished and are periodically
+rechecked, never invented. Retry work is bounded by the existing per-run limit,
+old pending chapters remain eligible after newer chapters publish, and pending
+drafts never stop processing of other campaigns.
+The returned SHA-256 must match the actual draft at automatic publication.
+`independent-reviews.json` in each draft directory and the queue ledger preserve
+revision findings; the local review page displays the verdict and findings.
+`node scripts/chronicle-art.mjs review <campaign> <n>` reviews an existing queued
+bitmap without publishing or generating. Manual `approve` remains an explicit
+human override. Existing approved artwork is not retroactively changed.
+These scripts are read by the existing user-level task on its next invocation;
+no website build, service restart, public endpoint, or DB content sync is needed.
 
 The same helper reads optional `session-videos.json` chapter-to-MP4 mappings.
 Accepted videos live alongside Chronicle artwork under `/media/images/` (the
@@ -206,17 +254,27 @@ when reduced motion is requested. These content-only changes need no app build.
 
 A change is not complete until the writer has checked for other writers. Search the repository and scheduler for the field, URL prefix, filename, or table being changed. Run `pnpm arch:preflight` again after the edit, plus the domain-specific tests. Report any sign-in gate or service permission that prevents rendered verification.
 
-## WoW Forever groups
+## Campaign artwork motion
 
-The hub's `LandscapeBackdrop.tsx` serves the locally stored
-`/media/images/wow-forever/zephras-landscape.mp4` and its WebP poster.
-The clip is sourced from the Zephras Isle landscape on Blizzard's official
-`https://worldofwarcraft.blizzard.com/en-us/forever/` page. It loads only
-when visible and motion is allowed, pauses offscreen, and exposes a pause
-control. Reduced-motion and data-saving visitors start on the still and can
-explicitly opt into playback with Play landscape; playback failure uses the still.
-The hub layout is styled in `warcraft.module.css`; no sync job rewrites
-these assets or styles. Changes require website build and slot activation.
+`/` renders the same campaign cards as `/calendar` through `AdventureFoldCard.tsx`.
+`/campaigns/[id]` supplies the same motion to its `campaign-hero` block at
+render time. `lib/campaignArtworkMotion.ts` pairs the A New Adventure,
+Bloody Endeavor II, Heroes of Emberstran, Might of Dragons, and Souls of Destiny headers with
+`/media/images/campaigns/a-new-adventure-motion-v1.mp4`,
+`/media/images/campaigns/bloody-endeavor-ii-motion-v1.mp4`,
+`/media/images/campaigns/heroes-of-emberstran-smoke-v3.mp4`,
+`/media/images/campaigns/might-of-dragons-motion-v1.mp4`, and
+`/media/images/campaigns/souls-of-destiny-motion-v2.mp4`, respectively.
+`CampaignArtworkMotion.tsx` plays each silent loop inline while visible
+without playback controls. The image media route serves MP4 byte ranges
+for inline video clients. The normal campaign header stays available for
+reduced motion, data saving, and load failures. The scheduled
+campaign header sync owns the original stills. The approved motion assets
+are maintained separately and should be reviewed if a source header changes.
+Both views preserve the campaign header crop. No layout or campaign data is
+written. Activating the code requires a production build and slot switch.
+
+## WoW Forever groups
 
 `/wow-forever` and `/wow-forever/chronicles` resolve the signed-in profile ID
 against `groups[].members` in DB-first `wow-forever.json`. Group roster,
@@ -226,7 +284,11 @@ remain at the hub level. Legacy documents become Group A with the original
 six invited profile IDs and an empty Group B in memory. Admin group forms
 persist through `writeContent`, keeping SQLite and JSON aligned. Character
 and chapter actions target a group; character edits recheck membership on
-the server. No scheduler owns this document; the seed script preserves it. A player with hidden: true remains stored with membership intact but is excluded from the displayed roster and crew count. Clearing the flag restores their entry; roster hiding does not change access.
+the server. The daily WoW Armory automation updates character details and service
+status in this document. The seed script preserves it. A player with hidden:
+true remains stored with membership intact but is excluded from the displayed
+roster and crew count. Clearing the flag restores their entry; roster hiding does
+not change access.
 Website code requires a production build and slot activation.
 
 Members assigned to multiple WoW parties receive a party-name switcher on the
@@ -235,9 +297,39 @@ use the same party names in navigation and can configure optional member-facing
 `groups[].partyName`. Chronicle links and back links preserve the selected
 party; selection still passes the server-side membership filter.
 
+The hub renders Alts, Auction House Economy, and Dungeons in that order.
+`economy/EconomySection.tsx` renders the personal ticker, chart, and catalog
+on `/wow-forever#economy`. The hero links directly to the section. The former
+`/wow-forever/economy` URL checks party access and redirects to the matching
+party's section. Economy reads the shared realm and faction from DB-first hub
+content. A faction and ruleset label such as Alliance · PvP is normalized
+before looking up scans. The Economy section is
+read-only. The existing `/api/wow-forever/auction-scan` accepts
+`SGAuctionScan.lua` or equivalent JSON from invitees and admins.
+`lib/auctionScanStore.ts` owns
+`wow_auction_scans` and `wow_auction_prices`; these records have no JSON mirror
+or scheduler. Re-uploading the same realm, faction, and timestamp is a no-op.
+For the North American PvP Alliance and Horde markets, the signed-in Economy
+page checks Blizzard's Forever listings and commodities feeds on access
+through `lib/blizzardAuctionMarket.ts`. It reads Battle.net credentials from
+the runtime environment or the workspace's local environment file. The importer
+uses Blizzard's snapshot time, scopes stored snapshots to the feed, keeps the
+last successful result on failure, and throttles refresh attempts. The catalog
+shows the lowest listed price per unit. The chart plots up to 30 Eastern days
+from observed unit-weighted median prices, using the public Auction House open
+market archive through `/api/wow-forever/auction-history` for hourly history.
+Five- and ten-day moving averages require observations on each day of the
+window. Missing prices stay blank. `economy/sampleMarket.ts` provides labelled sample candles until
+the first matching scan. The Find items tab contains the catalog and watchlist.
+The ticker shows only the signed-in player's watched items with available
+prices. Watchlists use browser storage scoped to the player profile. Production code
+changes require a site build and slot activation.
+
 Might of Dragons uses `mod-chronicle-poc/build-chronicle.mjs`, its player-notes
 source in `google-doc-sources.json`, and the `might-of-dragons` Chronicle sync
-configuration. Its five documented characters have no inferred player identities.
+configuration. Repeated session numbers before the appendix retain their source
+labels and render under distinct anchors. Its five documented characters have no
+inferred player identities.
 The campaign page reads the shared Session Summaries Google Doc, like other campaigns.
 Raw player notes remain in Chronicles and the Brain Vault rather than being copied into
 `session_summaries`. Sparse chapters remain verbatim; artwork is not queued without an approved campaign skill.
@@ -249,8 +341,32 @@ ended nights, and formats dates in the configured calendar timezone. No schedule
 copies calendar dates into `wow-forever.json`; legacy `schedule` and `nextNight`
 fields are not rendered or edited. Feed failure shows an explicit calendar link,
 never stale manual plans. Party-specific goals use groups[].objective with the shared objective as fallback; realm and faction remain shared and DB-first. The game-night plans form saves the goal only to its selected group through writeContent.
-The hub retains its full-width painted world background, torn parchment planning
-band and full-width animated Chronicles landscape. The torn mask lives at
+
+The daily WoW Armory automation writes `serviceStatus` to DB-first
+`wow-forever.json` through `writeContent()`. `maintenance` contains an
+official Blizzard source URL, an Eastern calendar date, and ISO timestamps
+for the start and end when Blizzard confirms the hours. The WoW page shows
+the notice beside Next game night and expires it at the end of the published
+window or date. Official server status and maintenance links stay available.
+`armory` tracks the latest check, the last complete verification and the
+number of pending profiles. A failed lookup keeps the saved character data
+and is retried on the next run. A game maintenance notice does not change
+Armory verification status.
+
+After saving profile details, the daily Armory automation runs
+`pnpm --filter web exec tsx scripts/refresh-warcraft-portraits.ts`. This checks the
+official character-specific render for each named character in both parties,
+including entries that already have a portrait. It trims empty space from
+Blizzard's transparent render and fits the entire character inside the oval
+portrait frame. It saves a WebP named by its content hash under
+`apps/web/media/images/wow-forever/characters/`, and updates `players[].image`
+and applicable legacy mirrors through `writeContent()`. A missing, ambiguous,
+or failed render preserves the saved image and is retried on the next run.
+Portrait checks are reported separately from profile verification. The dynamic
+media route serves new files immediately, and changed image URLs bypass cached
+portraits without a build or restart.
+The hub retains its full-width painted world background and torn parchment
+planning band. The existing Chronicles reader retains its direct route. The torn mask lives at
 `/media/images/wow-forever/torn-fiber-mask-v3.svg`; roster entries remain open
 and unboxed against the world backdrop. The Alliance emblem is locally stored as
 `/media/images/wow-forever/blizzard-alliance-logo.png`, sourced from Blizzard's
@@ -263,13 +379,12 @@ is `artwork-drafts/wow-azeroth-cinematic.pcraft`; the source remains intact.
 Hub action buttons use a forged gold/enamel CSS treatment with hover-only light
 sweep, pressed and focus states, and reduced-motion support. The EffectCraft
 visual study is `artwork-drafts/wow-forged-action-study_00000.png`; buttons stay semantic
-links/buttons rather than raster images. Landscape media is retained at its full
-composition, with a pause control; FilmCraft inspection confirms a 15.55s clip.
+links/buttons rather than raster images.
 
 The hero title uses Blizzard's transparent `blizzard-forever-logo.png` from the
 official Forever page (alt text supplies the accessible h1). Torn seams use a
 continuous polygon mask with no displaced alpha islands; hero artwork underlaps
-the parchment by 150px and the full-width landscape overlaps adjacent sections.
+the parchment by 150px.
 This keeps the fixed world background from leaking through the hero/parchment seam.
 
 The v3 tear silhouette follows the Forever reference: broad uneven coastlines
@@ -292,19 +407,107 @@ Dungeon progress on `/wow-forever` uses `DungeonProgress.tsx` and the catalog in
 `lib/warcraftDungeons.ts`. Checks are party-scoped in
 `groups[].dungeonCompletions` in DB-first `wow-forever.json`, keyed by dungeon ID
 with completed player names. Missing values mean completion is unrecorded.
+New checks submitted by the dungeon roster use normalized
+`character:<character name>` keys in those arrays. Existing player-name
+checks remain readable and convert to character keys when edited. The journal
+groups dungeons by zone alphabetically and preserves catalog order within each
+zone. Each dungeon shows cleared mains and owned alts, counts each player with a recorded clear
+once, and folds the remaining list under a count of characters without a recorded clear.
+Update clears shows eligible characters. Alternate checks are
+saved in the character's source group, and Group A ownership authorizes edits
+to that player's Group B alts. The action verifies the exact submitted
+character, source group, ownership and blocked status. Other players' checks
+remain read-only for members.
 `updateWarcraftDungeon` validates the catalog, visible roster, and current party
 membership after session lookup. Players may set or clear only their own checks;
 admins may update any visible player. Saves use `writeContent` for DB/file parity.
-The dungeon name cells load decorative WebP crops from
+The dungeon cards load decorative WebP cover art from
 `/media/images/wow-forever/dungeons/<dungeon-id>.webp`. The Forever dungeon
 screenshots are from Blizzard's official dungeon guide. Classic dungeon art
 comes from Blizzard's Encounter Journal assets. The filenames match the catalog
 IDs, and no scheduler rewrites the artwork or owns the checks. UI changes
 require build and slot activation.
 
+`lib/warcraftDungeonMaps.ts` maps dungeon IDs to the WoW Forever Map atlas
+images and interactive viewers. The cover displays the first floor of the
+atlas in the existing artwork slot, with the local WebP as its backdrop.
+Clicking it opens the full map in a new tab. Dire Maul previews North and links
+to the AzerothCompass viewer for all three wings.
+The location control in the header still shows the local entrance zone map.
 
-The Location column uses decorative WebP crops under
-`/media/images/wow-forever/locations/`. Rows with the same location share an
-image. Classic location art uses the in-game world maps, including regional map
-crops for Alterac Mountains, Blackrock Mountain, and Alcaz Island. Riverglades
-uses a still from Blizzard's official WoW Forever zone preview.
+Each dungeon card has a collapsed Dungeon quests list backed by the snapshot in
+`lib/warcraftDungeonQuests.ts`. It uses ForeverChanges dungeon quest IDs and
+links to the individual records. Keep objectives and pickups associated with
+the run in this list. Access attunements and out-of-instance preparation are
+outside the list. Faction and pickup details appear where sourced. Quest
+content updates ship with the app build.
+
+The Add an alt form at the bottom of `/wow-forever` saves directly to Group B
+(Azeroth Explorers) through `saveWarcraftHub()`. Group A and Group B members can
+add and edit their own alts. The form requests only character name and owner name; signed-in members are
+linked through their existing account. Admins identify a registered Warcraft
+owner by an unambiguous member name, without entering an email. New alts
+start with pending character details for the existing daily Armory automation. The server checks membership and ownership for self-service
+writes. The Group A roster uses the
+alternate's profile ID to find its primary player, with the Group B membership
+mapping as a fallback for older records. Characters without a visible Group A
+owner appear under Other alts. Admins can assign an owner from Group A. Only the
+main portraits participate in roster animations.
+
+Group A's `/wow-forever` roster uses `RosterTurns.tsx` to randomly choose a
+portrait visit or a kobold encounter. The first eligible turn is a fight.
+Later encounters have a one-in-three chance and take priority after two portrait
+visits when a defender is fully visible. Each turn type picks a random eligible
+actor from those who have played it the fewest times. The shared minute
+cooldown starts when a turn finishes and the portrait is restored. A turn
+requires either a viewport at least 720px wide and 600px tall or a viewport
+at least 1024px wide with a primary input that supports hover and fine pointing.
+The height check keeps animation off phones in landscape. It skips hidden tabs, offscreen actors,
+and actors whose level effect is playing. Reduced motion lights the pendant
+rims in sequence. Full playback loads the selected Group A character's sprite
+through the image route only when their turn starts. Five character sheets are
+stored alongside the Armory portraits, Xypher uses `xypher-mage-sprites-v1.webp`,
+and the druid also loads `druid-bear-form-v2.webp`. All sheets use four walk
+poses and four action poses. The bear walks and mauls using its own sheet
+between the druid's shapeshifts. The actor falls back to the visible portrait
+or initials if their sprite is unavailable.
+During a portrait visit the actor aims at other pendant rims. During a fight
+`koboldEncounter.ts` coordinates two sprites, three exchanges, and a
+class-specific finishing move. The kobold collapses using
+`kobold-miner-defeat-v1.webp` and stays down before the defender returns.
+Every defender faces a second kobold from the opposite side and uses a class
+move to regain space or turn the fight. Xypher uses a frost burst and distinct
+fire and frost projectiles that travel from the caster to their targets.
+The opponent and defender combat sheets load on demand. Other roster turns
+and Group A level strikes wait for the encounter to finish. A queued fight
+lets active strikes finish and holds off new ones. Reduced-motion
+visitors receive pendant highlights only. Both turn types position actors
+relative to the roster and restore the defender's pendant on completion or
+cancellation.
+No content job owns this effect. Activation requires a site build and slot switch.
+
+Xikar Lionmaine is Larry's main in Group A. His hunter walk-and-shoot sheet
+is `characters/xikar-lionmaine-action-v1.webp` and his four combat poses
+are `characters/xikar-duel-v1.webp` under the WoW media directory. Both
+load through the existing turn controller. Hunter encounters use ranged
+arrows, a retreat past the attacker, and finishing shots against both kobolds.
+Xypher Wingbrow is stored in Larry's Group B alternates.
+
+A hunter's optional `players[].pet` stores the confirmed active Armory pet's
+name, family, level, local image and Blizzard render source URL. The roster
+shows the companion below its owner's character facts and links to that
+character's Armory in a new tab. Pet metadata is refreshed by the same daily
+Armory automation. Missing pet evidence preserves the previously saved pet.
+
+Dungeon location labels open the in-game map from
+`/media/images/wow-forever/location-previews/` on hover, focus, or tap. Classic
+locations use the in-game world maps. Riverglades uses the in-game UiMapArt
+from Forever, sourced from https://undying.app/zones/riverglades.
+
+Territory labels come from the location catalog in `lib/warcraftDungeons.ts` and describe the outdoor dungeon approach.
+
+The WoW Forever dungeon and battleground sections use independent HTML details
+controls. They share the alphabetical zone grouping and card header. Battleground
+cards show team sizes, objectives, and Alliance battlemasters and load artwork from
+`/media/images/wow-forever/battlegrounds/`, with Classic battleground maps and
+Blizzard's official Darkspear Islands guide artwork.

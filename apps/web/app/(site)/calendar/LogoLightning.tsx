@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef } from "react";
+import { cardBorder, findNextGamePanel } from "./cardLightning";
 
 // Inner edges of each wing — the sides that face each other across the open
 // gap above the dragon's back.  x stays in 0.27–0.34 / 0.64–0.72 range.
@@ -145,6 +146,85 @@ export function LogoLightning({ src, alt, width, height, className, priority }: 
     let frame    = 0;
     let currentStrike: LightningStrike | null = null;
     let lightningTimer: number;
+    // A viewport overlay lets the current cross the header without being clipped
+    // by the logo or its filtered ancestors. It never intercepts a click.
+    const cascadeCanvas = document.createElement("canvas");
+    cascadeCanvas.setAttribute("aria-hidden", "true");
+    Object.assign(cascadeCanvas.style, {
+      position: "fixed", inset: "0", width: "100%", height: "100%",
+      pointerEvents: "none", zIndex: "40",
+    });
+    document.body.appendChild(cascadeCanvas);
+    const cascadeCtx = cascadeCanvas.getContext("2d");
+    let cascade: { target: HTMLElement; born: number | null; color: string; landing: number } | null = null;
+    let strikesUntilCascade = pick([1, 2, 3]);
+    const canCascade = () => window.innerWidth >= 768
+      && Math.min(window.screen.width, window.screen.height) >= 600
+      && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function drawCascade(now: number) {
+      if (!cascadeCtx) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      if (cascadeCanvas.width !== Math.round(w * dpr) || cascadeCanvas.height !== Math.round(h * dpr)) {
+        cascadeCanvas.width = Math.round(w * dpr);
+        cascadeCanvas.height = Math.round(h * dpr);
+      }
+      const c = cascadeCtx;
+      c.setTransform(dpr, 0, 0, dpr, 0, 0);
+      c.clearRect(0, 0, w, h);
+      if (!cascade || cascade.born === null) return;
+      const age = now - cascade.born;
+      const logo = wrapper!.getBoundingClientRect();
+      const card = cascade.target.getBoundingClientRect();
+      if (!canCascade() || age > 4050 || document.hidden || logo.bottom < 0 || card.top > h || !cascade.target.isConnected) {
+        cascade = null;
+        return;
+      }
+      const source = { x: logo.left + logo.width * .5, y: logo.top + logo.height * .15 };
+      const { perimeter, pointAt: pointOnBorder } = cardBorder(card);
+      const landing = cascade.landing * perimeter;
+      const end = pointOnBorder(landing);
+      c.lineCap = "round";
+      c.lineJoin = "round";
+      c.shadowColor = cascade.color;
+      if (age >= 100 && age < 700) {
+        const progress = Math.min(1, (age - 100) / 320);
+        const path = makeBoltPath(source, end, 18, 0);
+        const count = Math.max(2, Math.ceil(path.length * progress));
+        c.globalAlpha = Math.min(1, (700 - age) / 200);
+        c.shadowBlur = 10;
+        c.strokeStyle = cascade.color;
+        c.lineWidth = 1.7;
+        strokePath(c, path.slice(0, count));
+        c.strokeStyle = "#eef6ff";
+        c.lineWidth = .7;
+        strokePath(c, path.slice(0, count));
+      }
+      if (age >= 420) {
+        const progress = Math.min(1, (age - 420) / 3300);
+        const length = Math.min(55, perimeter * .06);
+        const bolt = Array.from({ length: 16 }, (_, i) => {
+          const fraction = i / 15;
+          const distance = landing + progress * (perimeter + length) - length * (1 - fraction);
+          const flicker = .4 + .6 * Math.abs(Math.sin(i * 3.7 + Math.floor(age / 75) * 2.4));
+          const jag = (i % 2 === 0 ? 1 : -1) * Math.sin(fraction * Math.PI) * flicker * 6;
+          return pointOnBorder(distance, jag);
+        });
+        c.globalAlpha = Math.min(1, (age - 420) / 125, (4050 - age) / 330);
+        c.shadowBlur = 12;
+        c.strokeStyle = cascade.color;
+        c.lineWidth = 2.4;
+        strokePath(c, bolt);
+        c.shadowBlur = 4;
+        c.strokeStyle = "#effaff";
+        c.lineWidth = .9;
+        strokePath(c, bolt);
+      }
+      c.globalAlpha = 1;
+      c.shadowBlur = 0;
+    }
 
     function fitCanvas() {
       const rect = wrapper!.getBoundingClientRect();
@@ -154,18 +234,24 @@ export function LogoLightning({ src, alt, width, height, className, priority }: 
     }
 
     function loop(now: number) {
+      frame = 0;
       if (disposed || !canvas || !ctx) return;
+      // Give a strike its full lifetime even if the browser delayed its first frame.
+      if (currentStrike && currentStrike.lastJitter === 0) {
+        currentStrike.born = now;
+        currentStrike.lastJitter = now;
+        if (cascade?.born === null) cascade.born = now;
+      }
       ctx.clearRect(0, 0, canvas.width, canvas.height);
+      drawCascade(now);
 
       if (currentStrike) {
         const alive = drawLightningStrike(ctx, currentStrike, now);
         if (!alive) currentStrike = null;
       }
 
-      if (currentStrike !== null) {
+      if (currentStrike !== null || cascade !== null) {
         frame = requestAnimationFrame(loop);
-      } else {
-        frame = 0;
       }
     }
 
@@ -175,6 +261,8 @@ export function LogoLightning({ src, alt, width, height, className, priority }: 
 
     function spawnLightning() {
       if (disposed || !canvas) return;
+      lightningTimer = window.setTimeout(spawnLightning, rand(3500, 8000));
+      if (document.hidden || ctx?.isContextLost()) return;
       fitCanvas();
       const w = canvas.width;
       const h = canvas.height;
@@ -192,8 +280,20 @@ export function LogoLightning({ src, alt, width, height, className, priority }: 
         lastJitter:   0,
         a, b,
       };
+      if (cascadeCtx && !cascade && canCascade()) {
+        const target = findNextGamePanel(document);
+        const logoRect = wrapper!.getBoundingClientRect();
+        const targetRect = target?.getBoundingClientRect();
+        const wingHeight = logoRect.top + logoRect.height * .15;
+        if (target && targetRect && wingHeight >= 0 && targetRect.top < window.innerHeight && targetRect.top > logoRect.bottom) {
+          strikesUntilCascade -= 1;
+          if (strikesUntilCascade <= 0) {
+            cascade = { target, born: null, color: currentStrike.color, landing: Math.random() };
+            strikesUntilCascade = pick([2, 3, 4]);
+          }
+        }
+      }
       ensureLoop();
-      lightningTimer = window.setTimeout(spawnLightning, rand(3500, 8000));
     }
 
     lightningTimer = window.setTimeout(spawnLightning, rand(2000, 5000));
@@ -202,6 +302,7 @@ export function LogoLightning({ src, alt, width, height, className, priority }: 
       disposed = true;
       cancelAnimationFrame(frame);
       clearTimeout(lightningTimer);
+      cascadeCanvas.remove();
     };
   }, []);
 

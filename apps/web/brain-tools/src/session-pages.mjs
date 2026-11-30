@@ -92,14 +92,17 @@ export async function syncSessionPages({ vaultRoot, dataDir, sources, campaigns 
     const latestMeta = latestPage ? parseFrontmatter(latestPage.text) : null;
     const bodyHash = latestMeta ? createHash("sha256").update(latestMeta.body).digest("hex") : "";
     const old = prior.campaigns?.find((item) => item.vaultCampaign === campaign.vaultCampaign)?.latestSession;
-    report.push({ campaign: campaign.name, vaultCampaign: campaign.vaultCampaign,
+    const latestPath = latestPage ? `wiki/sessions/${safe(campaign.vaultCampaign)}/${latestPage.name}` : "";
+    const visibility = latestMeta?.frontmatter.visibility || latestMeta?.frontmatter.audience || latestMeta?.frontmatter.access || "players";
+    report.push({ campaignId: campaign.id, campaign: campaign.name, vaultCampaign: campaign.vaultCampaign,
       latestNotes: noteLatest, latestSummary: summaryLatest, latestPublished: latest,
       latestSession: latestPage ? {
         title: latestPage.text.match(/^#\s+(.+)$/m)?.[1] || latestPage.name.replace(/\.md$/, ""),
-        path: `wiki/sessions/${safe(campaign.vaultCampaign)}/${latestPage.name}`,
+        path: latestPath,
         bodyHash,
-        visibility: latestMeta.frontmatter.visibility || latestMeta.frontmatter.audience || latestMeta.frontmatter.access || "players",
-        indexedAt: old?.bodyHash === bodyHash ? old.indexedAt || null : null,
+        visibility,
+        indexedAt: old?.bodyHash === bodyHash && old.path === latestPath && old.visibility === visibility
+          ? old.indexedAt || null : null,
       } : null,
       summaryBehindNotes: noteLatest > summaryLatest });
   }

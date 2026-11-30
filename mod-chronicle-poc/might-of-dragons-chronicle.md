@@ -241,9 +241,21 @@ The cult's proper name is Bane of Nethyndria. Their methods of using dragons in 
 	Character level at end of the session
 	2
 	Sessions played at that level
-	
-
-Reputation:
+	09 – Farther Roads: Gay Pirates, Gayer Sex
+Session Date:  11/11/2026
+In-game Date:  23rd of Nessare 1246
+Session Starting Location:  On Boat going to Bonegate
+Players missing this Session: Anabella (Emchi)
+Annabella says racist things against Half Orcs and then proceeds to throw up the rest of the time.
+On gay pirate ship (literally had the pride flag on the mast). Onog learns about gay sex.
+The horses are Cici Sea Horses. If they eat Burton Berries they don’t get hungry for a long time. We have no Burton Berries, so go to cove to get them. Burton Berries apparently can become evil? Fight Burton Berriez and weird Panther.
+Have 63 Burton Berries (Feed them to our horses so they do not have to eat for 4 months)
+ – The End of the Session – 
+4
+	Character level at end of the session
+	3
+	Sessions played at that level
+	Reputation:
 Friendly, Neutral, Hostile, Unknown
 
 

@@ -8,6 +8,7 @@ import type {
   CampaignJourneysDocument,
   CampaignJourneyStop,
 } from "@/lib/campaignJourneys";
+import type { LatestPlayerSession } from "@/lib/latestCampaignSession";
 import styles from "./CampaignJourneysClient.module.css";
 
 const MAP_HEIGHT = (788 / 1400) * 100;
@@ -157,8 +158,10 @@ interface LocatedStop {
 
 export function CampaignJourneysClient({
   document,
+  latestSessions,
 }: {
   document: CampaignJourneysDocument;
+  latestSessions: Record<string, LatestPlayerSession>;
 }) {
   const plottedCampaigns = useMemo(
     () => document.campaigns.filter((campaign) => campaign.stops.length > 0),
@@ -913,35 +916,47 @@ export function CampaignJourneysClient({
           )}
 
           <div className="grid gap-2">
-            {latestVisibleStops.map(({ campaign, stop }) => (
-              <button
-                key={campaign.id}
-                type="button"
-                onClick={() => selectStop(campaign, stop)}
-                className={`${styles.impactCard} group rounded-xl border border-white/10 p-4 text-left transition hover:-translate-y-0.5 hover:border-white/25`}
-              >
-                <div className="flex items-start gap-3">
-                  <span
-                    className="mt-1 h-3 w-3 shrink-0 rounded-full"
-                    style={{
-                      backgroundColor: campaign.color,
-                      boxShadow: `0 0 14px ${campaign.color}`,
-                    }}
-                  />
-                  <span className="min-w-0">
-                    <span className="block truncate font-cinzel text-xs text-white">
-                      {campaign.name}
-                    </span>
-                    <span className="mt-1 block text-xs text-white/45">
-                      {stop.location} · {stop.session}
-                    </span>
-                    <span className="mt-2 block text-xs leading-5 text-white/65">
-                      {stop.impact?.title ?? stop.title}
-                    </span>
-                  </span>
+            {latestVisibleStops.map(({ campaign, stop }) => {
+              const latest = progress === 100 ? latestSessions[campaign.id] : undefined;
+              return (
+                <div key={campaign.id} className={`${styles.impactCard} rounded-xl border border-white/10`}>
+                  <button
+                    type="button"
+                    onClick={() => selectStop(campaign, stop)}
+                    className="w-full rounded-xl p-4 text-left transition hover:bg-white/5"
+                  >
+                    <div className="flex items-start gap-3">
+                      <span
+                        className="mt-1 h-3 w-3 shrink-0 rounded-full"
+                        style={{
+                          backgroundColor: campaign.color,
+                          boxShadow: `0 0 14px ${campaign.color}`,
+                        }}
+                      />
+                      <span className="min-w-0">
+                        <span className="block truncate font-cinzel text-xs text-white">
+                          {campaign.name}
+                        </span>
+                        <span className="mt-1 block text-xs text-white/45">
+                          {latest && "Last mapped stop · "}{stop.location} · {stop.session}
+                        </span>
+                        <span className="mt-2 block text-xs leading-5 text-white/65">
+                          {stop.impact?.title ?? stop.title}
+                        </span>
+                      </span>
+                    </div>
+                  </button>
+                  {latest && (
+                    <div className="mx-4 mb-4 border-t border-white/10 pt-2 text-xs leading-5 text-white/65">
+                      <p>Latest session · {latest.title}</p>
+                      <a href={latest.href} className="text-violet-200 underline underline-offset-4">
+                        Read session notes
+                      </a>
+                    </div>
+                  )}
                 </div>
-              </button>
-            ))}
+              );
+            })}
           </div>
 
           {document.campaigns

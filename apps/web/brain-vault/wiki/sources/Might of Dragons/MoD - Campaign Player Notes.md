@@ -5,11 +5,11 @@ visibility: players
 tags: [source, google-doc, player-notes]
 source_raw: "raw/might-of-dragons-player-notes.md"
 source_url: "https://docs.google.com/document/d/1SnaAoT3QroSE480rDqjxJKr5yqdJoo_fJwS9hKN1-LU/edit"
-source_hash: "ce771432369f91b9bd07a7bae6e839b91f84724800bb2d5b47f167ab4e54e03f"
+source_hash: "d68917b0235b73c158850b3aa6fabdd0314102cabe6eb5ce891ba3f60f972509"
 source_status: processed
 raw_status_before_import: "stale"
-imported_at: "2026-11-06T15:46:28.957Z"
-pulled_at: "2026-11-06T15:46:28.883Z"
+imported_at: "2026-11-14T15:45:33.278Z"
+pulled_at: "2026-11-14T15:45:33.208Z"
 ---
 
 # MoD - Campaign Player Notes
@@ -17,15 +17,15 @@ pulled_at: "2026-11-06T15:46:28.883Z"
 Campaign: Might of Dragons
 Source: [Google Doc](https://docs.google.com/document/d/1SnaAoT3QroSE480rDqjxJKr5yqdJoo_fJwS9hKN1-LU/edit)
 Raw source: [[raw/might-of-dragons-player-notes.md]]
-Raw hash: `ce771432369f91b9bd07a7bae6e839b91f84724800bb2d5b47f167ab4e54e03f`
-Imported: 2026-11-06T15:46:28.957Z
+Raw hash: `d68917b0235b73c158850b3aa6fabdd0314102cabe6eb5ce891ba3f60f972509`
+Imported: 2026-11-14T15:45:33.278Z
 
 ## Imported Notes
 
 # MoD - Campaign Player Notes
 
 Source: [Google Doc](https://docs.google.com/document/d/1SnaAoT3QroSE480rDqjxJKr5yqdJoo_fJwS9hKN1-LU/edit)
-Pulled: 2026-11-06T15:46:28.883Z
+Pulled: 2026-11-14T15:45:33.208Z
 
 Players
 
@@ -270,9 +270,21 @@ The cult's proper name is Bane of Nethyndria. Their methods of using dragons in 
 	Character level at end of the session
 	2
 	Sessions played at that level
-	
-
-Reputation:
+	09 – Farther Roads: Gay Pirates, Gayer Sex
+Session Date:  11/11/2026
+In-game Date:  23rd of Nessare 1246
+Session Starting Location:  On Boat going to Bonegate
+Players missing this Session: Anabella (Emchi)
+Annabella says racist things against Half Orcs and then proceeds to throw up the rest of the time.
+On gay pirate ship (literally had the pride flag on the mast). Onog learns about gay sex.
+The horses are Cici Sea Horses. If they eat Burton Berries they don’t get hungry for a long time. We have no Burton Berries, so go to cove to get them. Burton Berries apparently can become evil? Fight Burton Berriez and weird Panther.
+Have 63 Burton Berries (Feed them to our horses so they do not have to eat for 4 months)
+ – The End of the Session – 
+4
+	Character level at end of the session
+	3
+	Sessions played at that level
+	Reputation:
 Friendly, Neutral, Hostile, Unknown
 
 

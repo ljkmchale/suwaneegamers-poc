@@ -2,6 +2,7 @@ import { findCampaign, getActiveCampaigns, type CampaignPartyMember, type Portal
 import { findRosterCharacter, rosterDescriptor, rosterStatusLabel } from "@/lib/campaignRoster";
 import { getCampaignRoster } from "@/lib/campaignRosterData";
 import { readContent } from "@/lib/contentFiles";
+import type { LatestPlayerSession } from "@/lib/latestCampaignSession";
 import type { PageItem } from "@/lib/pageBlocks";
 
 interface CharacterIntroduction {
@@ -79,8 +80,9 @@ function layoutCard(id: string, internalItems: unknown[]): PageItem {
   };
 }
 
-export function buildCampaignSessionsCard(campaign: PortalCampaign): PageItem | null {
-  if (!campaign.sessionSummaries?.length) return null;
+export function buildCampaignSessionsCard(campaign: PortalCampaign, latest?: LatestPlayerSession): PageItem | null {
+  const summaries = campaign.sessionSummaries ?? [];
+  if (!summaries.length && !latest) return null;
 
   const sessionItems: unknown[] = [
     {
@@ -99,7 +101,18 @@ export function buildCampaignSessionsCard(campaign: PortalCampaign): PageItem | 
   ];
   let row = 2;
 
-  for (const [sessionIndex, session] of campaign.sessionSummaries.entries()) {
+  if (latest) {
+    sessionItems.push(
+      { id: "latest_session_title", type: "header", props: {
+        title: latest.title, eyebrow: "Latest session", color: "gold", size: "md", col: "1", row: String(row++),
+      } },
+      { id: "latest_session_notes", type: "link", props: {
+        label: "Read session notes", href: latest.href, col: "1", row: String(row++),
+      } },
+    );
+  }
+
+  for (const [sessionIndex, session] of summaries.entries()) {
     const sessionSlug = slugPart(session.title, `session-${sessionIndex + 1}`);
     sessionItems.push(
       {
@@ -145,8 +158,8 @@ export function buildCampaignSessionsCard(campaign: PortalCampaign): PageItem | 
   ]);
 }
 
-export function replaceCampaignSessionsCard(items: PageItem[], campaign: PortalCampaign): PageItem[] {
-  const sessions = buildCampaignSessionsCard(campaign);
+export function replaceCampaignSessionsCard(items: PageItem[], campaign: PortalCampaign, latest?: LatestPlayerSession): PageItem[] {
+  const sessions = buildCampaignSessionsCard(campaign, latest);
   const sessionsCardId = `${campaign.id}-sessions-card`;
   const withoutStoredSessions = items.filter((item) => item.id !== sessionsCardId);
 

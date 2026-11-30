@@ -1,11 +1,12 @@
 // Chronicle art queue: drafts a session hero image for each new chapter of the
 // five Living Chronicles with Codex (ChatGPT subscription, per-campaign skill),
-// then publishes it automatically when Codex's own review of the bitmap passed
-// (CHRONICLE_ART_AUTO_APPROVE=0 holds everything for manual approval).
+// then publishes automatically only after self-review AND independent A2A review pass
+// (CHRONICLE_ART_AUTO_APPROVE=0 pauses automatic publishing).
 //
 //   node scripts/chronicle-art.mjs scan                       what would be drafted (spends nothing)
 //   node scripts/chronicle-art.mjs run [--campaign id] [--chapter n] [--limit n] [--no-settle]
-//   node scripts/chronicle-art.mjs list                       drafts waiting for review
+//   node scripts/chronicle-art.mjs review <campaign> <n>      independently review an existing draft
+//   node scripts/chronicle-art.mjs list                       draft processing status
 //   node scripts/chronicle-art.mjs approve <campaign> <n> [--force]
 //   node scripts/chronicle-art.mjs reject  <campaign> <n> [--note "why"]
 //   node scripts/chronicle-art.mjs retry   <campaign> <n>     forget a decision so it is redrafted
@@ -26,12 +27,18 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
+import { runCodex, LimitError } from "./lib/chronicle-art-codex.mjs";
+import { reviewDraft, autoPublishable, collectReviewedDraft, retryDue, scheduleRetry, pendingChapter } from "./lib/chronicle-art-review.mjs";
 import { resolveArtRunner } from "./lib/chronicle-art-runner.mjs";
 import {
   CAMPAIGNS,
   readChapters,
+  readSessionImages,
   highestImaged,
   assessNotes,
+  recentPublishedCasts,
+  chooseScene,
+  checkScene,
   verifyBrief,
   slugify,
   asciiFold,
@@ -43,15 +50,10 @@ const WORK = path.join(QUEUE, ".work");
 const LEDGER = path.join(QUEUE, "queue.json");
 const LOCK = path.join(QUEUE, ".lock");
 
-const MODEL = process.env.CODEX_ART_MODEL?.trim();
 const SETTLE_HOURS = Number(process.env.CHRONICLE_ART_SETTLE_HOURS ?? 12);
 const DEFAULT_LIMIT = Number(process.env.CHRONICLE_ART_LIMIT ?? 2);
-const MAX_WAITING = Number(process.env.CHRONICLE_ART_MAX_WAITING ?? 6);
-const MAX_ATTEMPTS = 2;
 const AUTO_APPROVE = !["0", "false", "off"].includes(String(process.env.CHRONICLE_ART_AUTO_APPROVE ?? "1").toLowerCase());
 const CODEX_HOME = process.env.CODEX_HOME?.trim() || path.join(os.homedir(), ".codex");
-
-class LimitError extends Error {}
 
 const stamp = () => new Date().toISOString();
 const log = (message) => console.log(`[${stamp()}] ${message}`);
@@ -76,7 +78,17 @@ function withLock(fn) {
   fs.mkdirSync(QUEUE, { recursive: true });
   try {
     const age = Date.now() - fs.statSync(LOCK).mtimeMs;
-    if (age > 90 * 60_000) fs.rmSync(LOCK, { force: true });
+    if (age > 90 * 60_000) {
+      // Two chapters with bounded generation/review can exceed 90 minutes.
+      // Never steal the lock from a still-running queue process.
+      const owner = Number(fs.readFileSync(LOCK, "utf8"));
+      let alive = false;
+      if (Number.isInteger(owner) && owner > 0) {
+        try { process.kill(owner, 0); alive = true; }
+        catch (error) { alive = error.code !== "ESRCH"; }
+      }
+      if (!alive) fs.rmSync(LOCK, { force: true });
+    }
   } catch {
     // no lock
   }
@@ -140,10 +152,9 @@ function codexBin() {
 const BRIEF_SCHEMA = {
   type: "object",
   additionalProperties: false,
-  required: ["decline", "moment", "action", "location", "evidence", "participants", "heldObjects",
+  required: ["moment", "action", "location", "evidence", "participants", "heldObjects",
     "conditions", "relativeHeights", "missingPortraits", "titleSlug"],
   properties: {
-    decline: { type: ["string", "null"] },
     moment: { type: "string" },
     action: { type: "string" },
     location: { type: "string" },
@@ -170,6 +181,16 @@ const BRIEF_SCHEMA = {
   },
 };
 
+const SCENE_OPTIONS_SCHEMA = {
+  type: "object",
+  additionalProperties: false,
+  required: ["decline", "scenes"],
+  properties: {
+    decline: { type: ["string", "null"] },
+    scenes: { type: "array", items: BRIEF_SCHEMA },
+  },
+};
+
 const REVIEW_SCHEMA = {
   type: "object",
   additionalProperties: false,
@@ -182,51 +203,6 @@ const REVIEW_SCHEMA = {
   },
 };
 
-function runCodex({ prompt, schema, images = [], timeoutMs, tag }) {
-  fs.mkdirSync(WORK, { recursive: true });
-  const schemaFile = path.join(WORK, `${tag}.schema.json`);
-  const outFile = path.join(WORK, `${tag}.out.json`);
-  fs.writeFileSync(schemaFile, JSON.stringify(schema));
-  fs.rmSync(outFile, { force: true });
-  const args = [
-    "exec", ...(MODEL ? ["-m", MODEL] : []),
-    // The elevated Windows sandbox from the user's config cannot start from a
-    // scheduled task; the unelevated one still confines the run read-only.
-    "-c", 'windows.sandbox="unelevated"',
-    "--sandbox", "read-only",
-    "--skip-git-repo-check",
-    "-C", root,
-    "--output-schema", schemaFile,
-    "-o", outFile,
-    ...images.flatMap((image) => ["-i", image]),
-  ];
-  const started = Date.now();
-  const result = spawnSync(codexBin(), args, {
-    input: prompt,
-    encoding: "utf8",
-    timeout: timeoutMs,
-    maxBuffer: 64 * 1024 * 1024,
-    env: { ...process.env, CODEX_HOME },
-    windowsHide: true,
-  });
-  const transcript = `${result.stdout ?? ""}\n${result.stderr ?? ""}`;
-  fs.writeFileSync(path.join(WORK, `${tag}.log`), transcript);
-  if (/usage limit|rate.?limit|quota|too many requests|429/i.test(transcript) && !fs.existsSync(outFile)) {
-    throw new LimitError("Codex reports the ChatGPT plan limit is reached");
-  }
-  if (result.error || result.status !== 0 || !fs.existsSync(outFile)) {
-    const detail = result.error?.message ?? transcript.split("\n").filter((l) => /error/i.test(l)).slice(-3).join(" | ");
-    throw new Error(`codex exec failed (${result.status ?? "no exit"}): ${detail || "no output"}`.slice(0, 600));
-  }
-  let parsed;
-  try {
-    parsed = JSON.parse(fs.readFileSync(outFile, "utf8"));
-  } catch {
-    throw new Error("codex returned a message that is not valid JSON");
-  }
-  const sessionId = /session id:\s*([0-9a-f-]{20,})/i.exec(transcript)?.[1] ?? null;
-  return { parsed, sessionId, started };
-}
 
 function findGeneratedImage(sessionId, startedMs) {
   const base = path.join(CODEX_HOME, "generated_images");
@@ -248,19 +224,21 @@ function findGeneratedImage(sessionId, startedMs) {
 }
 
 // --- prompts -----------------------------------------------------------------
-function briefPrompt(campaign, chapter, chapterFile) {
+function briefPrompt(campaign, chapter, chapterFile, recentCasts) {
+  const recentNames = [...new Set(recentCasts.flat().map(person => person.name))];
   return [
-    `Use the ${campaign.skill} skill. This is step 1 of 2 for ${campaign.name}, session ${chapter.number}: choose the scene only. Do NOT generate any image and do NOT edit any file.`,
+    `Use the ${campaign.skill} skill. This is step 1 of 2 for ${campaign.name}, session ${chapter.number}: propose scene options only. Do NOT generate any image and do NOT edit any file.`,
     ``,
     `The complete notes for this one session are in ${path.relative(root, chapterFile)} (an exact extract of the canonical player notes). Read it completely, and read the skill's references/character-and-review-rules.md completely, before answering.`,
     ``,
-    `Select ONE visually strong moment that is explicitly documented in those notes, exactly as the skill's workflow step 1 requires. Rules:`,
+    `Return TWO to FOUR distinct, visually strong moments explicitly documented in these notes, each as a complete candidate scene brief. The script will pick one to illustrate. Use different focal characters and different events where supported. Return one scene if the notes support only one.`,
+    `Recent published artwork with known casts featured: ${recentNames.join(", ") || "no recorded cast"}. Look for documented actions by other characters as well. Keep the actual action owners and exclude unnecessary background characters.`,
     `- Prefer a documented moment with a minimal cast whose required approved portraits already exist in the skill's assets/. Inspect that directory before selecting the scene. If a candidate needs unavailable portraits, first look for another well-supported moment using available references; never invent or promote a portrait.`,
     `- evidence: at least two quotes copied VERBATIM from the notes (each at least 8 words, exact wording) that establish the moment, who acts, and the held objects. Do not paraphrase.`,
-    `- participants: a closed list of only the characters in the frame, each with species, what they are doing, and referencePortrait set to the exact file name from the skill's assets/ folder (or null when none exists). Never use files marked candidate or superseded.`,
+    `- participants: a closed list of only the characters in the frame, using the same canonical names as the skill. Include species, what each is doing, and referencePortrait set to the exact file name from the skill's assets/ folder (or null when none exists). Never use files marked candidate or superseded.`,
     `- missingPortraits: ONLY characters for whom the skill's rules require an approved portrait reference that does not exist in assets/. Use [] when the skill allows drawing the character from the notes' described appearance.`,
     `- Equipment and appearance must follow the timeline in the skill's rules for THIS session, not later sessions.`,
-    `- decline: null normally. If the notes contain no scene that is explicitly documented well enough to draw faithfully, set decline to a one-sentence reason and leave the other fields empty.`,
+    `- decline: null when returning scenes. If the notes contain no moment documented well enough to draw faithfully, give a one-sentence reason and return an empty scenes array.`,
     `- titleSlug: 3-6 lowercase words naming the moment.`,
     ``,
     `Reply with JSON only, matching the provided schema.`,
@@ -285,14 +263,14 @@ function imagePrompt(campaign, chapter, brief) {
 }
 
 // --- core steps --------------------------------------------------------------
-function draftChapter(campaign, chapter, ledger) {
+async function draftChapter(campaign, chapter, ledger) {
   const key = itemKey(campaign, chapter.key);
   const dir = itemDir(campaign, chapter.key);
   fs.mkdirSync(dir, { recursive: true });
   fs.mkdirSync(WORK, { recursive: true });
   const prior = ledger.items[key] ?? {};
   const attempts = (prior.attempts ?? 0) + 1;
-  const base = { hash: chapter.hash, title: chapter.title, attempts, updated: stamp() };
+  const base = { hash: chapter.hash, title: chapter.title, attempts, retryCycles: prior.retryCycles ?? 0, updated: stamp() };
 
   const chapterFile = path.join(WORK, `${campaign.id}-${chapter.key}.txt`);
   // ASCII-folded: Codex's Windows shell turns curly quotes into "ƒ?o", which
@@ -302,65 +280,60 @@ function draftChapter(campaign, chapter, ledger) {
     asciiFold(`${campaign.name} - session ${chapter.number}: ${chapter.title}\n\n${chapter.body}\n`),
   );
 
-  // Step 1: choose and verify the scene.
-  log(`${key}: choosing a scene from ${chapter.words} words of notes`);
+  const recentCasts = recentPublishedCasts(readSessionImages(root, campaign), ledger.items, campaign.id, chapter.number, chapterKey => {
+    try {
+      return JSON.parse(fs.readFileSync(path.join(itemDir(campaign, chapterKey), "brief.json"), "utf8"));
+    } catch {
+      return null;
+    }
+  });
+
+  // Step 1: verify alternatives before drawing one for generation.
+  log(`${key}: considering scenes from ${chapter.words} words of notes`);
   const step1 = runCodex({
-    prompt: briefPrompt(campaign, chapter, chapterFile),
-    schema: BRIEF_SCHEMA,
+    prompt: briefPrompt(campaign, chapter, chapterFile, recentCasts) + (prior.independentReview?.verdict === "needs-revision"
+      ? `\nA previous draft failed independent review: ${JSON.stringify(prior.independentReview)}. Propose simpler documented compositions that avoid these defects; keep all evidence and portrait requirements.` : ""),
+    schema: SCENE_OPTIONS_SCHEMA,
     timeoutMs: 12 * 60_000,
     tag: `${campaign.id}-${chapter.key}-brief`,
   });
-  const brief = step1.parsed;
+  const options = step1.parsed.scenes.slice(0, 4).map(scene =>
+    checkScene(scene, chapter.body, name => usablePortrait(campaign, name)));
+  const eligible = options.filter(option => option.status === "eligible");
+  if (!eligible.length) {
+    const blocked = options.find(option => option.status === "blocked");
+    if (blocked) return { ...base, ...blocked, skillFingerprint: skillFingerprint(campaign) };
+    const reason = options.map(option => option.reason).join("; ") || step1.parsed.decline || "no scene proposed";
+    return { ...base, status: "declined", reason };
+  }
+  const brief = chooseScene(eligible.map(option => option.brief), recentCasts);
+  const { portraits } = eligible.find(option => option.brief === brief);
   fs.writeFileSync(path.join(dir, "brief.json"), JSON.stringify(brief, null, 2));
+  log(`${key}: selected ${brief.titleSlug} from ${eligible.length} eligible scene(s); cast: ${brief.participants.map(person => person.name).join(", ")}`);
 
-  if (brief.decline) {
-    return { ...base, status: "declined", reason: brief.decline };
-  }
-  const problems = verifyBrief(brief, chapter.body);
-  if (problems.length) {
-    return { ...base, status: "declined", reason: `scene not verifiable from the notes: ${problems.join("; ")}` };
-  }
-  if (brief.missingPortraits.length) {
-    return {
-      ...base,
-      status: "blocked",
-      reason: `needs approved portrait(s) first: ${brief.missingPortraits.join(", ")}`,
-      skillFingerprint: skillFingerprint(campaign),
-    };
-  }
-  const portraits = [];
-  for (const person of brief.participants) {
-    if (!person.referencePortrait) continue;
-    const file = usablePortrait(campaign, person.referencePortrait);
-    if (!file) {
-      return { ...base, status: "declined", reason: `brief named an unusable portrait file "${person.referencePortrait}"` };
-    }
-    if (!portraits.includes(file)) portraits.push(file);
-  }
-
-  // Step 2: generate and self-review.
-  log(`${key}: generating "${brief.moment.slice(0, 70)}" with ${portraits.length} portrait(s)`);
-  const step2 = runCodex({
-    prompt: imagePrompt(campaign, chapter, brief),
-    schema: REVIEW_SCHEMA,
-    images: portraits,
-    timeoutMs: 20 * 60_000,
-    tag: `${campaign.id}-${chapter.key}-image`,
+  // Each revision is generated in a new session, then independently reviewed.
+  const result = await collectReviewedDraft({
+    generate: async (revision, findings) => {
+      log(`${key}: generating draft ${revision + 1} with ${portraits.length} portrait(s)`);
+      const correction = findings ? `\nIndependent reviewer findings (fix these without changing the documented scene):\n${JSON.stringify(findings)}` : "";
+      const step2 = runCodex({
+        prompt: imagePrompt(campaign, chapter, brief) + correction,
+        schema: REVIEW_SCHEMA, images: portraits,
+        timeoutMs: 20 * 60_000, tag: `${campaign.id}-${chapter.key}-image-${revision}`,
+      });
+      const generated = findGeneratedImage(step2.sessionId, step2.started);
+      if (!generated) throw new Error("Codex finished but no generated image was found");
+      const draft = path.join(dir, `draft-${Date.now()}-${revision}.png`);
+      fs.copyFileSync(generated, draft);
+      return { draft: path.relative(root, draft).replaceAll("\\", "/"), selfReview: step2.parsed };
+    },
+    review: draft => reviewDraft({ campaignId: campaign.id, chapterKey: chapter.key, draft: path.resolve(root, draft) }),
+    record: history => fs.writeFileSync(path.join(dir, "independent-reviews.json"), JSON.stringify(history, null, 2)),
   });
-  const generated = findGeneratedImage(step2.sessionId, step2.started);
-  if (!generated) throw new Error("Codex finished but no generated image was found");
-  const draft = path.join(dir, `draft-${Date.now()}.png`);
-  fs.copyFileSync(generated, draft);
-  fs.writeFileSync(path.join(dir, "review.json"), JSON.stringify(step2.parsed, null, 2));
-
+  fs.writeFileSync(path.join(dir, "review.json"), JSON.stringify(result.selfReview, null, 2));
   return {
-    ...base,
-    status: "drafted",
-    draft: path.relative(root, draft).replaceAll("\\", "/"),
-    slug: slugify(brief.titleSlug, `session-${chapter.key}`),
-    moment: brief.moment,
-    selfReview: step2.parsed,
-    attempts,
+    ...base, ...result, status: "drafted",
+    slug: slugify(brief.titleSlug, `session-${chapter.key}`), moment: brief.moment, attempts,
   };
 }
 
@@ -370,15 +343,9 @@ function eligible(campaign, chapter, ledger, { settle, explicit }) {
   if (!notes.real) return { ok: false, why: `notes not ready: ${notes.reason}` };
   const item = ledger.items[key];
   if (item) {
-    if (["drafted", "approved", "rejected"].includes(item.status)) return { ok: false, why: item.status };
-    if (item.status === "declined" && item.hash === chapter.hash && !explicit) {
-      return { ok: false, why: `declined: ${item.reason}` };
-    }
-    if (item.status === "blocked" && item.skillFingerprint === skillFingerprint(campaign) && !explicit) {
-      return { ok: false, why: item.reason };
-    }
-    if (item.status === "failed" && (item.attempts ?? 0) >= MAX_ATTEMPTS && item.hash === chapter.hash && !explicit) {
-      return { ok: false, why: `failed ${item.attempts}x: ${item.reason}` };
+    if (["approved", "rejected"].includes(item.status)) return { ok: false, why: item.status };
+    if (!explicit && item.hash === chapter.hash && !retryDue(item)) {
+      return { ok: false, why: `automatic retry scheduled ${item.retryAfter}` };
     }
   }
   if (settle && !explicit) {
@@ -404,7 +371,8 @@ function candidates(ledger, opts) {
     }
     const imaged = highestImaged(root, campaign);
     for (const chapter of chapters) {
-      if (opts.chapter ? chapter.number !== opts.chapter : chapter.number <= imaged) continue;
+      const pending = ledger.items[itemKey(campaign, chapter.key)];
+      if (opts.chapter ? chapter.number !== opts.chapter : !pendingChapter(chapter.number, imaged, pending)) continue;
       // Record when this exact text was first seen so it can settle.
       const key = itemKey(campaign, chapter.key);
       if (ledger.seen[key]?.hash !== chapter.hash) ledger.seen[key] = { hash: chapter.hash, since: stamp() };
@@ -427,17 +395,18 @@ function writeReviewPage(ledger) {
     const flag = item.selfReview?.passed === false
       ? `<p class="warn">Codex self-review FAILED: ${escape(item.selfReview.failures.join(", "))}</p>`
       : `<p class="ok">Codex self-review passed${item.selfReview?.regenerated ? " (after one regeneration)" : ""}.</p>`;
+    const independent = item.independentReview;
+    const independentFlag = `<p class="${independent?.verdict === "pass" ? "ok" : "warn"}">Independent review: ${escape(independent?.verdict ?? "not reviewed")} — ${escape(independent?.summary ?? "Automatic retry pending")}</p><ul>${(independent?.findings ?? []).map(f => `<li>${escape(f)}</li>`).join("")}</ul>`;
     return `<section><h2>${escape(campaignId)} - session ${escape(chapterKey)}: ${escape(item.title)}</h2>
 <img src="../../${escape(item.draft)}" alt="">
-<p><b>Scene:</b> ${escape(item.moment)}</p>${flag}
-<p><code>node scripts/chronicle-art.mjs approve ${escape(campaignId)} ${Number(chapterKey)}</code><br>
-<code>node scripts/chronicle-art.mjs reject ${escape(campaignId)} ${Number(chapterKey)} --note "why"</code></p></section>`;
+<p><b>Scene:</b> ${escape(item.moment)}</p>${flag}${independentFlag}
+<p>Next automatic attempt: ${escape(item.retryAfter ?? "next scheduled run")}</p></section>`;
   });
   const html = `<!doctype html><meta charset="utf-8"><title>Chronicle art drafts</title>
 <style>body{font:15px system-ui;background:#14110f;color:#eee;max-width:1100px;margin:2rem auto;padding:0 1rem}
 section{border:1px solid #4a3f35;border-radius:8px;padding:1rem;margin:1.5rem 0}img{width:100%;border-radius:6px}
 code{background:#000;padding:.15rem .4rem;border-radius:4px}.warn{color:#ffb4a8}.ok{color:#b6e3a3}</style>
-<h1>Chronicle art drafts awaiting approval (${waiting.length})</h1>${cards.join("\n") || "<p>Nothing waiting.</p>"}`;
+<h1>Chronicle artwork automatic processing (${waiting.length})</h1><p>No human review required. Only verified artwork publishes; unresolved drafts retry automatically.</p>${cards.join("\n") || "<p>Nothing waiting.</p>"}`;
   fs.writeFileSync(path.join(QUEUE, "review.html"), html);
 }
 
@@ -467,7 +436,7 @@ function cmdScan(opts) {
     if (row.error) console.log(`${row.campaign.id}: ${row.error}`);
     else console.log(`${row.campaign.id} session ${row.chapter.number} (${row.chapter.title}): ${row.ok ? "READY to draft - " : "skipped - "}${row.why}`);
   }
-  console.log(`Waiting for your approval: ${waitingCount(ledger)}`);
+  console.log(`Unpublished drafts in automatic processing: ${waitingCount(ledger)}`);
 }
 
 async function cmdRun(opts) {
@@ -475,12 +444,9 @@ async function cmdRun(opts) {
     const ledger = loadLedger();
     const limit = opts.limit ?? DEFAULT_LIMIT;
     log(`Codex runner: ${codexBin()}`);
-    if (waitingCount(ledger) >= MAX_WAITING && !opts.chapter) {
-      log(`${waitingCount(ledger)} drafts are already waiting for review; not drafting more.`);
-      writeReviewPage(ledger);
-      return;
-    }
-    const ready = candidates(ledger, opts).filter((row) => row.ok);
+    const ready = candidates(ledger, opts).filter((row) => row.ok)
+      .sort((a, b) => (ledger.items[itemKey(a.campaign, a.chapter.key)]?.updated ?? "").localeCompare(
+        ledger.items[itemKey(b.campaign, b.chapter.key)]?.updated ?? ""));
     saveLedger(ledger);
     if (!ready.length) log("Nothing ready to draft.");
     let done = 0;
@@ -488,12 +454,27 @@ async function cmdRun(opts) {
       if (done >= limit) break;
       const key = itemKey(row.campaign, row.chapter.key);
       try {
-        ledger.items[key] = draftChapter(row.campaign, row.chapter, ledger);
+        const prior = ledger.items[key];
+        // Retry unavailable reviews on the existing bitmap, avoiding an unnecessary
+        // generation. Visible defects or changed notes get a new scene/draft.
+        if (prior?.status === "drafted" && prior.hash === row.chapter.hash
+          && fs.existsSync(path.resolve(root, prior.draft ?? "missing-draft"))
+          && prior.selfReview?.passed === true && prior.independentReview?.verdict !== "needs-revision") {
+          ledger.items[key] = { ...prior, updated: stamp() };
+          try {
+            ledger.items[key].independentReview = await reviewDraft({ campaignId: row.campaign.id,
+              chapterKey: row.chapter.key, draft: path.resolve(root, prior.draft) });
+          } catch (error) {
+            ledger.items[key].independentReview = { verdict: "unable-to-verify", summary: "Automatic review will retry.", findings: [error.message] };
+          }
+          if (ledger.items[key].independentReview.verdict === "needs-revision") {
+            ledger.items[key] = await draftChapter(row.campaign, row.chapter, ledger);
+          }
+        } else ledger.items[key] = await draftChapter(row.campaign, row.chapter, ledger);
         log(`${key}: ${ledger.items[key].status}${ledger.items[key].reason ? ` - ${ledger.items[key].reason}` : ""}`);
-        // Auto-approve only what Codex's own review of the bitmap passed; the
-        // scene was already verified against the notes. Anything else stays
-        // in the queue for a human.
-        if (AUTO_APPROVE && ledger.items[key].status === "drafted" && ledger.items[key].selfReview?.passed === true) {
+        // Both reviews must pass, and the reviewed bitmap must still match.
+        // Missing, failed, or unavailable reviews retry automatically after backoff.
+        if (AUTO_APPROVE && ledger.items[key].status === "drafted" && autoPublishable(ledger.items[key], root)) {
           saveLedger(ledger);
           try {
             await publishDraft(ledger, row.campaign.id, row.chapter.number);
@@ -512,16 +493,21 @@ async function cmdRun(opts) {
         const prior = ledger.items[key] ?? {};
         ledger.items[key] = {
           status: "failed", hash: row.chapter.hash, title: row.chapter.title,
-          attempts: (prior.attempts ?? 0) + 1, reason: error.message, updated: stamp(),
+          retryCycles: prior.retryCycles ?? 0, attempts: (prior.attempts ?? 0) + 1, reason: error.message, updated: stamp(),
         };
         log(`${key}: failed - ${error.message}`);
+      }
+      if (ledger.items[key] && !["approved", "rejected"].includes(ledger.items[key].status)) {
+        ledger.items[key] = scheduleRetry({ ...ledger.items[key],
+          retryCycles: ledger.items[key].retryCycles ?? 0 });
+        log(`${key}: unpublished; next automatic attempt ${ledger.items[key].retryAfter}`);
       }
       done += 1;
       saveLedger(ledger);
     }
     writeReviewPage(ledger);
     if (Object.values(ledger.items).some(item => item.status === "failed")) process.exitCode = 1;
-    log(`Processed ${done}; ${waitingCount(ledger)} waiting. Review: artwork-drafts/chronicle-queue/review.html`);
+    log(`Processed ${done}; ${waitingCount(ledger)} unpublished. Status: artwork-drafts/chronicle-queue/review.html`);
   });
 }
 
@@ -579,13 +565,27 @@ async function publishDraft(ledger, campaignId, number, opts = {}) {
     fs.copyFileSync(path.join(root, campaign.dir, campaign.output), served);
     if (!fs.readFileSync(served, "utf8").includes(url)) throw new Error(`published chronicle does not reference ${url}`);
 
-    ledger.items[key] = { ...item, status: "approved", published: url, approved: stamp() };
+    ledger.items[key] = { ...item, status: "approved", published: url, approved: stamp(),
+      publishedCast: brief.participants.map(({ name, referencePortrait }) => ({ name, referencePortrait })) };
     saveLedger(ledger);
     writeReviewPage(ledger);
     const audit = spawnSync(process.execPath, [path.join(root, "scripts", "audit-local-images.mjs")], { cwd: root, encoding: "utf8" });
     console.log(`Published ${url}\nChronicle: /campaigns/${campaign.id}/chronicle (content/chronicles/${campaign.served})`);
     console.log(audit.status === 0 ? "Image audit passed." : `Image audit FAILED:\n${audit.stdout}${audit.stderr}`);
   }
+}
+
+async function cmdReview(campaignId, number) {
+  await withLock(async () => {
+    const ledger = loadLedger();
+    const { key, item } = findItem(ledger, campaignId, number);
+    if (!item?.draft) throw new Error(`${key}: no draft to review`);
+    const result = await reviewDraft({ campaignId, chapterKey: key.split("/")[1], draft: path.resolve(root, item.draft) });
+    ledger.items[key] = { ...item, independentReview: result };
+    saveLedger(ledger);
+    writeReviewPage(ledger);
+    console.log(JSON.stringify(result, null, 2));
+  });
 }
 
 async function cmdApprove(campaignId, number, opts) {
@@ -621,6 +621,7 @@ try {
   if (command === "scan") cmdScan(opts);
   else if (command === "run") await cmdRun(opts);
   else if (command === "list") cmdList();
+  else if (command === "review") await cmdReview(rest[0], Number(rest[1]));
   else if (command === "approve") await cmdApprove(rest[0], Number(rest[1]), opts);
   else if (command === "reject") cmdReject(rest[0], Number(rest[1]), opts);
   else if (command === "retry") cmdRetry(rest[0], Number(rest[1]));

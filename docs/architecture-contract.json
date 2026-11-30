@@ -31,6 +31,14 @@
       "/images/"
     ]
   },
+  "auctionMarket": {
+    "page": "apps/web/app/(site)/wow-forever/page.tsx",
+    "section": "apps/web/app/(site)/wow-forever/economy/EconomySection.tsx",
+    "legacyRedirect": "apps/web/app/(site)/wow-forever/economy/page.tsx",
+    "snapshotStore": "apps/web/lib/auctionScanStore.ts",
+    "blizzardFeed": "apps/web/lib/blizzardAuctionMarket.ts",
+    "historyRoute": "apps/web/app/api/wow-forever/auction-history/route.ts"
+  },
   "chronicles": {
     "route": "apps/web/app/(site)/campaigns/[id]/chronicle/route.ts",
     "htmlRoot": "content/chronicles",
@@ -43,6 +51,10 @@
     "artQueue": "scripts/chronicle-art.mjs",
     "artQueueHelpers": "scripts/lib/chronicle-art-notes.mjs",
     "artRunnerResolver": "scripts/lib/chronicle-art-runner.mjs",
+    "artCodexRunner": "scripts/lib/chronicle-art-codex.mjs",
+    "artReviewer": "scripts/chronicle-art-reviewer.mjs",
+    "artReviewClient": "scripts/lib/chronicle-art-review.mjs",
+    "artReviewProtocol": "A2A 0.3.0 JSON-RPC (authenticated loopback, ephemeral worker)",
     "artDraftRoot": "artwork-drafts/chronicle-queue"
   },
   "voice": {

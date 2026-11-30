@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
+import { CampaignArtworkMotion } from "@/components/fantasy/CampaignArtworkMotion";
 import { HeroSection } from "@/components/fantasy/HeroSection";
 import { FoldHeaderBlock } from "@/components/blocks/FoldHeaderBlock";
 import {
@@ -670,21 +671,26 @@ function CampaignHeroBlock({ props }: { props: Record<string, unknown> }) {
   const eyebrow = (props.eyebrow as string | undefined) ?? "Campaign";
   const title = (props.title as string | undefined) ?? "";
   const image = props.image as string | undefined;
+  const artworkVideo = props.artworkVideo as string | undefined;
   const imagePosition = (props.imagePosition as string | undefined) ?? "center";
+
+  const shade = "linear-gradient(to bottom, rgba(8, 5, 15, 0.12), rgba(8, 5, 15, 0.86))";
 
   return (
     <section
       className="relative min-h-72 max-w-4xl mx-auto px-6 overflow-hidden rounded-lg border mb-6 flex items-end"
       style={{
         backgroundImage: image
-          ? `linear-gradient(to bottom, rgba(8, 5, 15, 0.12), rgba(8, 5, 15, 0.86)), url("${image}")`
+          ? `url("${image}")`
           : "linear-gradient(135deg, rgba(22, 22, 30, 0.9), rgba(15, 10, 26, 0.95))",
         backgroundPosition: imagePosition,
         backgroundSize: "cover",
         borderColor: "var(--color-bg-border)",
       }}
     >
-      <div className="p-6 md:p-8">
+      {artworkVideo && <CampaignArtworkMotion src={artworkVideo} fit="cover" position={imagePosition} />}
+      {image && <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ backgroundImage: shade }} />}
+      <div className="relative p-6 md:p-8">
         {eyebrow && (
           <p className="font-cinzel text-xs tracking-[0.4em] uppercase mb-3"
             style={{ color: "var(--color-accent-arcane)" }}>

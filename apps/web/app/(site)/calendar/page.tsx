@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { calendarArtwork } from "@/lib/calendarArtwork";
-import Image from "next/image";
 import {
   type CalendarEvent,
   fetchRecentCalendarEvents,
@@ -15,8 +14,12 @@ import {
   type PortalCampaign,
 } from "@/lib/campaigns";
 import { getTrackedActiveCampaigns } from "@/lib/campaignTracking";
+import { findNewerPlayerSession, parseCampaignSessionTitle, readSessionFreshness, type LatestPlayerSession } from "@/lib/latestCampaignSession";
+import { getUserSession, isSignedIn } from "@/lib/userSession";
+import { getUserProfileContext } from "@/lib/userProfiles";
+import { getWarcraftHub, warcraftGroups } from "@/lib/wowForever";
 import { AdventureFoldCard } from "./AdventureFoldCard";
-import { LogoLightning } from "./LogoLightning";
+import { HomepageLogo } from "./HomepageLogo";
 import { RunicBackground } from "./RunicBackground";
 
 export const metadata: Metadata = {
@@ -92,10 +95,11 @@ interface LatestAdventure {
   headerImagePosition?: string;
   sessionNumber?: number;
   sessionTitle: string;
-  sessionDate: string;
+  sessionDate?: string;
   sortDate: number;
   summary?: string;
   audioUrl?: string;
+  latestPlayerSession?: LatestPlayerSession;
 }
 
 interface CombinedAdventureCard {
@@ -103,14 +107,6 @@ interface CombinedAdventureCard {
   event?: CalendarEvent;
   campaign?: PortalCampaign;
   adventure?: LatestAdventure;
-}
-
-function splitSessionTitle(title: string): { number?: number; text: string } {
-  const match = title.match(/^(?:session\s*)?(\d+)\s*[-–—:\s]+\s*(.+)$/i);
-  if (match) {
-    return { number: Number.parseInt(match[1], 10), text: match[2].trim() };
-  }
-  return { text: title };
 }
 
 function sessionSortDate(value: string): number {
@@ -129,45 +125,49 @@ function visibleCampaigns(campaigns: PortalCampaign[]) {
   return campaigns.filter((campaign) => campaign.official !== false);
 }
 
-function latestAdventures(
+async function latestAdventures(
   campaigns: PortalCampaign[],
   pastEvents: CalendarEvent[],
-): LatestAdventure[] {
-  const adventures: LatestAdventure[] = [];
-
-  for (const campaign of visibleCampaigns(campaigns)) {
+): Promise<LatestAdventure[]> {
+  const report = await readSessionFreshness();
+  const adventures = await Promise.all(visibleCampaigns(campaigns).map(async (campaign): Promise<LatestAdventure | undefined> => {
     const notes = campaign.sessionSummaries ?? [];
+    const latestPlayerSession = await findNewerPlayerSession(campaign, report);
+    const previousEvent = findPreviousCampaignEvent(campaign, pastEvents);
+    const note = latestPlayerSession || previousEvent ? notes[0] : notes.find((item) => item.sessionDate);
+    if (!note && !latestPlayerSession) return;
 
-    // Only the most recent session per campaign — notes[0] is newest.
-    for (let index = 0; index < notes.length; index++) {
-      const note = notes[index];
-      const date =
-        note.sessionDate ??
-        (index === 0 ? findPreviousCampaignEvent(campaign, pastEvents)?.start : undefined);
-      if (!date) continue;
+    // The calendar's most recent event can belong to the newer player notes.
+    const date = note?.sessionDate ?? (latestPlayerSession ? undefined : previousEvent?.start);
+    const { number, text } = parseCampaignSessionTitle(note?.title ?? "");
+    const sortSource = latestPlayerSession ? previousEvent?.start ?? date : date;
+    return {
+      key: `${campaign.id}-${latestPlayerSession?.title ?? note?.title}`,
+      campaignId: campaign.id,
+      campaignName: campaign.name,
+      headerImage: campaign.headerImage,
+      headerImagePosition: campaign.headerImagePosition,
+      sessionNumber: number,
+      sessionTitle: text,
+      sessionDate: date,
+      sortDate: sortSource ? sessionSortDate(sortSource) : Number.NEGATIVE_INFINITY,
+      summary: note?.summary,
+      audioUrl: note?.audioLinks?.[0]?.url,
+      latestPlayerSession,
+    };
+  }));
 
-      const { number, text } = splitSessionTitle(note.title);
-      adventures.push({
-        key: `${campaign.id}-${note.title}`,
-        campaignId: campaign.id,
-        campaignName: campaign.name,
-        headerImage: campaign.headerImage,
-        headerImagePosition: campaign.headerImagePosition,
-        sessionNumber: number,
-        sessionTitle: text,
-        sessionDate: date,
-        sortDate: sessionSortDate(date),
-        summary: note.summary,
-        audioUrl: note.audioLinks?.[0]?.url,
-      });
-      break; // one entry per campaign
-    }
-  }
-
-  return adventures.sort((a, b) => b.sortDate - a.sortDate);
+  return adventures.filter((adventure) => adventure !== undefined);
 }
 
 export default async function CalendarPage() {
+  const session = await getUserSession();
+  const viewer = isSignedIn(session) ? getUserProfileContext(session) : undefined;
+  const viewerGames = new Set(viewer?.games);
+  const playsWarcraft = viewer
+    ? warcraftGroups(getWarcraftHub()).some((group) => Object.hasOwn(group.members, viewer.profile.id))
+    : false;
+  const now = Date.now();
   let events: CalendarEvent[] = [];
   let pastEvents: CalendarEvent[] = [];
   let feedError = false;
@@ -186,7 +186,7 @@ export default async function CalendarPage() {
   }
 
   const activeCampaigns = visibleCampaigns(campaigns);
-  const adventures = latestAdventures(activeCampaigns, pastEvents);
+  const adventures = await latestAdventures(activeCampaigns, pastEvents);
   const adventuresByCampaign = new Map(
     adventures.map((adventure) => [adventure.campaignId, adventure]),
   );
@@ -196,7 +196,8 @@ export default async function CalendarPage() {
   for (const event of events) {
     const campaign = findCampaignForCalendarEvent(event, activeCampaigns);
     if (campaign) {
-      if (!upcomingByCampaign.has(campaign.id)) {
+      const selected = upcomingByCampaign.get(campaign.id);
+      if (!selected || (Date.parse(selected.start) < now && Date.parse(event.start) >= now)) {
         upcomingByCampaign.set(campaign.id, event);
       }
     } else {
@@ -236,12 +237,12 @@ export default async function CalendarPage() {
   });
 
   return (
-    <div className="relative min-h-screen">
+    <div className="relative min-h-screen" data-home-dragon-scene>
       <RunicBackground />
 
       <div className="relative z-10 mx-auto max-w-[100rem] px-6 py-20">
         <header className="relative mb-14 flex flex-col items-center text-center">
-          <LogoLightning
+          <HomepageLogo
             src="/media/images/suwaneegamers-logo-v18-4800p.webp"
             alt="Suwanee Gamers"
             width={220}
@@ -281,45 +282,8 @@ export default async function CalendarPage() {
                 </h2>
               </div>
 
-              <a
-                href="https://www.garenfest.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex min-w-0 flex-1 items-stretch self-end overflow-hidden rounded-lg border transition-colors hover:opacity-90"
-                style={{
-                  borderColor: "var(--color-bg-border)",
-                  background: "var(--color-bg-card)",
-                }}
-              >
-                <div className="relative w-16 shrink-0 sm:w-20">
-                  <Image
-                    src="/media/images/campaigns/georgia-renaissance-festival-fall-fling.webp"
-                    alt="Georgia Renaissance Festival"
-                    fill
-                    sizes="80px"
-                    className="object-cover"
-                  />
-                </div>
-                <div
-                  className="flex min-w-0 items-center gap-3 border-l-4 px-4 py-2.5"
-                  style={{ borderColor: "var(--color-accent-gold)" }}
-                >
-                  <div className="min-w-0">
-                    <p
-                      className="font-cinzel text-[0.65rem] uppercase tracking-[0.3em]"
-                      style={{ color: "var(--color-accent-gold)" }}
-                    >
-                      Special Event
-                    </p>
-                    <p
-                      className="mt-0.5 truncate text-sm leading-snug underline decoration-transparent hover:decoration-inherit"
-                      style={{ color: "var(--color-text-secondary)" }}
-                    >
-                      Suwanee Gamers outing to the Georgia Renaissance Festival &ndash; Nov 21st
-                    </p>
-                  </div>
-                </div>
-              </a>
+              {/* Reserved for the next special event; keep the desktop header spacing. */}
+              <div aria-hidden="true" className="hidden sm:block" />
 
               <a
                 href={googleCalendarEmbedUrl()}
@@ -376,11 +340,17 @@ export default async function CalendarPage() {
                   headerImagePosition={campaign?.headerImagePosition ?? adventure?.headerImagePosition ?? calendarArtwork(event?.title ?? "")?.position}
                   headerImageFit={!campaign && !adventure ? calendarArtwork(event?.title ?? "")?.fit : undefined}
                   nextDateLabel={event ? dateFormatter.format(new Date(event.start)) : undefined}
+                  nextStart={event && (campaign
+                    ? viewerGames.has(campaign.name)
+                    : playsWarcraft && /\b(?:world of warcraft|wow) forever\b/i.test(event.title))
+                    ? event.start
+                    : undefined}
                   nextTimeLabel={event ? eventTimeLabel(event) : undefined}
                   isToday={event ? isEventToday(event) : false}
-                  dateLabel={adventure ? formatSessionDate(adventure.sessionDate) : undefined}
+                  dateLabel={adventure?.sessionDate ? formatSessionDate(adventure.sessionDate) : undefined}
                   sessionNumber={adventure?.sessionNumber}
                   sessionTitle={adventure?.sessionTitle ?? "No prior session recorded"}
+                  latestPlayerSession={adventure?.latestPlayerSession}
                   summary={adventure?.summary}
                   audioUrl={adventure?.audioUrl}
                 />

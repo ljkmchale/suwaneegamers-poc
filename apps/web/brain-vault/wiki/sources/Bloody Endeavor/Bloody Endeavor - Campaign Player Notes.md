@@ -5,11 +5,11 @@ visibility: players
 tags: [source, google-doc, player-notes]
 source_raw: "raw/bloody-endeavor-campaign-player-notes.md"
 source_url: "https://docs.google.com/document/d/1p35JgGjlsAk6Ul8Y3cJC5P6Jdedr3pHSQQ29Y0ljBuc/edit"
-source_hash: "5ee8d7387df5b529ec2adb6e3d4fdff76d31fa4945cb449b439896587067e258"
+source_hash: "1af8564ebf55e0b9818e7b12fa78f91d8790964347ebb87e06e1386911b29dfa"
 source_status: processed
 raw_status_before_import: "stale"
-imported_at: "2026-11-10T15:46:09.497Z"
-pulled_at: "2026-11-10T15:45:52.824Z"
+imported_at: "2026-11-30T15:45:58.496Z"
+pulled_at: "2026-11-30T15:45:37.909Z"
 ---
 
 # Bloody Endeavor - Campaign Player Notes
@@ -17,15 +17,15 @@ pulled_at: "2026-11-10T15:45:52.824Z"
 Campaign: Bloody Endeavor
 Source: [Google Doc](https://docs.google.com/document/d/1p35JgGjlsAk6Ul8Y3cJC5P6Jdedr3pHSQQ29Y0ljBuc/edit)
 Raw source: [[raw/bloody-endeavor-campaign-player-notes.md]]
-Raw hash: `5ee8d7387df5b529ec2adb6e3d4fdff76d31fa4945cb449b439896587067e258`
-Imported: 2026-11-10T15:46:09.497Z
+Raw hash: `1af8564ebf55e0b9818e7b12fa78f91d8790964347ebb87e06e1386911b29dfa`
+Imported: 2026-11-30T15:45:58.496Z
 
 ## Imported Notes
 
 # Bloody Endeavor - Campaign Player Notes
 
 Source: [Google Doc](https://docs.google.com/document/d/1p35JgGjlsAk6Ul8Y3cJC5P6Jdedr3pHSQQ29Y0ljBuc/edit)
-Pulled: 2026-11-10T15:45:52.824Z
+Pulled: 2026-11-30T15:45:37.909Z
 
 Players
 
@@ -2840,9 +2840,8 @@ Meanwhile Kibbit and Pagern explore the basement, which is revealed to be an und
 Kibbit comes across a small spiral staircase and walks up it with Pagern. They find a door at the top. He opens the door to see an individual reading a book. He’s dressed as a noble, with dark gray hair. KIBBIT SNEAKS INSIDE THE ROOM AND LOOKS AT WHAT HE'S READING AND STARTS PICKPOCKETING HIM. He reaches into the right pocket and pulls out a key. He sneaks out successfully
 After 15 minutes, Caelion casts Sending
 You Ok?
-
 Response: We’re ok, found the count’s right hand man, stairwell behind the lift.
-Kibbit continues upward and finds a door. He hears the large crackle of fire and wind. They go back down to the basement fighting ring. The go through the back right door, hearing talking through one of 4 doors, private meeting rooms. They go back to the fighting ring room and go through the back left door. It's a set of stairs going down. They find a room where someone can talk to a fighter safely. Pagern goes back to meet with the group. Kibbit steals an Apron from the kitchen to disguise himself as a cook and attempts to sneak past the sleeping guard. It’s just a sleeping quarters, so he leaves him alone. Kibbit goes to floor 2 and looks for a hidden door. He finds where he’s level with the rest of the party. He makes his way to the meeting rooms and investigates the first door where he hears noises, he opens the door and sees stairs going up and down. 
+Kibbit continues upward and finds a door. He hears the large crackle of fire and wind. They go back down to the basement fighting ring. They go through the back right door, hearing talking through one of 4 doors, private meeting rooms. They go back to the fighting ring room and go through the back left door. It's a set of stairs going down. They find a room where someone can talk to a fighter safely. Pagern goes back to meet with the group. Kibbit steals an Apron from the kitchen to disguise himself as a cook and attempts to sneak past the sleeping guard. It’s just a sleeping quarters, so he leaves him alone. Kibbit goes to floor 2 and looks for a hidden door. He finds where he’s level with the rest of the party. He makes his way to the meeting rooms and investigates the first door where he hears noises, he opens the door and sees stairs going up and down. 
 Kibbit goes up the stairs, leading to a well lit double door. He attempts to pick the lock but fails, instead using the key he stole from the man. It opens. There's a well lit area with chairs and tables, a stairwell going up, and a door across the way. There are 6 guards in the room. He manages to sneak past and make his way to the rest of the group. Kibbit explores further above where we originally entered, hearing rain through a door. He opens it, and finds a lounge area with an open courtyard getting rained on. There's a door 
 Rhody cast barkskin on Albross. Kibbit disguises himself as a messenger and forges a letter to get Albross’s brother out. Rhody knocks on the door acting as a guard, we’re welcomed in. Lightning strikes as the door opens.
 – The Session Ends Here – 

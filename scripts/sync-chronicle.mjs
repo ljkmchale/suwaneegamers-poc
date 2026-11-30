@@ -12,6 +12,7 @@ import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 import { execFileSync } from "child_process";
+import { randomUUID } from "node:crypto";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -120,19 +121,35 @@ async function syncChronicle(config) {
     );
   }
 
-  const previous = fs.existsSync(sourcePath) ? fs.readFileSync(sourcePath, "utf-8") : "";
-  if (source === previous) {
-    console.log(`[${stamp}] ${config.name}: up to date (${chapters} chapters, no changes).`);
+  const outputPath = path.join(config.dir, config.output);
+  const servedPath = path.join(root, "content", "chronicles", config.served);
+  const sourceStat = fs.statSync(sourcePath, { throwIfNoEntry: false });
+  const outputStat = fs.statSync(outputPath, { throwIfNoEntry: false });
+  const servedStat = fs.statSync(servedPath, { throwIfNoEntry: false });
+  const sourceChanged = !sourceStat || source !== fs.readFileSync(sourcePath, "utf-8");
+  const needsPublication = !outputStat || !servedStat || (
+    Math.max(sourceStat?.mtimeMs ?? 0, outputStat.mtimeMs) > servedStat.mtimeMs
+  );
+  if (!sourceChanged && !needsPublication) {
+    console.log(`[${stamp}] ${config.name}: up to date (no source changes or pending publication).`);
     return;
   }
 
-  fs.writeFileSync(sourcePath, source, "utf-8");
-  execFileSync(process.execPath, [path.join(config.dir, "build-chronicle.mjs")], { stdio: "inherit" });
+  if (sourceChanged) fs.writeFileSync(sourcePath, source, "utf-8");
+  const temporaryOutput = `${outputPath}.${randomUUID()}.tmp`;
+  const temporaryServed = `${servedPath}.${randomUUID()}.tmp`;
+  try {
+    execFileSync(process.execPath, [path.join(config.dir, "build-chronicle.mjs"), config.dir, temporaryOutput], { stdio: "inherit" });
+    fs.renameSync(temporaryOutput, outputPath);
 
-  const servedPath = path.join(root, "content", "chronicles", config.served);
-  fs.mkdirSync(path.dirname(servedPath), { recursive: true });
-  fs.copyFileSync(path.join(config.dir, config.output), servedPath);
-  console.log(`[${stamp}] ${config.name}: updated to ${chapters} chapters, rebuilt, and published.`);
+    fs.mkdirSync(path.dirname(servedPath), { recursive: true });
+    fs.copyFileSync(outputPath, temporaryServed);
+    fs.renameSync(temporaryServed, servedPath);
+  } finally {
+    fs.rmSync(temporaryOutput, { force: true });
+    fs.rmSync(temporaryServed, { force: true });
+  }
+  console.log(`[${stamp}] ${config.name}: rebuilt and published.`);
 }
 
 const failures = [];

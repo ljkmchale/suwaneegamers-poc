@@ -1,5 +1,6 @@
 import fs from "fs";
 import path from "path";
+import { Readable } from "node:stream";
 
 // Site images live OUTSIDE public/ (in apps/web/media/images), so they are
 // never served as Next.js static assets. Static public files are snapshotted
@@ -68,7 +69,7 @@ function resolveWithinRoot(segments: string[]): string | null {
 }
 
 export async function GET(
-  _request: Request,
+  request: Request,
   { params }: { params: Promise<{ segments: string[] }> },
 ) {
   const { segments } = await params;
@@ -90,11 +91,38 @@ export async function GET(
   const contentType =
     CONTENT_TYPES[path.extname(filePath).toLowerCase()] ?? "application/octet-stream";
 
+  const isVideo = contentType === "video/mp4";
+  const range = isVideo && /^bytes=(\d*)-(\d*)$/.exec(request.headers.get("range")?.trim() ?? "");
+  if (range && (range[1] || range[2])) {
+    const start = range[1] ? Number(range[1]) : Math.max(0, stats.size - Number(range[2]));
+    const end = range[1] && range[2] ? Math.min(Number(range[2]), stats.size - 1) : stats.size - 1;
+
+    if (start > end || start >= stats.size) {
+      return new Response(null, {
+        status: 416,
+        headers: { "Content-Range": `bytes */${stats.size}`, "Cache-Control": "no-store" },
+      });
+    }
+
+    const chunk = Readable.toWeb(fs.createReadStream(filePath, { start, end })) as ReadableStream<Uint8Array>;
+    return new Response(chunk, {
+      status: 206,
+      headers: {
+        "Content-Type": contentType,
+        "Content-Length": String(end - start + 1),
+        "Content-Range": `bytes ${start}-${end}/${stats.size}`,
+        "Accept-Ranges": "bytes",
+        "Cache-Control": SUCCESS_CACHE_CONTROL,
+      },
+    });
+  }
+
   return new Response(fs.readFileSync(filePath), {
     status: 200,
     headers: {
       "Content-Type": contentType,
       "Content-Length": String(stats.size),
+      ...(isVideo && { "Accept-Ranges": "bytes" }),
       "Cache-Control": SUCCESS_CACHE_CONTROL,
     },
   });

@@ -3,10 +3,10 @@ campaign: "SoD"
 visibility: players
 generated_by: session-pages-v1
 source_kind: verbatim-player-notes
-source_hash: 130030f25a566df22d29ce5f6026000089dbc44b4854723712d11aa75cbfe1d1
+source_hash: 4eaf7b66022cc69dc6aa7b60d641bdf052fbc8ec76cff55ad3b8ec274c5e7de4
 ---
 
-# Session 16 - TBD
+# Session 16 - Check In Anytime You Like
 
 Source: raw/sod-campaign-player-notes.md / https://docs.google.com/document/d/1pKpiVcOl-mjtJMUD4tuTS6A4UZP3w6ISnehpX8LORH8/edit
 
@@ -66,11 +66,4 @@ Lila and Esylla come back downstairs.  Escanor questions Shogi.  Esylla yells fo
 Esylla talks to the group about dispelling magic.  Lila wants to detect thoughts.  Therric looks for a ledger behind the bar and finds nothing.  Lila probes deeper into Shogi’s mind.  She sees a vision of a young girl and her parents walking into this inn.  In this vision, the trees are evergreen, covered in snow and the path was covered in snow.  We determine that this is a magical inn that moves around and captures people.  We need to find the source of the magic. 
 Kenton tries to open the door to the banquet hall again and it is the same banquet hall.  He tries another door and it is a long hallway.  There are sacks that are merged into each other, no doors.  Goes on as far as he can see.  Lanterns at regular intervals.  We all go to the kitchen and find Kenton.  He is there and we go to the lounge.  Kenton leaves a mote in the room.
 We are all together.  We ask the tailor and drunk - have you tried all the doors.  They tell us that everything changes.  Esylla tries to dispel magic on the front door.  She rolled high (21) and also had to roll a percentile die (29%).  The room shifts axis and shifts 29 degrees.  Water starts to pour into the room - like we are underwater.  Therric grabs his stuff and Shogi.   The water is too strong.  Esylla casts the spell again.  And the room shifts again.  The water stops coming in.  There is now sky outside.  The entire building is falling…
-AND THIS IS WHERE WE END
-
-
-
-
-
-
  – The End of the Session –

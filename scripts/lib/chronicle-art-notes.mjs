@@ -90,16 +90,18 @@ export function readChapters(root, campaign) {
   return parseChapters(fs.readFileSync(file, "utf8"));
 }
 
+export function readSessionImages(root, campaign) {
+  const file = path.join(root, campaign.dir, "session-images.json");
+  try {
+    return JSON.parse(fs.readFileSync(file, "utf8")) ?? {};
+  } catch {
+    return {};
+  }
+}
+
 /** Highest chapter that already has art in the campaign's session-images.json. */
 export function highestImaged(root, campaign) {
-  const file = path.join(root, campaign.dir, "session-images.json");
-  let map = {};
-  try {
-    map = JSON.parse(fs.readFileSync(file, "utf8"));
-  } catch {
-    // no map yet
-  }
-  const keys = Object.entries(map)
+  const keys = Object.entries(readSessionImages(root, campaign))
     .filter(([, url]) => typeof url === "string" && url)
     .map(([key]) => Number(key))
     .filter(Number.isFinite);
@@ -133,6 +135,65 @@ function normalise(text) {
     .join("")
     .replace(/\s+/g, " ")
     .trim();
+}
+
+/** Use only identifiable casts for the currently mapped art in the prior six illustrated chapters. */
+export function recentPublishedCasts(images, items, campaignId, chapterNumber, readBrief) {
+  return Object.entries(images)
+    .filter(([key, url]) => Number(key) > 0 && Number(key) < chapterNumber && typeof url === "string" && url)
+    .sort(([a], [b]) => Number(b) - Number(a))
+    .slice(0, 6)
+    .map(([key, url]) => {
+      const chapterKey = String(Number(key)).padStart(2, "0");
+      const item = items[`${campaignId}/${chapterKey}`];
+      if (item?.status !== "approved" || item.published !== url) return [];
+      return item.publishedCast ?? readBrief(chapterKey)?.participants ?? [];
+    });
+}
+
+function castIdentity(person) {
+  return {
+    name: normalise(person.name).replace(/"[^"]*"/g, " ").replace(/[^a-z0-9]/g, ""),
+    portrait: person.referencePortrait?.toLowerCase(),
+  };
+}
+
+/** Draw among verified alternatives, discounting scenes that repeat familiar faces. */
+export function chooseScene(briefs, recentCasts, random = Math.random) {
+  if (briefs.length <= 1) return briefs[0];
+  const history = recentCasts.map(cast => cast.map(castIdentity));
+  const weights = briefs.map(({ participants }) => {
+    const appearances = participants.map(person => {
+      const { name, portrait } = castIdentity(person);
+      return history.reduce((total, cast, index) => {
+        const appears = cast.some(prior => (name && prior.name === name) || (portrait && prior.portrait === portrait));
+        return total + (appears ? (index === 0 ? 2 : 1) : 0);
+      }, 0);
+    });
+    return 3 ** (-Math.max(...appearances));
+  });
+  let draw = random() * weights.reduce((sum, weight) => sum + weight, 0);
+  for (const [index, weight] of weights.entries()) {
+    draw -= weight;
+    if (draw < 0) return briefs[index];
+  }
+  return briefs.at(-1);
+}
+
+export function checkScene(brief, chapterBody, resolvePortrait) {
+  const problems = verifyBrief(brief, chapterBody);
+  if (problems.length) return { status: "declined", reason: `scene not verifiable from the notes: ${problems.join("; ")}` };
+  if (brief.missingPortraits.length) {
+    return { status: "blocked", reason: `needs approved portrait(s) first: ${brief.missingPortraits.join(", ")}` };
+  }
+  const portraits = new Set();
+  for (const { referencePortrait } of brief.participants) {
+    if (!referencePortrait) continue;
+    const file = resolvePortrait(referencePortrait);
+    if (!file) return { status: "declined", reason: `brief named an unusable portrait file "${referencePortrait}"` };
+    portraits.add(file);
+  }
+  return { status: "eligible", brief, portraits: [...portraits] };
 }
 
 /**
