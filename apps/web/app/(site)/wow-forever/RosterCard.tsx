@@ -16,23 +16,17 @@ export function RosterCard({ name, count, children, alternates }: { name: string
     const panel = layer.current;
     const positionLayer = () => {
       const anchor = trigger.getBoundingClientRect();
+      const cardLeft = (trigger.closest("article") ?? trigger).getBoundingClientRect().left;
       const viewportWidth = document.documentElement.clientWidth;
       const margin = 12;
-      const gap = 8;
       const preferredWidth = 260 + Math.min(Math.max(count - 1, 0), 2) * 230;
-      const right = viewportWidth - anchor.right - gap - margin;
-      const left = anchor.left - gap - margin;
-      const fitsBeside = Math.max(left, right) >= 250;
-      const useRight = right >= preferredWidth || right >= left;
-      const available = fitsBeside ? (useRight ? right : left) : viewportWidth - margin * 2;
-      const width = Math.min(preferredWidth, available);
-      const offset = fitsBeside
-        ? (useRight ? anchor.width + gap : -width - gap)
-        : Math.max(margin, Math.min(anchor.left, viewportWidth - width - margin)) - anchor.left;
+      const width = Math.min(preferredWidth, viewportWidth - margin * 2);
+      // Open under the heading, lined up with the card's left edge like the rest of the roster.
+      const left = Math.max(margin, Math.min(cardLeft, viewportWidth - width - margin));
 
       panel.style.width = `${width}px`;
-      panel.style.left = `${offset}px`;
-      panel.style.top = fitsBeside ? "0" : "calc(100% + 8px)";
+      panel.style.left = `${left - anchor.left}px`;
+      panel.style.top = "calc(100% + 8px)";
     };
     positionLayer();
     window.addEventListener("resize", positionLayer);

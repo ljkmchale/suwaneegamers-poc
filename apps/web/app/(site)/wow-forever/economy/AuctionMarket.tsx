@@ -246,7 +246,7 @@ function ScanPriceHistory({ item, dates, averages }: {
 }
 
 type Sort = "catalog" | "price-low" | "price-high" | "rising";
-const catalogPageSize = 50;
+const catalogPageSize = 25;
 const marketTabs = [{ id: "chart", label: "Price chart", icon: ChartNoAxesCombined }, { id: "catalog", label: "Find items", icon: Search }] as const;
 type MarketTab = typeof marketTabs[number]["id"];
 
@@ -272,6 +272,7 @@ export function AuctionMarket({ storageKey, market, sampleCandles, marketLabel, 
   const [archive, setArchive] = useState<{ itemId: string; data: AuctionHistory }>();
   const [tab, setTab] = useState<MarketTab>("chart");
   const tabButtons = useRef<Partial<Record<MarketTab, HTMLButtonElement | null>>>({});
+  const tableScroll = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     let stored: string | null;
@@ -370,6 +371,8 @@ export function AuctionMarket({ storageKey, market, sampleCandles, marketLabel, 
   const visiblePage = Math.max(0, Math.min(catalogPage, pageCount - 1));
   const firstRow = visiblePage * catalogPageSize;
   const visibleItems = items.slice(firstRow, firstRow + catalogPageSize);
+  // A new page (or a new search/sort) should start at the top of the scrolling list.
+  useEffect(() => { tableScroll.current?.scrollTo?.({ top: 0 }); }, [visiblePage, search, category, sort, watchOnly]);
   const priceLabel = isSample ? "Lowest listed buyout" : "Latest scanned median / unit";
   return <div className={`${styles.shell} ${styles.market}`}>
     <section className={styles.ticker} aria-label="Your auction price ticker">
@@ -457,7 +460,7 @@ export function AuctionMarket({ storageKey, market, sampleCandles, marketLabel, 
           </select>
         </div>
         <p className={styles.note} role="status">{storageAvailable ? "Your watchlist is saved in this browser." : "Browser storage is unavailable. Watchlist changes last until you leave this page."}</p>
-        {items.length ? <div className={styles.tableScroll} role="region" aria-label="Auction item prices" tabIndex={0}>
+        {items.length ? <div ref={tableScroll} className={styles.tableScroll} role="region" aria-label="Auction item prices" tabIndex={0}>
           <table>
             <thead><tr><th scope="col">Item</th><th scope="col">{isSample ? "Buyout / unit" : "Lowest / unit"}</th><th scope="col">{isSample ? "24h" : "Median change"}</th><th scope="col">Watch</th></tr></thead>
             <tbody>{visibleItems.map(item => <tr key={item.id} data-selected={selected?.id === item.id}>

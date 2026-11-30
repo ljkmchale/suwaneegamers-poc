@@ -292,7 +292,9 @@
 .search, .filters select { min-width: 0; border: 1px solid #8d7150; border-radius: 4px; background: #120d19; }
 .filters input, .filters select { width: 100%; min-width: 0; min-height: 2.75rem; color: #f1e2cd; font: inherit; font-size: .88rem; padding: .45rem; }
 .filters input { background: transparent; border: 0; }
-.tableScroll { overflow-x: auto; }
+/* Fixed-height list: the section keeps its size and the rows scroll inside it. */
+.tableScroll { max-height: clamp(15rem, 42vh, 22rem); overflow: auto; overscroll-behavior: contain; }
+.tableScroll thead th { position: sticky; top: 0; z-index: 1; background: #120d19; }
 .tableScroll table { width: 100%; white-space: nowrap; border-collapse: collapse; }
 .tableScroll :is(th, td) { padding: .45rem .55rem; text-align: left; border-bottom: 1px solid #b9986333; }
 .tableScroll thead th { color: #dbc6a4; font-weight: 500; font-size: .84rem; }
