@@ -1,4 +1,5 @@
 import { auctionPriceHistory, latestAuctionScan } from "@/lib/auctionScanStore";
+import { fetchForeverDayChanges } from "@/lib/foreverDayChange";
 import { blizzardAuctionSource, blizzardForeverMarket, refreshBlizzardAuctions } from "@/lib/blizzardAuctionMarket";
 import warcraftStyles from "../warcraft.module.css";
 import { AuctionMarket } from "./AuctionMarket";
@@ -13,7 +14,11 @@ async function loadMarket(realm: string, faction: string) {
   const source = blizzard ? blizzardAuctionSource : undefined;
   const latest = scope && latestAuctionScan(scope.realm, scope.faction, source);
   const now = Date.now();
-  const market = latest && scope ? scanMarket(auctionPriceHistory(scope.realm, scope.faction, 30, now, source)) : sampleMarket;
+  const scanned = latest && scope ? scanMarket(auctionPriceHistory(scope.realm, scope.faction, 30, now, source)) : undefined;
+  const changes = scanned && blizzard ? await fetchForeverDayChanges(blizzard.house) : undefined;
+  const market = scanned
+    ? changes ? { ...scanned, items: scanned.items.map(item => ({ ...item, change24: changes.get(Number(item.id)) })) } : scanned
+    : sampleMarket;
   const age = latest ? scanAge(latest.scannedAt, now) : undefined;
   return { latest, market, age, blizzard };
 }
@@ -37,7 +42,7 @@ export async function EconomySection({ realm, faction, profileId }: { realm: str
         <time dateTime={new Date(latest.scannedAt * 1000).toISOString()}>{age}</time>
       </p>}
     </header>
-    <AuctionMarket key={playerId} storageKey={`wow-forever-economy-v1:${playerId}`}
+    <AuctionMarket key={playerId} storageKey={`wow-forever-economy-v1:${playerId}`} watchlistEndpoint="/api/wow-forever/watchlist"
       market={market} sampleCandles={market.source === "sample" ? sampleCandleSeries : undefined}
       historyEndpoint={blizzard && latest ? "/api/wow-forever/auction-history" : undefined}
       marketLabel={latest ? blizzard ? `North America · PvP · ${blizzard.faction}` : `${latest.realm} · ${latest.faction}` : undefined} />

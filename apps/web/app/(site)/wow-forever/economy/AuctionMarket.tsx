@@ -251,8 +251,10 @@ const catalogPageSize = 25;
 const marketTabs = [{ id: "chart", label: "Price chart", icon: ChartNoAxesCombined }, { id: "catalog", label: "Find items", icon: Search }] as const;
 type MarketTab = typeof marketTabs[number]["id"];
 
-export function AuctionMarket({ storageKey, market, sampleCandles, marketLabel, historyEndpoint, initialHistory }: {
+export function AuctionMarket({ storageKey, watchlistEndpoint, market, sampleCandles, marketLabel, historyEndpoint, initialHistory }: {
   storageKey: string;
+  /** Server-side watchlist so the list follows the member across devices; local storage is the fallback. */
+  watchlistEndpoint?: string;
   market: AuctionMarketData;
   sampleCandles?: Readonly<Record<string, readonly SampleCandle[]>>;
   marketLabel?: string;
@@ -262,6 +264,7 @@ export function AuctionMarket({ storageKey, market, sampleCandles, marketLabel, 
   const [saved, setSaved] = useState<string[]>([]);
   const [storageReady, setStorageReady] = useState(false);
   const [storageAvailable, setStorageAvailable] = useState(true);
+  const [synced, setSynced] = useState(false);
   const [watchOnly, setWatchOnly] = useState(false);
   const [selectedId, setSelectedId] = useState<string>();
   const [query, setQuery] = useState("");
@@ -279,23 +282,40 @@ export function AuctionMarket({ storageKey, market, sampleCandles, marketLabel, 
   const [tickerScrolls, setTickerScrolls] = useState(false);
 
   useEffect(() => {
-    let stored: string | null;
+    const syncedKey = `${storageKey}:synced`;
+    let local: string[] = [];
+    let wasSynced = false;
     try {
-      stored = localStorage.getItem(storageKey);
+      const value: unknown = JSON.parse(localStorage.getItem(storageKey) ?? "[]");
+      if (Array.isArray(value)) local = [...new Set(value.filter((id): id is string => typeof id === "string"))];
+      wasSynced = localStorage.getItem(syncedKey) === "1";
     } catch {
+      // Storage unavailable or unreadable: start empty and rely on the server list.
       setStorageAvailable(false);
-      setStorageReady(true);
-      return;
     }
-    try {
-      const value: unknown = JSON.parse(stored ?? "[]");
-      if (Array.isArray(value)) setSaved([...new Set(value.filter((id): id is string => typeof id === "string"))]);
-    } catch {
-      // A missing or unreadable entry starts an empty watchlist.
-    } finally {
-      setStorageReady(true);
-    }
-  }, [storageKey]);
+    setSaved(local);
+    if (!watchlistEndpoint) { setStorageReady(true); return; }
+
+    const controller = new AbortController();
+    fetch(watchlistEndpoint, { signal: controller.signal })
+      .then(response => response.ok ? response.json() as Promise<{ ids: string[] | null }> : Promise.reject(new Error("watchlist unavailable")))
+      .then(async ({ ids }) => {
+        // Once this browser has synced, the server copy is the truth (so removals on another
+        // device stick). The first time, merge this browser's older list into the account's.
+        const merged = ids && wasSynced ? ids : [...new Set([...(ids ?? []), ...local])];
+        setSaved(merged);
+        try { localStorage.setItem(storageKey, JSON.stringify(merged)); } catch { /* keep going without local copy */ }
+        if (!ids || merged.length !== ids.length) {
+          const saved = await fetch(watchlistEndpoint, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ids: merged }), signal: controller.signal });
+          if (!saved.ok) throw new Error("watchlist save failed");
+        }
+        try { localStorage.setItem(syncedKey, "1"); } catch { /* optional */ }
+        setSynced(true);
+      })
+      .catch(() => { /* Offline or signed out: the local list keeps working. */ })
+      .finally(() => { if (!controller.signal.aborted) setStorageReady(true); });
+    return () => controller.abort();
+  }, [storageKey, watchlistEndpoint]);
 
   function showHistory(item: AuctionItem) {
     setSelectedId(item.id);
@@ -320,6 +340,10 @@ export function AuctionMarket({ storageKey, market, sampleCandles, marketLabel, 
       setStorageAvailable(true);
     } catch {
       setStorageAvailable(false);
+    }
+    if (watchlistEndpoint) {
+      fetch(watchlistEndpoint, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ids: next }) })
+        .then(response => setSynced(response.ok)).catch(() => setSynced(false));
     }
   }
 
@@ -478,7 +502,7 @@ export function AuctionMarket({ storageKey, market, sampleCandles, marketLabel, 
             <option value="catalog">{isSample ? "Featured order" : "Item name"}</option><option value="price-low">Lowest price first</option><option value="price-high">Highest price first</option><option value="rising">Biggest daily gains</option>
           </select>
         </div>
-        <p className={styles.note} role="status">{storageAvailable ? "Your watchlist is saved in this browser." : "Browser storage is unavailable. Watchlist changes last until you leave this page."}</p>
+        <p className={styles.note} role="status">{synced ? "Your watchlist is saved to your account and follows you across devices." : storageAvailable ? "Your watchlist is saved in this browser." : "Browser storage is unavailable. Watchlist changes last until you leave this page."}</p>
         {items.length ? <div ref={tableScroll} className={styles.tableScroll} role="region" aria-label="Auction item prices" tabIndex={0}>
           <table>
             <thead><tr><th scope="col">Item</th><th scope="col">{isSample ? "Buyout / unit" : "Lowest / unit"}</th><th scope="col">{isSample ? "24h" : "Median change"}</th><th scope="col">Watch</th></tr></thead>
