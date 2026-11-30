@@ -1,4 +1,4 @@
-import "server-only";
+// Not marked "server-only": also imported by the standalone scripts/refresh-wow-auctions.ts job
 import { getDb } from "@/lib/db";
 import type { AuctionScan } from "@/lib/auctionScan";
 

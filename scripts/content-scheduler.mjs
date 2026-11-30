@@ -191,6 +191,18 @@ const jobs = [
     revalidatePaths: [],
   },
   {
+    id: "wow-auctions",
+    label: "WoW Forever auction prices (economy ticker)",
+    schedule: { kind: "interval", hours: 1 },
+    command: [node, [
+      path.join("apps", "web", "node_modules", "tsx", "dist", "cli.mjs"),
+      "--tsconfig", "apps/web/tsconfig.json",
+      "apps/web/scripts/refresh-wow-auctions.ts",
+    ]],
+    timeoutMs: 3 * 60_000,
+    revalidatePaths: ["/wow-forever"],
+  },
+  {
     id: "assistant-brain",
     label: "Voice assistant knowledge base",
     schedule: { kind: "daily", time: "10:52" },
@@ -264,6 +276,7 @@ function tail(value, max = 12_000) {
 }
 
 function scheduleLabel(schedule) {
+  if (schedule.kind === "interval") return `every ${schedule.hours}h`;
   if (schedule.kind === "weekly") return `weekly ${schedule.day} ${schedule.time}`;
   return `${schedule.kind} ${schedule.time}`;
 }

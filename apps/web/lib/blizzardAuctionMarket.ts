@@ -1,5 +1,4 @@
-import "server-only";
-
+// Not marked "server-only": also imported by the standalone scripts/refresh-wow-auctions.ts job
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { parseEnv } from "node:util";
