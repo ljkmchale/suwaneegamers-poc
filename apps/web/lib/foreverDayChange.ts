@@ -1,6 +1,7 @@
-// One bulk request to the public auction archive gives every item's price 24 hours ago,
-// which lets the ticker, item table and "Rising" sort show a change before we have two
-// days of our own snapshots.
+// One bulk request to the public auction archive covers every item. Its "open24" and hourly series are the
+// LOWEST listed price (the ask), not the median, so what it supports is the change in the lowest price over
+// about 24 hours. That is what the item table's "Lowest / unit" column and the "Rising" sort use. The median
+// change (the ticker, the panel and the chart) comes from each item's own history: see foreverMedianChange.ts.
 export type DayChanges = ReadonlyMap<number, number>;
 const RECHECK_MS = 60_000; // never ask the archive more than once a minute
 
@@ -12,12 +13,12 @@ type Bulk = {
 };
 
 export function dayChanges(data: Bulk, key: string): DayChanges | undefined {
-  const median = data.f?.indexOf("median") ?? -1;
+  const ask = data.f?.indexOf("ask") ?? -1;
   const open = data.f?.indexOf("open24") ?? -1;
-  if (data.house?.key !== key || data.house.grp !== 1 || median < 0 || open < 0 || !Array.isArray(data.items)) return;
+  if (data.house?.key !== key || data.house.grp !== 1 || ask < 0 || open < 0 || !Array.isArray(data.items)) return;
   const changes = new Map<number, number>();
   for (const item of data.items) {
-    const now = item.o?.[median];
+    const now = item.o?.[ask];
     const before = item.o?.[open];
     if (typeof item.id === "number" && typeof now === "number" && typeof before === "number" && now > 0 && before > 0) {
       changes.set(item.id, (now / before - 1) * 100);

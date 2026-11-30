@@ -25,14 +25,14 @@ async function main() {
       const history = await fetchForeverAuctionHistory(market.house, id);
       if (!history) { failed++; continue; }
       saveItemTiming(market.house, id, history.timing);
-      if (history.timing && !history.timing.weak) patterns++; else steady++;
+      if (history.timing && (history.timing.buy || history.timing.sell)) patterns++; else steady++;
     } catch (error) {
       failed++;
       console.warn(`Item ${id}:`, error instanceof Error ? error.message : error);
     }
     await new Promise(resolve => setTimeout(resolve, PAUSE_MS));
   }
-  console.log(`Done: ${patterns} with a pattern, ${steady} steady or too little history, ${failed} failed.`);
+  console.log(`Done: ${patterns} with a reliable pattern, ${steady} with none or too little history, ${failed} failed.`);
   if (ids.length && failed === ids.length) process.exitCode = 1;
 }
 

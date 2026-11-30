@@ -35,8 +35,8 @@ export function readItemTiming(house: number, itemId: number, now = Date.now()):
   if (!row.timing_json) return null;
   try {
     const timing = JSON.parse(row.timing_json) as PriceTiming;
-    // Results saved before spanDays existed are recomputed so the page can state the real period.
-    return typeof timing.spanDays === "number" ? timing : undefined;
+    // Results saved in an older format are recomputed.
+    return timing.v === 2 ? timing : undefined;
   } catch { return; }
 }
 

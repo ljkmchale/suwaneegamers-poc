@@ -9,8 +9,8 @@ export type AuctionItem = {
   lowestBuyout?: number;
   observedAt?: number;
   prices: readonly (number | null)[];
-  /** Percent change over the last 24 hours from the public archive; preferred over our own daily closes. */
-  change24?: number;
+  /** Percent change in the lowest listed price over about 24 hours, from the public archive's bulk feed. */
+  lowChange24?: number;
 };
 
 export type AuctionMarketData = {
@@ -57,7 +57,7 @@ export function latestQuote(item: AuctionItem) {
 }
 
 export function dailyChange(item: AuctionItem) {
-  if (item.change24 != null) return item.change24;
+  if (item.lowChange24 != null) return item.lowChange24;
   const current = item.prices.at(-1);
   const previous = item.prices.at(-2);
   return current != null && previous != null ? (current / previous - 1) * 100 : null;

@@ -3,7 +3,7 @@
 import { ChartNoAxesCombined, Search, Star } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import type { AuctionCandle, AuctionHistory, PriceTiming } from "@/lib/foreverAuctionHistory";
+import type { AuctionCandle, AuctionHistory, PriceTiming, TimingSide } from "@/lib/foreverAuctionHistory";
 import { auctionDateLabel, averagePrice, dailyChange, latestQuote, movingAverage, type AuctionItem, type AuctionMarketData } from "./auctionMarketData";
 import type { SampleCandle } from "./sampleMarket";
 import styles from "./economy.module.css";
@@ -38,23 +38,33 @@ const hourLabel = (hour: number) => `${hour % 12 || 12}${hour < 12 ? "am" : "pm"
 const windowLabel = (start: number) => `${hourLabel(start)}–${hourLabel((start + 3) % 24)}`;
 const signed = (pct: number) => `${pct > 0 ? "+" : ""}${Math.round(pct)}%`;
 
+function timingLine(kind: "Buy" | "Sell", side: TimingSide | undefined) {
+  if (!side) return <p><strong data-side={kind.toLowerCase()}>{kind}</strong> <span className={styles.timingNone}>no steady time</span></p>;
+  const when = [side.day?.slice(0, 3), side.hour === undefined ? undefined : windowLabel(side.hour)].filter(Boolean).join(" · ");
+  const detail = [
+    side.hour === undefined ? undefined : `around ${windowLabel(side.hour)} ET it usually sits ${Math.abs(Math.round(side.hourPct ?? 0))}% ${(side.hourPct ?? 0) < 0 ? "below" : "above"} that day's typical price`,
+    side.day === undefined ? undefined : `${side.day}s usually sit ${Math.abs(Math.round(side.dayPct ?? 0))}% ${(side.dayPct ?? 0) < 0 ? "below" : "above"} the surrounding week`,
+  ].filter(Boolean).join("; ");
+  return <p title={detail}><strong data-side={kind.toLowerCase()}>{kind}</strong> {when}</p>;
+}
+
 function Timing({ timing }: { timing: PriceTiming }) {
-  if (timing.weak) return <div className={styles.timing} aria-label="Buy and sell timing"><span className={styles.timingNote}>No clear best time — this item's price stays fairly steady through the week.</span></div>;
-  const buy = `Usually cheapest on ${timing.buyDay}s (${signed(timing.buyDayPct)}) and around ${windowLabel(timing.buyHour)} ET (${signed(timing.buyHourPct)}).`;
-  const sell = `Usually dearest on ${timing.sellDay}s (${signed(timing.sellDayPct)}) and around ${windowLabel(timing.sellHour)} ET (${signed(timing.sellHourPct)}).`;
+  if (!timing.buy && !timing.sell) {
+    return <div className={styles.timing} aria-label="Buy and sell timing">
+      <span className={styles.timingNote}>No reliable best time to buy or sell — this price doesn't follow a steady daily pattern in the last {timing.spanDays} days.</span>
+    </div>;
+  }
   return <div className={styles.timing} aria-label="Buy and sell timing">
-    <p title={buy}><strong data-side="buy">Buy</strong> {timing.buyDay.slice(0, 3)} · {windowLabel(timing.buyHour)}</p>
-    <p title={sell}><strong data-side="sell">Sell</strong> {timing.sellDay.slice(0, 3)} · {windowLabel(timing.sellHour)}</p>
-    <small>Eastern time · from the last {timing.spanDays} days of prices vs this item's own average</small>
+    {timingLine("Buy", timing.buy)}
+    {timingLine("Sell", timing.sell)}
+    <small>Eastern time · last {timing.spanDays} days, each hour compared with its own day · only patterns that held up</small>
   </div>;
 }
 
-function Change({ item, prices }: { item: AuctionItem; prices?: readonly (number | null)[] }) {
-  // The selected item can pass its archive-backed daily closes, which cover days our own snapshots do not.
-  const change = dailyChange(prices ? { ...item, prices } : item);
-  if (change === null) return <span aria-label="Daily change unavailable">—</span>;
-  return <span className={styles.change} data-direction={change >= 0 ? "up" : "down"}>
-    {change > 0 && "+"}{change.toFixed(1)}%
+function Change({ value }: { value: number | null | undefined }) {
+  if (value == null) return <span aria-label="Daily change unavailable">—</span>;
+  return <span className={styles.change} data-direction={value >= 0 ? "up" : "down"}>
+    {value > 0 && "+"}{value.toFixed(1)}%
   </span>;
 }
 
@@ -284,16 +294,19 @@ const catalogPageSize = 25;
 const marketTabs = [{ id: "chart", label: "Price chart", icon: ChartNoAxesCombined }, { id: "catalog", label: "Find items", icon: Search }] as const;
 type MarketTab = typeof marketTabs[number]["id"];
 
-export function AuctionMarket({ storageKey, watchlistEndpoint, market, sampleCandles, historyEndpoint, initialHistory }: {
+export function AuctionMarket({ storageKey, watchlistEndpoint, changesEndpoint, market, sampleCandles, historyEndpoint, initialHistory }: {
   storageKey: string;
   /** Server-side watchlist so the list follows the member across devices; local storage is the fallback. */
   watchlistEndpoint?: string;
+  /** Median 24-hour change for the ticker and the selected item, from each item's own price history. */
+  changesEndpoint?: string;
   market: AuctionMarketData;
   sampleCandles?: Readonly<Record<string, readonly SampleCandle[]>>;
   historyEndpoint?: string;
   initialHistory?: { itemId: string; data: AuctionHistory };
 }) {
   const [saved, setSaved] = useState<string[]>([]);
+  const [medianChanges, setMedianChanges] = useState<Record<string, number | null>>({});
   const [storageReady, setStorageReady] = useState(false);
   const [storageAvailable, setStorageAvailable] = useState(true);
   const [synced, setSynced] = useState(false);
@@ -448,6 +461,20 @@ export function AuctionMarket({ storageKey, watchlistEndpoint, market, sampleCan
   const averages = new Map(shownAverages.map(period => [period, movingAverage(dailyPrices, period)]));
   const watchedItems = new Map(market.items.filter(item => savedIds.has(item.id)).map(item => [item.id, item]));
   const tickerItems = saved.flatMap(id => watchedItems.get(id) ?? []);
+
+  // The ticker and the panel show the median, so their change is the median's change over 24 hours.
+  const changeIds = [...new Set([...tickerItems.map(item => item.id), ...(selected ? [selected.id] : [])])].filter(id => /^\d+$/.test(id)).slice(0, 40);
+  const changeKey = changeIds.join(",");
+  useEffect(() => {
+    if (!changesEndpoint || !changeKey) return;
+    const controller = new AbortController();
+    fetch(`${changesEndpoint}?items=${changeKey}`, { signal: controller.signal, cache: "no-store" })
+      .then(response => response.ok ? response.json() as Promise<{ changes?: Record<string, number | null> }> : null)
+      .then(response => { if (!controller.signal.aborted && response?.changes) setMedianChanges(previous => ({ ...previous, ...response.changes })); })
+      .catch(() => { /* The change shows a dash until the next try. */ });
+    return () => controller.abort();
+  }, [changesEndpoint, changeKey, market]);
+  const medianChange = (item: AuctionItem) => changesEndpoint ? medianChanges[item.id] ?? null : dailyChange(item);
   const pageCount = Math.ceil(items.length / catalogPageSize);
   const visiblePage = Math.max(0, Math.min(catalogPage, pageCount - 1));
   const firstRow = visiblePage * catalogPageSize;
@@ -474,7 +501,7 @@ export function AuctionMarket({ storageKey, watchlistEndpoint, market, sampleCan
     aria-pressed={duplicate ? undefined : selected?.id === item.id} data-selected={selected?.id === item.id} onClick={() => showHistory(item)}>
     <span className={styles.quoteName}>{item.name}</span>
     {/* The percentage is the change in the median, so show the median beside it (the panel and chart use it too). */}
-    <span className={styles.quotePrice}><Buyout item={item} days={market.days} /><Change item={item} /></span>
+    <span className={styles.quotePrice}><Buyout item={item} days={market.days} /><Change value={medianChange(item)} /></span>
   </button>);
   return <div className={`${styles.shell} ${styles.market}`}>
     <div className={styles.workspace}>
@@ -516,7 +543,7 @@ export function AuctionMarket({ storageKey, watchlistEndpoint, market, sampleCan
         <dl className={styles.metrics} data-live={!isSample}>
           {!isSample && <div><dt>Lowest buyout / unit</dt><dd><Buyout item={selected} days={market.days} lowest showDate /></dd></div>}
           <div><dt>{priceLabel}</dt><dd><Buyout item={selected} days={market.days} /> {isSample && <small>per unit</small>}</dd></div>
-          <div><dt>{isSample ? "24-hour change" : "Change since yesterday"}</dt><dd><Change item={selected} prices={dailyPrices} /></dd></div>
+          <div><dt>{isSample ? "24-hour change" : "Change since yesterday"}</dt><dd><Change value={medianChange(selected)} /></dd></div>
           <div><dt>7-day average</dt><dd>{average === undefined ? "—" : <Coins copper={average} />}</dd></div>
           <div><dt>{isSample ? "Units listed" : "Units in latest observation"}</dt><dd>{current ? selected.units.toLocaleString("en-US") : "—"}</dd></div>
         </dl>
@@ -563,10 +590,10 @@ export function AuctionMarket({ storageKey, watchlistEndpoint, market, sampleCan
         <p className={styles.note} role="status">{synced ? "Your watchlist is saved to your account and follows you across devices." : storageAvailable ? "Your watchlist is saved in this browser." : "Browser storage is unavailable. Watchlist changes last until you leave this page."}</p>
         {items.length ? <div ref={tableScroll} className={styles.tableScroll} role="region" aria-label="Auction item prices" tabIndex={0}>
           <table>
-            <thead><tr><th scope="col">Item</th><th scope="col">{isSample ? "Buyout / unit" : "Lowest / unit"}</th><th scope="col">{isSample ? "24h" : "Median change"}</th><th scope="col">Watch</th></tr></thead>
+            <thead><tr><th scope="col">Item</th><th scope="col">{isSample ? "Buyout / unit" : "Lowest / unit"}</th><th scope="col">{isSample ? "24h" : "Lowest change"}</th><th scope="col">Watch</th></tr></thead>
             <tbody>{visibleItems.map(item => <tr key={item.id} data-selected={selected?.id === item.id}>
               <th scope="row"><button type="button" className={styles.item} onClick={() => showHistory(item)}>{item.name}<small>{item.category}</small></button></th>
-              <td><Buyout item={item} days={market.days} showDate lowest /></td><td><Change item={item} /></td><td>{watchButton(item)}</td>
+              <td><Buyout item={item} days={market.days} showDate lowest /></td><td><Change value={dailyChange(item)} /></td><td>{watchButton(item)}</td>
             </tr>)}</tbody>
           </table>
         </div> : <p className={styles.empty} role="status">{watchOnly && watchedItems.size === 0 ? "No watched items have prices in this view." : "No items match your search and category."}</p>}
