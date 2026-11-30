@@ -66,11 +66,9 @@
 .market .tickerHeader h2 { color: inherit; font-size: .68rem; letter-spacing: .08em; white-space: nowrap; }
 .tickerEmpty { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .65rem; min-height: 2.75rem; padding: .25rem .7rem; color: #ccbca5; font-size: .82rem; }
 .tickerEmpty button { padding: .2rem 0; color: #f0ce96; cursor: pointer; text-decoration: underline; text-underline-offset: .2em; }
-.quotes {
-  display: flex;
-  flex-wrap: wrap;
-  min-width: 0;
-}
+.quotes { min-width: 0; overflow: hidden; }
+.quotesTrack { display: flex; width: 100%; }
+.quotesCopy { display: flex; flex: 1 1 auto; }
 .quotes button {
   position: relative;
   display: flex;
@@ -83,17 +81,28 @@
   font-size: .82rem;
   white-space: nowrap;
   cursor: pointer;
+  box-shadow: inset -1px 0 #a885514d;
 }
-.quotes button { box-shadow: inset -1px 0 #a885514d, inset 0 -1px #a885514d; }
-.quotes button[aria-pressed='true']::after {
+.quotes button[data-selected='true']::after {
   position: absolute;
   inset: auto .55rem 1px;
   height: 1px;
   background: linear-gradient(90deg, #e8bc7380, #e8bc7300);
   content: "";
 }
-.quotes button:hover .quoteName, .quotes button[aria-pressed='true'] .quoteName { color: #ffdb96; }
+.quotes button:hover .quoteName, .quotes button[data-selected='true'] .quoteName { color: #ffdb96; }
 .market .quotes button:focus-visible { outline-offset: -3px; }
+/* More watched items than fit: loop them across the ticker, paused while you hover or focus. */
+.quotes[data-scrolling='true'] { -webkit-mask-image: linear-gradient(90deg, transparent, #000 1.5rem, #000 calc(100% - 1.5rem), transparent); mask-image: linear-gradient(90deg, transparent, #000 1.5rem, #000 calc(100% - 1.5rem), transparent); }
+.quotes[data-scrolling='true'] .quotesTrack { width: max-content; animation: tickerScroll var(--ticker-duration, 30s) linear infinite; }
+.quotes[data-scrolling='true'] .quotesCopy, .quotes[data-scrolling='true'] button { flex: 0 0 auto; }
+.quotes[data-scrolling='true']:is(:hover, :focus-within) .quotesTrack { animation-play-state: paused; }
+@keyframes tickerScroll { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .quotes[data-scrolling='true'] { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+  .quotes[data-scrolling='true'] .quotesTrack { animation: none; }
+  .quotes[data-scrolling='true'] .quotesCopy[aria-hidden='true'] { display: none; }
+}
 .quoteName { color: #e9d5b6; font-weight: 600; }
 .quotePrice { display: flex; align-items: baseline; gap: .35rem; }
 
