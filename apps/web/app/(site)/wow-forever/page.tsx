@@ -1,23 +1,34 @@
 import type { Metadata } from "next";
+import { Suspense, type CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { Coins } from "lucide-react";
 import { getAdminSession } from "@/lib/adminSession";
-import { getWarcraftHub, warcraftGroups, visibleWarcraftPlayers, type WarcraftPlayer } from "@/lib/wowForever";
-import { addWarcraftNight, updateWarcraftHub, configureWarcraftGroup } from "./actions";
+import { getWarcraftHub, ownsWarcraftPlayer, warcraftGroups, visibleWarcraftPlayers, warcraftRoster, warcraftPlayerOwner, warcraftAltGroupId, type WarcraftGroup, type WarcraftPlayer } from "@/lib/wowForever";
+import { updateWarcraftHub, configureWarcraftGroup } from "./actions";
 import styles from "./warcraft.module.css";
 import { PartySwitcher, partyLabel } from "./PartySwitcher";
+import { Battlegrounds } from "./Battlegrounds";
+import { ClassLevelStrike, type LevelStrikeClass } from "./ClassLevelStrike";
+import { ShamanLevelStrike } from "./ShamanLevelStrike";
 import { DungeonProgress } from "./DungeonProgress";
+import { completedWarcraftDungeons } from "@/lib/warcraftDungeonProgress";
 import { CharacterEditor } from "./CharacterEditor";
+import { AddCharacter } from "./AddCharacter";
 import { GuildVoting } from "./GuildVoting";
-import { LandscapeBackdrop } from "./LandscapeBackdrop";
+import { EconomyLoading, EconomySection } from "./economy/EconomySection";
+import { RosterTurns } from "./RosterTurns";
+import { RosterCard } from "./RosterCard";
 import { getUserSession } from "@/lib/userSession";
-import { getWarcraftPlayerName, getWarcraftProfileId, selectWarcraftGroup } from "@/lib/warcraftInvitations";
+import { getWarcraftProfileId, selectWarcraftGroup } from "@/lib/warcraftInvitations";
+import { isMemberBlocked } from "@/lib/memberBlocks";
 import { notFound } from "next/navigation";
 import { getDb } from "@/lib/db";
 import { fetchUpcomingCalendarEvents } from "@/lib/calendar";
 import { warcraftCalendarNights, warcraftNightDate, warcraftNightTime } from "@/lib/warcraftSchedule";
+import { blizzardMaintenanceUrl, warcraftArmoryTime, warcraftMaintenanceNotice, warcraftRealmStatusUrl } from "@/lib/warcraftServiceStatus";
 
-export const metadata: Metadata = { title: "WoW Forever", description: "Our weekly World of Warcraft: Forever adventures, party roster, plans, and game-night Chronicles." };
+export const metadata: Metadata = { title: "WoW Forever", description: "Our weekly World of Warcraft: Forever adventures, party roster, game-night plans, dungeons, and battlegrounds." };
 
 type IconKind = "swords" | "scroll" | "compass" | "shield" | "calendar" | "crystal";
 const iconPositions: Record<IconKind, string> = {
@@ -29,13 +40,79 @@ function PaintedIcon({ kind, size = 32 }: { kind: IconKind; size?: number }) {
   return <span aria-hidden="true" className={styles.paintedIcon} style={{ width: size, height: size, backgroundPosition: iconPositions[kind] }} />;
 }
 
-function PlayerPortrait({ player, own }: { player: WarcraftPlayer; own: boolean }) {
-  const portrait = player.image
-    ? <Image src={player.image} alt={`${player.name}'s character`} width={72} height={88} sizes="72px" className={styles.characterPortrait} />
-    : <span className={styles.initial} aria-hidden="true">{player.name.slice(0, 1)}</span>;
+function hasShamanStrike(player: WarcraftPlayer) {
+  return player.name === "Lesley" && player.className.trim().toLowerCase() === "shaman";
+}
+
+const portraitClasses = new Set(["paladin", "shaman", "warrior", "mage", "rogue", "druid", "hunter"]);
+
+function hasClassLevelStrike(className: string): className is LevelStrikeClass {
+  return portraitClasses.has(className) && className !== "shaman";
+}
+
+function PortraitOrnament({ className }: { className: string }) {
+  if (className !== "paladin") return <span className={styles.classOrnament}><span /></span>;
+  return <span className={styles.paladinHammer}>
+    <span className={styles.paladinHammerGrip} />
+    <span className={styles.paladinHammerHead} />
+  </span>;
+}
+
+function PlayerLevel({ player }: { player: WarcraftPlayer }) {
+  if (!player.level) return "To be decided";
+  if (hasShamanStrike(player)) return <ShamanLevelStrike level={player.level} />;
+  const className = player.className.trim().toLowerCase();
+  if (!hasClassLevelStrike(className)) return player.level;
+  return <ClassLevelStrike className={className} level={player.level} ornament={<PortraitOrnament className={className} />} />;
+}
+
+function isXypher(player: WarcraftPlayer) {
+  return player.character.trim().toLowerCase() === "xypher wingbrow";
+}
+
+function PlayerPortrait({ player, own, sweepDelay = 0, compact = false }: { player: WarcraftPlayer; own: boolean; sweepDelay?: number; compact?: boolean }) {
+  const className = player.className.trim().toLowerCase();
+  const portrait = <span className={styles.portraitFrame} data-class={compact ? undefined : className} data-turn-portrait={compact ? undefined : player.character.trim() || undefined} data-turn-xypher={!compact && isXypher(player) ? "" : undefined}>
+    {player.image
+      ? <span className={styles.portraitGlass} style={{ "--portrait-sweep-delay": `${sweepDelay}s` } as CSSProperties}>
+          <Image src={player.image} alt={`${player.name}'s character`} width={96} height={116} sizes={compact ? "64px" : "96px"} className={styles.characterPortrait} />
+        </span>
+      : <span className={styles.initial} aria-hidden="true">{player.name.slice(0, 1)}</span>}
+    {!compact && portraitClasses.has(className) && !hasShamanStrike(player) && !(player.level && hasClassLevelStrike(className)) && <span className={styles.portraitOrbit} data-class={className} aria-hidden="true">
+      {[0, 1, 2].map(index => <span key={index} className={styles.portraitOrbitTrack}>
+        <PortraitOrnament className={className} />
+      </span>)}
+    </span>}
+  </span>;
   const href = player.armoryUrl || (own ? "https://timewalking.blizzard.com/" : undefined);
   const label = player.armoryUrl ? `View ${player.character || player.name} on Blizzard Armory` : "View my Blizzard stats";
   return href ? <a className={`${styles.playerTop} ${styles.statsPortrait}`} href={href} target="_blank" rel="noopener noreferrer" aria-label={`${label} (opens in a new tab)`} title={label}>{portrait}</a> : <div className={styles.playerTop}>{portrait}</div>;
+}
+
+function CharacterFacts({ player, compact = false }: { player: WarcraftPlayer; compact?: boolean }) {
+  return <dl className={styles.characterFacts}>
+    {!compact && <div><dt>Name</dt><dd>{player.character || "To be decided"}</dd></div>}
+    <div><dt>Race</dt><dd>{player.race || "To be decided"}</dd></div>
+    <div><dt>Class</dt><dd>{player.className || "Undecided"}</dd></div>
+    <div><dt>Specialization</dt><dd>{player.specialization || "To be decided"}</dd></div>
+    <div><dt>Professions</dt><dd>
+      {player.professionRanks?.trim()
+        ? <ul className={styles.professionRanks}>{player.professionRanks.split(/\r?\n/).filter(line => line.trim()).map((line, index) => <li key={index}>{line}</li>)}</ul>
+        : player.professions || "To be decided"}
+    </dd></div>
+    <div><dt>Level</dt><dd>{compact ? player.level || "To be decided" : <PlayerLevel player={player} />}</dd></div>
+  </dl>;
+}
+
+function HunterPet({ player }: { player: WarcraftPlayer }) {
+  const pet = player.pet;
+  if (!pet) return null;
+  const details = <><Image src={pet.image} alt={`${pet.name}, ${player.character}'s ${pet.family.toLowerCase()} companion`} width={120} height={100} sizes="100px" /><span><strong>{pet.name}</strong><small>{pet.family} · Level {pet.level}</small></span></>;
+  return <div className={styles.hunterPet}>
+    {player.armoryUrl
+      ? <a href={player.armoryUrl} target="_blank" rel="noopener noreferrer" aria-label={`View ${pet.name} on ${player.character}'s Blizzard Armory (opens in a new tab)`}>{details}</a>
+      : details}
+  </div>;
 }
 
 export default async function WarcraftPage({ searchParams }: { searchParams: Promise<{ group?: string }> }) {
@@ -43,20 +120,63 @@ export default async function WarcraftPage({ searchParams }: { searchParams: Pro
   const admin = (await getAdminSession()).isAdmin === true;
   const email = (await getUserSession()).email;
   const profileId = getWarcraftProfileId(email);
-  const { available, group } = selectWarcraftGroup(warcraftGroups(stored), profileId, admin, (await searchParams).group);
+  const groups = warcraftGroups(stored);
+  const { available, group } = selectWarcraftGroup(groups, profileId, admin, (await searchParams).group);
   if (!group) notFound();
+  const mainGroup = groups.find(item => item.id === "group-a");
+  const altGroup = groups.find(item => item.id === warcraftAltGroupId);
+  const viewingAlts = group.id === warcraftAltGroupId;
   const hub = { ...stored, objective: group.objective || stored.objective, players: visibleWarcraftPlayers(group.players), nights: group.nights };
-  let calendarUnavailable = false;
-  const upcoming = await fetchUpcomingCalendarEvents().then(events => warcraftCalendarNights(events)).catch(error => {
+  const { upcoming, calendarUnavailable } = await fetchUpcomingCalendarEvents().then(events => ({
+    upcoming: warcraftCalendarNights(events),
+    calendarUnavailable: false,
+  })).catch(error => {
     console.error("[wow-forever] Calendar unavailable", error);
-    calendarUnavailable = true;
-    return [];
+    return { upcoming: [], calendarUnavailable: true };
   });
   const nextNight = upcoming[0];
-  const ownPlayer = getWarcraftPlayerName(email, group.id);
-  const chroniclesUrl = admin || available.length > 1 ? `/wow-forever/chronicles?group=${encodeURIComponent(group.id)}` : "/wow-forever/chronicles";
+  const maintenance = warcraftMaintenanceNotice(stored.serviceStatus?.maintenance);
+  const armory = stored.serviceStatus?.armory;
+  const lastVerified = warcraftArmoryTime(armory?.lastVerifiedAt);
+  const canManageOwn = !!email && !isMemberBlocked(email);
+  const ownsCharacter = (source: WarcraftGroup, player: WarcraftPlayer) => canManageOwn && ownsWarcraftPlayer(source, player, profileId, mainGroup);
+  const ownPlayers = hub.players.filter(player => canManageOwn && ownsWarcraftPlayer(group, player, profileId)).map(player => player.name);
   const profiles = admin ? getDb().prepare("SELECT id, email FROM user_profiles").all() as { id: string; email: string }[] : [];
-
+  const { cards: rosterCards, unassigned } = warcraftRoster(group, altGroup);
+  const ownerOptions = admin && mainGroup ? Object.entries(mainGroup.members) : undefined;
+  const canAddAlt = !!altGroup && (admin || (canManageOwn && !!profileId && !!(mainGroup?.members[profileId] || altGroup.members[profileId])));
+  const renderAlt = ({ player: alt, group: source }: { player: WarcraftPlayer; group: WarcraftGroup }, inLayer = false) => {
+    const own = ownsCharacter(source, alt);
+    const altOwnerId = warcraftPlayerOwner(source, alt);
+    const facts = <><CharacterFacts player={alt} compact /><HunterPet player={alt} /></>;
+    return <div key={JSON.stringify([source.id, alt.name])} className={styles.rosterAlt}>
+      <div className={styles.rosterAltHeader}>
+        <PlayerPortrait player={alt} own={own} compact />
+        <div>
+          <h4 data-class={inLayer ? alt.className.trim().toLowerCase() : undefined}>{alt.character || alt.name}</h4>
+          {inLayer && <p className={styles.rosterAltMeta}>
+            {alt.level && <strong>Level {alt.level} </strong>}{alt.className || "Class pending"}
+          </p>}
+        </div>
+      </div>
+      {inLayer ? <details className={styles.rosterAltDetails}>
+        <summary>Character details</summary>
+        {facts}
+      </details> : facts}
+      {(admin || own) && <CharacterEditor player={alt} groupId={source.id} altOwnerId={altOwnerId} ownerOptions={source.id === warcraftAltGroupId ? ownerOptions : undefined} />}
+    </div>;
+  };
+  const roster = <div className={styles.roster}>{rosterCards.map(({ player, alternates }, index) => <RosterCard
+    key={player.name}
+    name={player.name}
+    count={alternates.length}
+    alternates={alternates.map(alt => renderAlt(alt, true))}
+  >
+    <PlayerPortrait player={player} own={ownPlayers.includes(player.name)} sweepDelay={index * 10 / rosterCards.length} />
+    <CharacterFacts player={player} />
+    <HunterPet player={player} />
+    {(admin || ownPlayers.includes(player.name)) && <CharacterEditor player={player} groupId={group.id} />}
+  </RosterCard>)}</div>;
 
   return <div className={styles.page}>
     <div className={styles.worldBackdrop} aria-hidden="true" />
@@ -72,7 +192,7 @@ export default async function WarcraftPage({ searchParams }: { searchParams: Pro
       <PartySwitcher groups={available} selected={group.id} admin={admin} />
       <p className={styles.tagline}>Azeroth is better together.</p>
       <p className={styles.intro}>Our weekly adventure with familiar friends. Find the next game night, meet the crew, and follow our story.</p>
-      <div className={styles.actions}>{group.discordUrl && <a href={group.discordUrl} target="_blank" rel="noopener noreferrer">Join us on Discord ↗</a>}<a href="#party">Meet the party <PaintedIcon kind="shield" size={28} /></a><Link href={chroniclesUrl}>Chronicles <PaintedIcon kind="scroll" /></Link></div>
+      <div className={styles.actions}>{group.discordUrl && <a href={group.discordUrl} target="_blank" rel="noopener noreferrer">Join us on Discord ↗</a>}<a href="#party">Meet the party <PaintedIcon kind="shield" size={28} /></a><a href="#economy"><Coins aria-hidden="true" size={20} /> Auction House Economy</a></div>
       </div>
     </header>
 
@@ -84,6 +204,10 @@ export default async function WarcraftPage({ searchParams }: { searchParams: Pro
         <p className={styles.small}>Game nights follow the Suwanee Gamers calendar.</p>
         {upcoming.length > 1 && <div className={styles.upcomingNights}><span>Coming up</span>{upcoming.slice(1, 4).map(event => <time key={`${event.uid}-${event.start}`} dateTime={event.start}>{warcraftNightDate(event)}<small>{warcraftNightTime(event)}</small></time>)}</div>}
         <div className={styles.actions}><Link href="/calendar">View the calendar ↗</Link>{group.discordUrl && <a href={group.discordUrl} target="_blank" rel="noopener noreferrer">Meet on Discord ↗</a>}</div>
+        <aside className={styles.serviceNotice} aria-label="Blizzard server status">
+          {maintenance && <p><strong>Scheduled Blizzard maintenance</strong> · {maintenance.text} · <a href={maintenance.sourceUrl} target="_blank" rel="noopener noreferrer">Blizzard notice ↗</a></p>}
+          <p><a href={warcraftRealmStatusUrl} target="_blank" rel="noopener noreferrer">WoW Forever server status ↗</a> · <a href={blizzardMaintenanceUrl} target="_blank" rel="noopener noreferrer">Blizzard maintenance schedule ↗</a></p>
+        </aside>
       </section>
       <section className={`${styles.card} ${styles.realmCard}`} aria-label="Our corner of Azeroth">
         <p className={styles.eyebrow}><PaintedIcon kind="compass" /> Our corner of Azeroth</p>
@@ -92,16 +216,71 @@ export default async function WarcraftPage({ searchParams }: { searchParams: Pro
       </section>
     </div>
 
-    <section id="party" className={styles.section}><p className={styles.eyebrow}><PaintedIcon kind="shield" /> The party roster</p><h2>Your adventuring party.</h2><p className={styles.subtitle}>The crew taking on Azeroth, one game night at a time.</p>
-      <div className={styles.roster}>{hub.players.map(player => <article className={styles.player} key={player.name}><h3>{player.name}</h3><PlayerPortrait player={player} own={ownPlayer === player.name} /><dl className={styles.characterFacts}><div><dt>Name</dt><dd>{player.character || "To be decided"}</dd></div><div><dt>Race</dt><dd>{player.race || "To be decided"}</dd></div><div><dt>Class</dt><dd>{player.className || "Undecided"}</dd></div><div><dt>Specialization</dt><dd>{player.specialization || "To be decided"}</dd></div>
-          <div><dt>Professions</dt><dd>{player.professionRanks?.trim() ? <ul className={styles.professionRanks}>{player.professionRanks.split(/\r?\n/).filter(line => line.trim()).map((line, index) => <li key={index}>{line}</li>)}</ul> : player.professions || "To be decided"}</dd></div><div><dt>Level</dt><dd>{player.level || "To be decided"}</dd></div></dl>{(admin || ownPlayer === player.name) && <CharacterEditor player={player} groupId={group.id} />}</article>)}</div>
+    <section id="party" className={styles.section}><p className={styles.eyebrow}><PaintedIcon kind="shield" /> The party roster</p><h2>{viewingAlts ? partyLabel(group, available.indexOf(group)) : "Your adventuring party."}</h2>
+      {!viewingAlts && <p className={styles.subtitle}>The crew taking on Azeroth, one game night at a time.</p>}
+      {(lastVerified || !!armory?.profilesPending) && <p className={styles.small}>
+        {lastVerified && <>Armory roster last verified <time dateTime={armory?.lastVerifiedAt}>{lastVerified}</time>.</>}
+        {!!armory?.profilesPending && <> {armory.profilesPending === 1 ? "One Armory profile is" : `${armory.profilesPending} Armory profiles are`} pending verification. The roster shows the last saved details for those characters.</>}
+      </p>}
+      {viewingAlts
+        ? <div className={styles.roster}>{hub.players.filter(player => player.character.trim()).map(player => renderAlt({ player, group }))}</div>
+        : group.id === "group-a" ? <RosterTurns>{roster}</RosterTurns> : roster}
     </section>
 
+    {(canAddAlt || unassigned.length > 0) && <section id="alts" className={`${styles.section} ${styles.editor}`} aria-labelledby="alts-heading">
+      <h2 id="alts-heading">Alts</h2>
+      {canAddAlt && <details id="add-character">
+        <summary>Add an alt</summary>
+        <AddCharacter ownerName={profileId ? mainGroup?.members[profileId] || altGroup?.members[profileId] || "" : ""} />
+      </details>}
+      {unassigned.length > 0 && <details className={styles.adventureFold}>
+        <summary>Other alts ({unassigned.length})</summary>
+        <div className={styles.roster}>{unassigned.map(alt => renderAlt(alt))}</div>
+      </details>}
+    </section>}
+
+    <Suspense fallback={<EconomyLoading />}>
+      <EconomySection realm={hub.realm} faction={hub.faction} profileId={profileId} />
+    </Suspense>
+
     <section id="dungeons" className={`${styles.section} ${styles.dungeonSection}`} aria-labelledby="dungeon-heading">
-      <p className={styles.eyebrow}><PaintedIcon kind="swords" /> Dungeon progress</p>
-      <h2 id="dungeon-heading">Adventures conquered.</h2>
-      <p className={styles.subtitle}>Check off your completed dungeons. Admins can update checks for any player.</p>
-      <DungeonProgress groupId={group.id} players={hub.players} completions={group.dungeonCompletions ?? {}} ownPlayer={ownPlayer} admin={admin} />
+      <details className={styles.adventureFold}>
+        <summary><h2 id="dungeon-heading">Dungeons</h2></summary>
+        <div className={styles.activityGuide}>
+          <h3>How to find and join a dungeon group</h3>
+          <ol>
+            <li><strong>Pick a dungeon.</strong> Check its level range and location on the card below.</li>
+            <li><strong>Open Group Finder in WoW Forever.</strong> Select the dungeon and your role. List yourself or contact the leader of a group that needs your role. If you’re organizing the run, list your group and invite players from your faction and ruleset.</li>
+            <li><strong>Accept the party invite and meet at the entrance.</strong> Travel there with your group and enter through the dungeon portal.</li>
+          </ol>
+        </div>
+        <p className={styles.subtitle}>See who has cleared each dungeon on a main or an alt. Use Update clears to record your runs.</p>
+        <DungeonProgress players={rosterCards.map(({ player, alternates }) => ({
+          name: player.name,
+          characters: [{ player, group }, ...alternates].map(({ player: character, group: source }) => ({
+            groupId: source.id,
+            player: character.name,
+            character: character.character,
+            completed: completedWarcraftDungeons(source, character),
+            canEdit: admin || ownsCharacter(source, character),
+          })),
+        }))} />
+      </details>
+    </section>
+
+    <section id="battlegrounds" className={`${styles.section} ${styles.dungeonSection}`} aria-labelledby="battleground-heading">
+      <details className={styles.adventureFold}>
+        <summary><h2 id="battleground-heading">Battlegrounds</h2></summary>
+        <div className={styles.activityGuide}>
+          <h3>How to queue and join</h3>
+          <ol>
+            <li><strong>Find a Battlemaster.</strong> In Ironforge, go to the Military Ward near 70, 89. In Stormwind, head to Stormwind Keep. Each card below names the Battlemaster for that match.</li>
+            <li><strong>Choose a battleground and join its queue.</strong> Check the minimum level on the card below. To play with friends, form your party first with players on the same faction, ruleset, and level bracket, then have the party leader queue the group.</li>
+            <li><strong>Accept the match invite.</strong> The game sends an invite when a match is ready. Accept it before it expires to enter the battleground.</li>
+          </ol>
+        </div>
+        <Battlegrounds />
+      </details>
     </section>
 
     <section id="guild" className={`${styles.section} ${styles.guildSection}`} aria-labelledby="guild-heading">
@@ -111,30 +290,19 @@ export default async function WarcraftPage({ searchParams }: { searchParams: Pro
       <GuildVoting groupId={group.id} canVote={!!profileId && !!group.members[profileId]} currentVote={profileId ? group.guild?.votes[profileId] : undefined} nominations={(group.guild?.nominations ?? []).map(item => ({ id: item.id, name: item.name, nominatedBy: group.members[item.nominatedBy] || "A party member", votes: Object.entries(group.guild?.votes ?? {}).filter(([member, vote]) => !!group.members[member] && vote === item.id).length }))} />
     </section>
 
-    <section id="chronicles" className={styles.chronicleEntrance}>
-      <span id="journal" className={styles.legacyAnchor} aria-hidden="true" />
-      <LandscapeBackdrop />
-      <div className={styles.chronicleEntranceText}>
-      <p className={styles.eyebrow}><PaintedIcon kind="scroll" /> Chronicles</p>
-      <h2>The Azeroth Chronicles</h2>
-      <p className={styles.subtitle}>The places we discover, the battles we share, and the stories we carry home.</p>
-      <div className={styles.actions}><Link href={chroniclesUrl}>Open the Chronicles <PaintedIcon kind="scroll" /></Link></div>
-      </div>
-    </section>
-
     {admin && <section className={`${styles.section} ${styles.editor}`}><p className={styles.eyebrow}>Party management · Admin</p><h2>Set the course.</h2><details><summary>Edit game-night plans</summary><form action={updateWarcraftHub} className={styles.form}>
       <input type="hidden" name="groupId" value={group.id} /><p className={styles.small}>The current goal applies to this party. Realm and faction are shared. Game-night dates and times come from the calendar. Edit the World of Warcraft Forever events there.</p>
       {([['realm', 'Realm'], ['faction', 'Faction'], ['objective', 'Our current goal']] as const).map(([key, label]) => <label key={key}>{label}<input name={key} defaultValue={hub[key]} required maxLength={1000} /></label>)}
       <button>Save game-night plans</button>
-    </form></details><details><summary>Add a Chronicles chapter</summary><form action={addWarcraftNight} className={styles.form}><input type="hidden" name="groupId" value={group.id} /><label>Game-night date<input name="date" type="date" required /></label><label>Chapter title<input name="title" placeholder="Our first steps into Azeroth" maxLength={150} required /></label><label>What happened?<textarea name="notes" rows={7} maxLength={6000} placeholder="Who played, where we went, what we finished, loot worth remembering, and where we pick up next time…" required /></label><button>Publish chapter</button></form></details></section>}
-    {admin && <section className={`${styles.section} ${styles.editor}`}><h2>Manage Warcraft groups</h2><p>Members use their registered account email. One email | player name per line. Game-night plans above are shared by all groups.</p>{[...warcraftGroups(stored), undefined].map(option => <details key={option?.id ?? "new"}><summary>{option ? `Edit ${partyLabel(option, warcraftGroups(stored).findIndex(item => item.id === option.id))}` : "Add a group"}</summary><form action={configureWarcraftGroup} className={styles.form}>
-      <input type="hidden" name="groupId" value={option?.id ?? ""} />
-      <label>Internal group name<input name="name" defaultValue={option?.name} required maxLength={80} /></label>
-      <label>Party name shown to members<input name="partyName" defaultValue={option?.partyName} maxLength={80} placeholder="Azeroth Adventurers" /><span className={styles.small}>Used only for members who belong to multiple parties. Give each party a distinct name.</span></label>
-      <label>Discord channel URL<input type="url" name="discordUrl" defaultValue={option?.discordUrl} /></label>
-      <label>Members (email | player name)<textarea name="members" rows={7} defaultValue={option ? Object.entries(option.members).map(([id, name]) => `${profiles.find(profile => profile.id === id)?.email ?? ""} | ${name}`).join("\n") : ""} /></label>
+    </form></details></section>}
+    {admin && <section className={`${styles.section} ${styles.editor}`}><h2>Manage Warcraft groups</h2><p>Members use their registered account email. One email | player name per line. Game-night plans above are shared by all groups.</p>{groups.map((option, index) => <details key={option.id}><summary>Edit {partyLabel(option, index)}</summary><form action={configureWarcraftGroup} className={styles.form}>
+      <input type="hidden" name="groupId" value={option.id} />
+      <label>Internal group name<input name="name" defaultValue={option.name} required maxLength={80} /></label>
+      <label>Party name shown to members<input name="partyName" defaultValue={option.partyName} maxLength={80} placeholder="Azeroth Adventurers" /><span className={styles.small}>Used only for members who belong to multiple parties. Give each party a distinct name.</span></label>
+      <label>Discord channel URL<input type="url" name="discordUrl" defaultValue={option.discordUrl} /></label>
+      <label>Members (email | player name)<textarea name="members" rows={7} defaultValue={Object.entries(option.members).map(([id, name]) => `${profiles.find(profile => profile.id === id)?.email ?? ""} | ${name}`).join("\n")} /></label>
       <button>Save group</button>
     </form></details>)}</section>}
-    <footer className={styles.footnote}>Our unofficial group hub for World of Warcraft: Forever. Hero artwork © Blizzard Entertainment, from <a href="https://worldofwarcraft.blizzard.com/en-us/forever/" target="_blank" rel="noopener noreferrer">the official WoW Forever site ↗</a>. Landscape footage and Alliance emblem © Blizzard Entertainment. Emblem from the official World of Warcraft races page. Dungeon art © Blizzard Entertainment, from the <a href="https://worldofwarcraft.blizzard.com/en-us/news/24301455" target="_blank" rel="noopener noreferrer">official Forever dungeon guide</a> and the in-game Encounter Journal. Location art © Blizzard Entertainment, from the in-game world map and the official WoW Forever Riverglades preview. Other illustrations created for Suwanee Gamers.</footer>
+    <footer className={styles.footnote}>Our unofficial group hub for World of Warcraft: Forever. Hero artwork © Blizzard Entertainment, from <a href="https://worldofwarcraft.blizzard.com/en-us/forever/" target="_blank" rel="noopener noreferrer">the official WoW Forever site ↗</a>. Alliance emblem © Blizzard Entertainment, from the official World of Warcraft races page. Dungeon art © Blizzard Entertainment, from the <a href="https://worldofwarcraft.blizzard.com/en-us/news/24301455" target="_blank" rel="noopener noreferrer">official Forever dungeon guide</a> and the in-game Encounter Journal. Location and battleground art © Blizzard Entertainment, from the in-game maps and the <a href="https://worldofwarcraft.blizzard.com/en-us/news/24307308" target="_blank" rel="noopener noreferrer">Darkspear Islands guide</a>. Other illustrations created for Suwanee Gamers.</footer>
   </div>;
 }

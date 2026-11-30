@@ -251,7 +251,7 @@ const KNOWN_INTERNAL_ROUTES = new Set([
   "/bestiary", "/setting", "/territories", "/pantheon",
   "/history", "/lore", "/gazetteer", "/maps-of-myrdae",
   "/campaign-setting", "/campaign-journeys", "/organizations", "/adventures", "/reference-for-dungeon-masters",
-  "/previous-campaigns", "/world", "/test-page",
+  "/previous-campaigns", "/world", "/test-page", "/wow-forever",
 ]);
 
 // Nav placeholders for pages that haven't been built yet. These currently

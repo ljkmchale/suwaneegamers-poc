@@ -1,4 +1,31 @@
-type WarcraftDungeon = { id: string; name: string; level: string; location: string; status?: "New in Forever" | "New · Coming later" };
+export const warcraftTerritoryByLocation = {
+  "Alcaz Island": "Contested",
+  "Alterac Mountains": "Contested",
+  Ashenvale: "Contested",
+  Azshara: "Contested",
+  Badlands: "Contested",
+  "Blackrock Mountain": "Contested",
+  Desolace: "Contested",
+  "Dun Morogh": "Alliance",
+  "Eastern Plaguelands": "Contested",
+  Feralas: "Contested",
+  Ironforge: "Alliance",
+  Orgrimmar: "Horde",
+  Riverglades: "Contested",
+  "Silverpine Forest": "Horde",
+  Stormwind: "Alliance",
+  "Stranglethorn Vale": "Contested",
+  "Swamp of Sorrows": "Contested",
+  Tanaris: "Contested",
+  "The Barrens": "Horde",
+  "Tirisfal Glades": "Horde",
+  "Un'Goro Crater": "Contested",
+  "Western Plaguelands": "Contested",
+  Westfall: "Alliance",
+  Wetlands: "Contested",
+} as const;
+
+type WarcraftDungeon = { id: string; name: string; level: string; location: keyof typeof warcraftTerritoryByLocation; status?: "New in Forever" | "New · Coming later" };
 
 export const warcraftDungeons: readonly WarcraftDungeon[] = [
   { id: "ragefire-chasm", name: "Ragefire Chasm", level: "13+", location: "Orgrimmar" },

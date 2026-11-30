@@ -1,7 +1,6 @@
-.legacyAnchor{display:block;scroll-margin-top:90px}
 .characterPortrait,.initial{display:block;width:72px;height:88px;max-width:100%;flex-shrink:0;object-fit:cover;border:4px double #e5bf73;border-radius:50%;padding:3px;background:linear-gradient(135deg,#fff0b5 0%,#ad782f 24%,#f4d491 48%,#795020 73%,#e2bb6b 100%);box-shadow:0 0 0 1px #66451f,0 0 0 3px #b58a4555,inset 0 0 0 1px #fff0bc88,0 4px 10px #0009;margin:4px 4px 16px}
-.player:has(.characterEditor[open]){grid-column:span 2;align-self:start}
-@media(max-width:400px){.player:has(.characterEditor[open]){grid-column:span 1}}
+.player:has(> .characterEditor[open]){grid-column:span 2;align-self:start}
+@media(max-width:400px){.player:has(> .characterEditor[open]){grid-column:span 1}}
 .characterEditor{margin-top:20px;border-top:1px solid #b38f5844;padding-top:14px}.characterEditor summary{font-size:12px;color:#e1bf83;cursor:pointer}.characterEditor .form{gap:12px}.characterEditor input[type=file]{font-size:11px;padding:8px;overflow:hidden}.characterEditor .removeImage{display:flex;align-items:center;gap:8px}.characterEditor .removeImage input{width:auto}.characterEditor button:disabled{opacity:.6;cursor:wait}.characterEditor [role=alert]{color:#fca5a5}
 .page{position:relative;isolation:isolate;min-height:100vh;color:var(--color-text-secondary,#c8bda8);font-family:var(--font-body),var(--font-lora),Georgia,serif;padding-bottom:48px}
 .worldBackdrop{position:fixed;inset:0;z-index:-2;background:url('/media/images/wow-forever/azeroth-road-cinematic-v1.webp') center/cover no-repeat;pointer-events:none}
@@ -64,11 +63,9 @@
 .chapterProse p:first-child::first-letter{float:left;font-family:var(--font-heading),var(--font-cinzel),serif;font-size:58px;line-height:1;padding:4px 10px 0 0;color:#d0ad72}
 .chapterNavigation{display:flex;justify-content:space-between;flex-wrap:wrap;gap:18px;padding:24px clamp(24px,4vw,48px);border-top:1px solid #69513744;font-size:11px;color:#d0ad72}
 .chapterAdmin{padding:0 clamp(24px,4vw,48px) 24px}
-.chronicleEntrance{position:relative;min-height:580px;display:flex;align-items:center;isolation:isolate;scroll-margin-top:64px;margin:32px 0 40px}
-.chronicleEntrance>img{object-fit:cover;object-position:center;z-index:-2}
-.chronicleEntrance::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#08050fdf,#08050f88 48%,#08050f22),linear-gradient(0deg,#08050f,transparent 35%,transparent 70%,#08050f)}
-.chronicleEntranceText{width:100%;max-width:1440px;margin:auto;padding:100px max(5vw,24px)}
-.chronicleEntranceText h2{font-size:clamp(34px,4vw,60px);max-width:15ch;text-shadow:0 2px 24px #000a}.chronicleEntranceText .subtitle{max-width:48ch;color:#e2d5be}
+.landscapeBreak{position:relative;min-height:580px;display:flex;align-items:center;isolation:isolate;scroll-margin-top:64px;margin:32px 0 40px}
+.landscapeBreak::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#08050fdf,#08050f88 48%,#08050f22),linear-gradient(0deg,#08050f,transparent 35%,transparent 70%,#08050f)}
+
 .chronicleStandalone{padding:0;background:#0d0a12;height:100svh;overflow:hidden}
 .chronicleStandalone .chronicleBook{height:100svh;display:grid;grid-template-columns:300px minmax(0,1fr);border:0;border-radius:0;box-shadow:none;overflow:hidden;background:#100c18}
 .chronicleStandalone .chronicleRail{position:static;height:100svh;overflow-y:auto;padding:34px 26px 40px;display:flex;flex-direction:column;background:linear-gradient(180deg,#0a080f,#100c18)}
@@ -81,7 +78,7 @@
 .chronicleStandalone .chapterHeading{padding:12vh 8vw 40px}.chronicleStandalone .chapterProse{padding:0 8vw 70px;max-width:1100px}.chronicleStandalone .chapterProse p{font-size:18px}.chronicleStandalone .chapterNavigation{padding:24px 8vw}.chronicleStandalone .chronicleChapter{scroll-margin-top:0}
 @media(min-width:1800px){.heroContent{margin-right:7vw}.hero{min-height:880px}.heroArtwork img{object-position:center 43%}}
 @media(max-width:1100px){.roster{grid-template-columns:repeat(3,minmax(0,1fr))}.heroContent{width:58%}.hero h1{font-size:32px}.hero h1 span{font-size:90px}.planning{gap:40px}}
-@media(max-width:700px){.hero{min-height:820px;padding:220px 24px 130px;justify-content:flex-end}.heroContent{width:100%;max-width:580px;margin:0 auto;text-align:left}.heroArtwork img{object-position:30% 35%}.heroArtwork::after{background:linear-gradient(0deg,#08050f 0%,#08050fc9 45%,#08050f38 100%)}.hero h1{font-size:28px}.hero h1 span{font-size:76px}.sigil .paintedIcon{width:64px!important;height:64px!important}.tagline{font-size:18px}.intro{font-size:14px}.stats{gap:20px;justify-content:space-around;padding:18px 16px}.stats span{font-size:9px}.stats strong{font-size:22px}.actions{gap:10px}.actions a{font-size:11px;padding:10px 13px}.planning{grid-template-columns:1fr;padding:48px 24px;gap:36px}.section{padding:40px 24px 55px}.roster{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.chronicleEntrance{min-height:480px}.chronicleEntranceText{padding:80px 24px}.chronicleEntranceText h2{font-size:38px}.chronicleStandalone .chronicleBook{height:100svh;grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}.chronicleStandalone .chronicleRail{height:auto;max-height:35svh;padding:18px 24px}.chronicleBack{margin-bottom:12px}.chronicleStandalone .chronicleRail :is(h1,h3){font-size:22px;margin:0}.chronicleStandalone .chronicleRail .eyebrow,.chronicleStandalone .chronicleRailIntro,.chronicleStandalone .chronicleRailFoot{display:none}.chronicleStandalone .chronicleRail nav{margin-top:12px;padding-top:12px}.chronicleStandalone .chronicleUnwritten{margin:8px 0 0}.chronicleStandalone .chroniclePages{height:100%;min-height:0}.chronicleStandalone .chronicleCover{min-height:70svh}.chronicleStandalone .chronicleCoverText{padding:48px 24px}.chronicleStandalone .chronicleCover h3{font-size:38px}.chronicleStandalone .chroniclePreface{padding:32px 24px 64px}.chronicleStandalone .chapterHeading{padding:60px 24px 30px}.chronicleStandalone .chapterProse{padding:0 24px 36px}.chronicleStandalone .chapterProse p{font-size:16px}}
+@media(max-width:700px){.hero{min-height:820px;padding:220px 24px 130px;justify-content:flex-end}.heroContent{width:100%;max-width:580px;margin:0 auto;text-align:left}.heroArtwork img{object-position:30% 35%}.heroArtwork::after{background:linear-gradient(0deg,#08050f 0%,#08050fc9 45%,#08050f38 100%)}.hero h1{font-size:28px}.hero h1 span{font-size:76px}.sigil .paintedIcon{width:64px!important;height:64px!important}.tagline{font-size:18px}.intro{font-size:14px}.stats{gap:20px;justify-content:space-around;padding:18px 16px}.stats span{font-size:9px}.stats strong{font-size:22px}.actions{gap:10px}.actions a{font-size:11px;padding:10px 13px}.planning{grid-template-columns:1fr;padding:48px 24px;gap:36px}.section{padding:40px 24px 55px}.roster{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.landscapeBreak{min-height:480px}.chronicleStandalone .chronicleBook{height:100svh;grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}.chronicleStandalone .chronicleRail{height:auto;max-height:35svh;padding:18px 24px}.chronicleBack{margin-bottom:12px}.chronicleStandalone .chronicleRail :is(h1,h3){font-size:22px;margin:0}.chronicleStandalone .chronicleRail .eyebrow,.chronicleStandalone .chronicleRailIntro,.chronicleStandalone .chronicleRailFoot{display:none}.chronicleStandalone .chronicleRail nav{margin-top:12px;padding-top:12px}.chronicleStandalone .chronicleUnwritten{margin:8px 0 0}.chronicleStandalone .chroniclePages{height:100%;min-height:0}.chronicleStandalone .chronicleCover{min-height:70svh}.chronicleStandalone .chronicleCoverText{padding:48px 24px}.chronicleStandalone .chronicleCover h3{font-size:38px}.chronicleStandalone .chroniclePreface{padding:32px 24px 64px}.chronicleStandalone .chapterHeading{padding:60px 24px 30px}.chronicleStandalone .chapterProse{padding:0 24px 36px}.chronicleStandalone .chapterProse p{font-size:16px}}
 @media(max-width:400px){.roster{grid-template-columns:1fr}.hero h1 span{font-size:64px}.form fieldset{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.chronicleStandalone .chroniclePages{scroll-behavior:auto}}
 @media(max-width:700px){.chronicleBook{grid-template-columns:1fr}.chronicleRail{position:static;padding:24px}.chroniclePages{border-left:0;border-top:1px solid #69513766}.chronicleRailIntro{margin-bottom:16px}.chronicleRailFoot{margin-top:16px}.chapterIndex{grid-template-columns:repeat(2,minmax(0,1fr))}.chronicleCover{min-height:360px}.chronicleCoverText{padding:30px 24px}.chapterProse p{font-size:15px}}
@@ -89,7 +86,6 @@
 .partySwitcher.actions a{background:#100a18a6;border-color:#b9986377}
 .partySwitcher.actions a:hover{background:#6b4f2f70;border-color:#e1ba77}
 .partySwitcher.actions a[aria-current="page"]{background:#b58b3933;border-color:#c5a264;box-shadow:inset 0 0 0 1px #c5a264}
-
 
 .statsPortrait{display:block;color:inherit;text-decoration:none;cursor:pointer}.statsPortrait:focus-visible{outline:2px solid #efd29a;outline-offset:4px}.statsPortrait:hover{filter:brightness(1.12)}
 
@@ -101,15 +97,15 @@
 .planning{position:relative;isolation:isolate;color:#392b1e;margin-top:18px;margin-bottom:36px}
 .planning::before{content:"";position:absolute;z-index:-1;top:-22px;bottom:-22px;left:50%;width:100vw;transform:translateX(-50%);background:radial-gradient(ellipse at 20% 30%,#e3c99c70,transparent 65%),repeating-linear-gradient(12deg,#5a3e1610 0 1px,transparent 1px 5px),linear-gradient(100deg,#b99a68,#d3b887 48%,#b79765);clip-path:polygon(0 2%,3% 3%,5% 1%,9% 2%,13% 0,17% 3%,22% 1%,27% 2%,32% 0,37% 3%,42% 1%,48% 2%,53% 0,58% 3%,64% 1%,70% 2%,75% 0,81% 3%,86% 1%,92% 2%,97% 0,100% 2%,100% 98%,96% 97%,91% 100%,86% 98%,81% 99%,76% 97%,71% 100%,65% 98%,60% 99%,55% 97%,49% 100%,44% 98%,38% 99%,33% 97%,27% 100%,22% 98%,17% 99%,12% 97%,7% 100%,3% 98%,0 99%)}
 .planning .card{border-color:#70512488}.planning h2{color:#302216}.planning .eyebrow,.planning .small,.planning .details dt{color:#59402a}.planning .details dd{color:#302216}.planning .details div{border-color:#70512444}
-.chronicleEntrance{min-height:620px;clip-path:polygon(0 2%,4% 1%,8% 3%,13% 0,18% 2%,24% 1%,30% 3%,36% 0,42% 2%,48% 1%,54% 3%,60% 0,66% 2%,72% 1%,78% 3%,84% 0,90% 2%,96% 1%,100% 2%,100% 98%,96% 99%,91% 97%,85% 100%,79% 98%,73% 99%,67% 97%,61% 100%,55% 98%,49% 99%,43% 97%,37% 100%,31% 98%,25% 99%,19% 97%,13% 100%,7% 98%,0 99%)}
+.landscapeBreak{min-height:620px;clip-path:polygon(0 2%,4% 1%,8% 3%,13% 0,18% 2%,24% 1%,30% 3%,36% 0,42% 2%,48% 1%,54% 3%,60% 0,66% 2%,72% 1%,78% 3%,84% 0,90% 2%,96% 1%,100% 2%,100% 98%,96% 99%,91% 97%,85% 100%,79% 98%,73% 99%,67% 97%,61% 100%,55% 98%,49% 99%,43% 97%,37% 100%,31% 98%,25% 99%,19% 97%,13% 100%,7% 98%,0 99%)}
 .landscapeBackdrop{position:absolute;inset:0;z-index:0;background:#132732 url('/media/images/wow-forever/zephras-landscape-poster.webp') center/cover no-repeat}
 .landscapeVideo{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
 .landscapeToggle{position:absolute;right:24px;bottom:35px;z-index:3;border:1px solid #e1bf8388;border-radius:3px;padding:9px 13px;background:#100a18d9;color:#f0dfbd;font-size:11px;cursor:pointer}
-.chronicleEntrance::after{z-index:1;pointer-events:none}
-.chronicleEntranceText{position:relative;z-index:2;pointer-events:none}.chronicleEntranceText a{pointer-events:auto}
-@media(max-width:700px){.chronicleEntrance{min-height:500px}.landscapeToggle{right:24px;bottom:28px}}
+.landscapeBreak::after{z-index:1;pointer-events:none}
+
+@media(max-width:700px){.landscapeBreak{min-height:500px}.landscapeToggle{right:24px;bottom:28px}}
 .page{overflow-x:clip}
-.planning::before,.chronicleEntrance{clip-path:none;mask-image:url('/media/images/wow-forever/torn-fiber-mask-v3.svg');mask-size:100% 100%;mask-repeat:no-repeat}
+.planning::before,.landscapeBreak{clip-path:none;mask-image:url('/media/images/wow-forever/torn-fiber-mask-v3.svg');mask-size:100% 100%;mask-repeat:no-repeat}
 
 /* Calendar details belong on the parchment, with Azeroth visible around it. */
 .sigil img{width:76px;height:90px;object-fit:contain;filter:drop-shadow(0 4px 12px #0008)}
@@ -122,23 +118,26 @@
 .upcomingNights{display:flex;flex-wrap:wrap;gap:16px 28px;border-top:1px solid #70512455;padding-top:20px;margin-top:24px}
 .upcomingNights>span{width:100%;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#59402a}
 .upcomingNights time{font-size:14px;color:#392617}.upcomingNights small{display:block;margin-top:6px;font-size:11px;color:#59402a}
+.serviceNotice { margin-top: 20px; border-left: 2px solid #70512488; padding-left: 12px; }
+.serviceNotice p { margin: 4px 0; font-size: 13px; line-height: 1.5; }
+.serviceNotice a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .realmCard .objective p{font-size:14px}.details div{align-items:center}.factionEmblem{width:42px;height:50px}
 .roster{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 42px}
 .player{border:0;border-top:1px solid #c4a16a66;border-radius:0;background:linear-gradient(180deg,#20152c44,transparent 85%);padding:24px 12px}
 .characterPortrait,.initial{width:96px;height:116px}.playerTop{width:108px;height:136px}
-.chronicleEntrance{min-height:680px;margin-top:10px;margin-bottom:0}
-.chronicleEntranceText{padding-top:140px;padding-bottom:140px}
-.chronicleEntrance::after{background:linear-gradient(90deg,#08050fc9,#08050f55 48%,#08050f05),linear-gradient(0deg,#08050f55,transparent 30%,transparent 80%,#08050f55)}
-.chronicleEntranceText h2,.chronicleEntranceText p{text-shadow:0 2px 18px #000}
+.landscapeBreak{min-height:680px;margin-top:10px;margin-bottom:0}
+
+.landscapeBreak::after{background:linear-gradient(0deg,#08050f55,transparent 30%,transparent 80%,#08050f55)}
+
 @media(max-width:1100px){.roster{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}.planning{gap:40px}}
-@media(max-width:700px){.hero{min-height:780px;padding-bottom:70px}.planning{padding:48px 24px;gap:28px}.roster{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.player{padding:22px 0}.player h3{font-size:23px}.chronicleEntrance{min-height:540px}.chronicleEntranceText{padding:110px 24px}.upcomingNights{gap:18px}.planning .nextNightTime{font-size:21px}}
+@media(max-width:700px){.hero{min-height:780px;padding-bottom:70px}.planning{padding:48px 24px;gap:28px}.roster{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.player{padding:22px 0}.player h3{font-size:23px}.landscapeBreak{min-height:540px}.upcomingNights{gap:18px}.planning .nextNightTime{font-size:21px}}
 @media(max-width:400px){.roster{grid-template-columns:1fr}}
 
 /* Preserve the painted scenery; local shading keeps the roster legible. */
 .worldVeil{background:linear-gradient(180deg,#08050f88,#08050f99 42%,#08050fcc),linear-gradient(90deg,#08050f66,transparent 55%,#08050f77)}
 #party.section{background:radial-gradient(ellipse at center,#08050f88,transparent 76%)}
 .hero{padding-bottom:80px}
-.player{box-shadow:none}.player h3{text-shadow:0 2px 14px #000}.player>p{text-shadow:0 1px 8px #000}
+.player{position:relative;box-shadow:none}.player h3{text-shadow:0 2px 14px #000}.player>p{text-shadow:0 1px 8px #000}
 
 /* Forged gold surrounds recessed enamel; motion follows interaction only. */
 .actions a,.form button{position:relative;isolation:isolate;overflow:hidden;min-height:52px;padding:14px 28px;border:1px solid #c09a59;border-radius:0;background:linear-gradient(180deg,#293744ee,#101921f5 55%,#090e16);color:#f3dbac;font-family:var(--font-heading),var(--font-cinzel),serif;font-size:11px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;box-shadow:inset 0 0 0 2px #382719,inset 0 0 0 3px #a27d4566,inset 0 5px 10px #fff1ba0c,0 4px 0 #09080b,0 6px 14px #0006;text-shadow:0 2px 3px #000;transition:transform .18s,box-shadow .18s,border-color .18s,filter .18s}
@@ -159,29 +158,29 @@
 .heroArtwork{bottom:-90px}
 .planning{margin-top:-16px;margin-bottom:12px;z-index:1}
 .planning::before{width:calc(100vw + 4px);top:-24px;bottom:-24px}
-.chronicleEntrance{margin-top:-24px;margin-bottom:-24px;padding-top:24px;padding-bottom:24px}
+.landscapeBreak{margin-top:-24px;margin-bottom:-24px;padding-top:24px;padding-bottom:24px}
 .hero .logoTitle{margin:0 0 22px;width:min(100%,440px);line-height:0}
 .foreverLogo{display:block;width:100%;height:auto;filter:drop-shadow(0 8px 20px #0007)}
 .heroContent{padding-top:0;padding-bottom:0}
 .hero .eyebrow{margin-bottom:12px}
-@media(max-width:700px){.hero{padding-top:160px;min-height:820px}.hero .logoTitle{width:min(80vw,380px);margin-bottom:18px}.heroContent{width:100%}.planning{margin-top:-16px}.chronicleEntrance{margin-top:-24px;margin-bottom:-24px}}
+@media(max-width:700px){.hero{padding-top:160px;min-height:820px}.hero .logoTitle{width:min(80vw,380px);margin-bottom:18px}.heroContent{width:100%}.planning{margin-top:-16px}.landscapeBreak{margin-top:-24px;margin-bottom:-24px}}
 
 /* Broad weathered tears with long paper fibers, as on the Forever reference. */
 .planning::before{top:-70px;bottom:-70px}
 .planning{padding-top:56px;padding-bottom:56px}
 .heroArtwork{bottom:-150px}
-.chronicleEntrance{padding-top:80px;padding-bottom:80px;min-height:720px;margin-top:-58px;margin-bottom:-58px}
+.landscapeBreak{padding-top:80px;padding-bottom:80px;min-height:720px;margin-top:-58px;margin-bottom:-58px}
 .landscapeToggle{bottom:85px}
-@media(max-width:700px){.planning{padding-top:44px;padding-bottom:44px}.planning::before{top:-54px;bottom:-54px}.chronicleEntrance{padding-top:55px;padding-bottom:55px;min-height:580px}.landscapeToggle{bottom:70px}}
+@media(max-width:700px){.planning{padding-top:44px;padding-bottom:44px}.planning::before{top:-54px;bottom:-54px}.landscapeBreak{padding-top:55px;padding-bottom:55px;min-height:580px}.landscapeToggle{bottom:70px}}
 
 /* PhotoCraft-extracted reference silhouette: fixed-height fibers, solid center. */
-.planning::before,.chronicleEntrance{mask-image:url('/media/images/wow-forever/torn-reference-top.png'),linear-gradient(#fff,#fff),url('/media/images/wow-forever/torn-reference-bottom.png');mask-size:100% 150px,100% calc(100% - 296px),100% 150px;mask-position:center top,center center,center bottom;mask-repeat:no-repeat;mask-mode:alpha}
+.planning::before,.landscapeBreak{mask-image:url('/media/images/wow-forever/torn-reference-top.png'),linear-gradient(#fff,#fff),url('/media/images/wow-forever/torn-reference-bottom.png');mask-size:100% 150px,100% calc(100% - 296px),100% 150px;mask-position:center top,center center,center bottom;mask-repeat:no-repeat;mask-mode:alpha}
 .hero .actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;width:100%;max-width:720px;align-items:stretch}
 .hero .actions a{display:flex;justify-content:center;align-items:center;gap:10px;min-height:62px;height:100%;width:100%;padding:12px 14px;box-sizing:border-box;white-space:nowrap;font-size:10px;line-height:1.4}
 .hero .actions .paintedIcon{width:28px!important;height:28px!important}
 @media(min-width:1101px){.heroContent{width:min(56%,760px)}}
 @media(max-width:1100px) and (min-width:701px){.hero .actions{grid-template-columns:1fr}.hero .actions a{justify-content:flex-start;padding-left:24px;min-height:56px}}
-@media(max-width:700px){.hero .actions{grid-template-columns:1fr;gap:12px;max-width:380px}.hero .actions a{min-height:56px;padding:12px 20px;font-size:11px}.planning::before,.chronicleEntrance{mask-size:100% 110px,100% calc(100% - 216px),100% 110px}}
+@media(max-width:700px){.hero .actions{grid-template-columns:1fr;gap:12px;max-width:380px}.hero .actions a{min-height:56px;padding:12px 20px;font-size:11px}.planning::before,.landscapeBreak{mask-size:100% 110px,100% calc(100% - 216px),100% 110px}}
 
 .characterFacts{display:grid;gap:12px;margin:18px 0 24px}.characterFacts>div{display:grid;gap:3px}.characterFacts dt{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#c4a16a}.characterFacts dd{margin:0;font-size:14px;line-height:1.55;overflow-wrap:anywhere;color:#e5d9c6}
 .guildSection{border-top:1px solid #c4a16a66}.guildVoting{max-width:850px}.guildVoting>.form{max-width:540px}.guildEmpty{margin-top:24px;line-height:1.8;color:#e5d9c6}.guildNames{list-style:none;margin:28px 0 0;padding:0}.guildNames li{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px 0;border-top:1px solid #c4a16a66}.guildNames h3{font-size:22px;overflow-wrap:anywhere;margin:0 0 8px}.guildNames p{font-size:13px;line-height:1.6;margin:4px 0;color:#e5d9c6}.guildVoting button{padding:10px 16px;border:1px solid #b38f58;background:#27182e;color:#f1d396;cursor:pointer;border-radius:4px;font:inherit}.guildVoting button:disabled{opacity:.65;cursor:default}.guildNames li>div{min-width:0}@media(max-width:600px){.guildNames li{align-items:flex-start;flex-direction:column;gap:12px}}
@@ -193,143 +192,889 @@
 }
 
 .dungeonSection h2 { color: #ffe8b5; }
-.dungeonFrame {
-  margin-top: 1.75rem;
-  border: 1px solid #8e6d3e;
-  background: #111918;
-  box-shadow: 0 9px 22px #0004;
+.dungeonTerritory { font-size: .73rem; line-height: 1.25; }
+.dungeonTerritory[data-territory="Alliance"] { color: #b7dcff; }
+.dungeonTerritory[data-territory="Horde"] { color: #ffc2b7; }
+.dungeonTerritory[data-territory="Contested"] { color: #ffdc93; }
+.activityJournal { display: grid; gap: clamp(1.6rem, 3vw, 2.4rem); margin-top: 1.5rem; }
+.activityZone { display: grid; gap: .8rem; min-width: 0; }
+.page .activityZoneHeading {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  margin: 0;
+  color: #f0d29a;
+  font-size: 1.15rem;
 }
-.dungeonScroll {
-  overflow-x: auto;
-  scroll-padding-inline: 10rem 1rem;
+.activityZoneHeading::after {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, #c09a59a6, transparent);
+  content: "";
 }
-.dungeonTable {
+.activityCard {
+  --activity-inset: clamp(16px, 2.8vw, 32px);
+  --activity-ink: #b176d12b;
+  --activity-rim: #bda076;
+  position: relative;
+  min-width: 0;
+  border: 1px solid #a4834e66;
+  border-radius: 5px;
+  background: linear-gradient(115deg, #201b2a, #15111c 72%);
+  box-shadow: 0 12px 30px #08050f65;
+}
+.activityCard[data-territory="Alliance"] { --activity-ink: #427cbe40; --activity-rim: #8eb3d8; }
+.activityCard[data-territory="Horde"] { --activity-ink: #ad453e40; --activity-rim: #dc9b7c; }
+.activityCardHeader {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(10rem, 26vw, 20rem);
+  border-bottom: 1px solid #c19c626e;
+  background: radial-gradient(ellipse at 8% 15%, var(--activity-ink), transparent 78%), linear-gradient(105deg, #2b222b, #17131e 72%);
+  border-radius: 4px 4px 0 0;
+}
+.activityCardTitle {
+  align-self: center;
+  min-width: 0;
+  padding: 1.1rem var(--activity-inset) 1.2rem;
+}
+.activityTitleLine { display: flex; align-items: center; gap: clamp(.65rem, 2vw, 1.15rem); }
+.activityEmblem {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: clamp(2.4rem, 5vw, 3.55rem);
+  aspect-ratio: 1;
+  border: 1px solid #dfb678;
+  background: radial-gradient(ellipse at 50% 20%, var(--activity-ink), transparent), linear-gradient(145deg, #3b2d30, #18131e);
+  box-shadow: inset 0 0 0 2px #17121e, inset 0 0 0 3px #ad8a5766, 0 3px 8px #0007;
+  border-radius: 22% 5%;
+}
+.activityEmblem .paintedIcon { width: 78%; aspect-ratio: 1; }
+.activityCardArt {
+  position: relative;
+  min-height: 7rem;
+  aspect-ratio: 2.2;
+  overflow: hidden;
+  border-inline-start: 1px solid #a4834e55;
+  border-start-end-radius: 4px;
+}
+.activityCardArt img { object-fit: cover; }
+.dungeonMapLink {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  container-type: size;
+  background: #19131ebd;
+  color: #f7dfb1;
+  text-decoration: none;
+}
+.dungeonMapFloor {
+  /* The provider stacks floors vertically, starting with a 3:2 map at the top. */
+  width: min(100cqw, 150cqh);
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+}
+.dungeonMapFloor img {
+  display: block;
   width: 100%;
-  border-spacing: 0;
-  color: #f0e2c6;
-  font-variant-numeric: tabular-nums;
+  height: auto;
 }
-.dungeonTable tr { --dungeon-row: #161e1c; }
-.dungeonTable tbody tr:nth-child(even) { --dungeon-row: #1b2522; }
-.dungeonTable tbody tr[data-coming-later="true"] { --dungeon-row: #242126; }
-.dungeonTable tbody tr[data-cleared="true"] { --dungeon-row: #20362d; }
-.dungeonTable thead tr { --dungeon-row: #29251d; }
-.dungeonTable th, .dungeonTable td {
-  padding: .65rem .55rem;
-  border-bottom: 1px solid #d9b67538;
-  background: var(--dungeon-row);
-  text-align: center;
-}
-.dungeonTable th { font-weight: 600; }
-.dungeonTable thead th {
-  border-bottom-color: #9b7745;
-  color: #e2c286;
-  font-family: var(--font-heading), var(--font-cinzel), Georgia, serif;
+.dungeonMapLabel {
+  position: absolute;
+  inset-inline-end: .45rem;
+  inset-block-end: .45rem;
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  padding: .25rem .4rem;
+  border: 1px solid #d2ac71b3;
+  border-radius: 4px;
+  background: #19131ef2;
   font-size: .78rem;
 }
-.dungeonTable th:first-child {
-  position: sticky;
-  z-index: 1;
-  inset-inline-start: 0;
-  min-width: 8.75rem;
-  padding-inline-start: .9rem;
-  text-align: start;
-  box-shadow: 1px 0 #d9b67535;
+.dungeonMapLink:hover .dungeonMapLabel { background: #3b2c29; }
+.dungeonMapLink:focus-visible { outline: 2px solid #ffe7b1; outline-offset: -3px; }
+.activityCardHeader h4 {
+  margin: 0;
+  color: #ffe7b1;
+  font-family: var(--font-heading), var(--font-cinzel), serif;
+  font-size: clamp(1.2rem, 2.25vw, 2rem);
+  font-weight: 700;
+  line-height: 1.14;
+  overflow-wrap: anywhere;
+  text-shadow: 0 2px 16px #08050f;
 }
-.dungeonTable tr > :nth-child(3) {
-  min-width: 8rem;
-  text-align: start;
+.activityCardFacts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+  margin-top: .75rem;
+  padding-top: .7rem;
+  background: linear-gradient(90deg, var(--activity-rim), #a4834e15 85%) left top / 100% 1px no-repeat;
+  color: #e1c28b;
+  font-size: .82rem;
 }
-.dungeonRelease { display: block; margin-top: .25rem; color: #e5bd74; font-size: .75rem; font-weight: 400; }
-.dungeonTable tr[data-coming-later="true"] .dungeonRelease { color: #e1c6e8; }
-.dungeonLevel {
-  display: inline-block;
-  padding: .2rem .4rem;
-  border: 1px solid #a8864f80;
+.activityCardLevel, .activityCardBadge, .dungeonLocation {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .25rem .45rem;
+  min-height: 2rem;
+  padding: .25rem .65rem;
   border-radius: 3px;
-  background: #342b20;
-  color: #f3d496;
+}
+.activityCardLevel {
+  border: 1px solid #b8985f9c;
+  background: linear-gradient(160deg, #473624, #221b20);
+  color: #f6dca4;
   white-space: nowrap;
 }
-.dungeonCheck, .dungeonMark {
-  display: inline-grid;
-  place-items: center;
-  border-radius: 4px;
-  color: #d1c4ae;
-}
-.dungeonCheck {
-  min-width: 44px;
-  min-height: 44px;
-  border: 1px solid #a8864f9c;
-  background: #141c19;
+.activityCardBadge { border: 1px solid #aa8cbd61; background: #38273e; color: #ead1f2; }
+.dungeonLocation {
+  border: 1px solid #a890765e;
+  background: #16121c9c;
+  color: #f3dfbb;
   font: inherit;
+  text-align: start;
   cursor: pointer;
 }
-.dungeonMark { min-width: 28px; min-height: 28px; border: 1px solid transparent; }
-.dungeonCheck[aria-checked="true"], .dungeonMark[data-completed="true"] {
-  border-color: #b69960;
-  background: #244637;
-  color: #ffe3a8;
+.dungeonLocation::before {
+  width: .4rem;
+  height: .4rem;
+  border: 1px solid var(--activity-rim);
+  transform: rotate(45deg);
+  content: "";
+}
+.dungeonLocation:hover, .dungeonLocation[aria-expanded="true"] { border-color: var(--activity-rim); }
+.dungeonLocationName { text-decoration: underline; text-underline-offset: .17em; }
+.dungeonResults { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+.dungeonClears, .dungeonUnrecorded { min-width: 0; padding: 1rem var(--activity-inset) 1.15rem; }
+.dungeonClears {
+  border-inline-end: 1px solid #a4834e55;
+}
+.dungeonClears[data-has-clears="true"] {
+  border-inline-end-color: #a9ce8940;
+  background: radial-gradient(ellipse at 0 0, #50664140, transparent 82%), linear-gradient(120deg, #243328, #18241f);
+}
+.activitySubhead {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .35rem .6rem;
+  margin: 0 0 .65rem;
+  font-family: var(--font-heading), var(--font-cinzel), serif;
+  color: #e9dec9;
+  font-size: .9rem;
+  font-weight: 700;
+  letter-spacing: .035em;
+}
+.dungeonStatusSeal {
+  display: grid;
+  place-items: center;
+  width: 1.55rem;
+  aspect-ratio: 1;
+  border: 1px solid #bda98790;
+  border-radius: 50%;
+  color: #e2cfab;
+  font: 700 .9rem/1 system-ui, sans-serif;
+}
+.dungeonClears[data-has-clears="true"] .dungeonStatusSeal { border-color: #c1d797; background: #3b5332; color: #e8f6d2; }
+.dungeonUnrecorded summary { flex-wrap: nowrap; justify-content: space-between; min-height: 1.55rem; color: #d7c4b1; cursor: pointer; }
+.dungeonUnrecorded:not([open]) summary { margin-bottom: 0; }
+.dungeonClears[data-has-clears="true"] .activitySubhead { color: #d5edb5; }
+.dungeonTally { margin-inline-start: auto; color: #d0dec4; font-family: var(--font-body), Georgia, serif; font-size: .8rem; font-weight: 500; letter-spacing: 0; }
+.dungeonResults p { margin: 0; color: #d0c5d0; font-size: .85rem; }
+.dungeonClears p { color: #cad6c2; }
+.dungeonResults ul, .dungeonEdit ul { display: grid; gap: .65rem 1rem; margin: 0; padding: 0; list-style: none; }
+.dungeonResults ul { grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); }
+.dungeonIdentity { display: grid; gap: .15rem; min-width: 0; overflow-wrap: anywhere; }
+.dungeonIdentity strong { color: #eee2d1; font-size: .86rem; line-height: 1.35; }
+.dungeonIdentity small { color: #c1aec9; font-size: .75rem; }
+.dungeonClears .dungeonIdentity strong { color: #ebf3de; }
+.dungeonClears .dungeonIdentity small { color: #c1d8ad; }
+.dungeonEdit, .dungeonQuests { border-top: 1px solid #a4834e55; }
+.dungeonEdit summary, .dungeonQuests summary {
+  justify-content: space-between;
+  min-height: 44px;
+  margin: 0;
+  padding: .6rem var(--activity-inset);
+  background: linear-gradient(90deg, #97704729, transparent 72%);
+  color: #f0d29a;
+  cursor: pointer;
+}
+.activitySubhead::-webkit-details-marker { display: none; }
+summary.activitySubhead::after {
+  flex: 0 0 auto;
+  width: .42rem;
+  height: .42rem;
+  border: solid currentColor;
+  border-width: 0 1px 1px 0;
+  transform: rotate(45deg);
+  content: "";
+}
+details[open] > summary.activitySubhead::after { transform: rotate(225deg); }
+summary.activitySubhead:hover { color: #ffe7ba; }
+.dungeonEdit ul { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); padding: .25rem var(--activity-inset) 1rem; }
+.dungeonEdit li { display: flex; align-items: center; justify-content: space-between; gap: .65rem; padding-top: .4rem; border-top: 1px solid #a4834e40; }
+.dungeonEdit li > form { flex-shrink: 0; max-width: 50%; }
+.dungeonEdit [role="alert"] { color: #ffb9ae; font-size: .75rem; }
+.dungeonQuestCount {
+  margin-inline-start: auto;
+  color: #d9c3a2;
+  font-family: var(--font-body), Georgia, serif;
+  font-size: .8rem;
+}
+.dungeonQuests ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  gap: .6rem 1.2rem;
+  margin: 0;
+  padding: .25rem var(--activity-inset) 1rem;
+  list-style: none;
+}
+.dungeonQuests li { padding-top: .45rem; border-top: 1px solid #a4834e40; }
+.dungeonQuestTitle { display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem .55rem; }
+.dungeonQuestTitle a { color: #ffe3b0; font-size: .9rem; text-decoration: underline; text-underline-offset: .16em; }
+.dungeonQuestTitle span, .dungeonQuests small { font-size: .75rem; }
+.dungeonQuestTitle [data-faction="Alliance"] { color: #b9d8fc; }
+.dungeonQuestTitle [data-faction="Horde"] { color: #ffc3b7; }
+.dungeonQuests small { display: block; margin-top: .15rem; color: #d0c5d0; }
+.dungeonCheck {
+  min-height: 36px;
+  padding: .45rem .65rem;
+  border: 1px solid #a8864f9c;
+  border-radius: 5px;
+  background: #251d30;
+  color: #f4deae;
+  font: inherit;
+  font-size: .8rem;
+  cursor: pointer;
 }
 .dungeonCheck:hover:not(:disabled) { border-color: #f7d68c; }
 .dungeonCheck:focus-visible { outline: 2px solid #f7d68c; outline-offset: 2px; }
 .dungeonCheck:disabled { opacity: .6; cursor: wait; }
 .dungeonStatus { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.dungeonLegend {
+@media (max-width: 639px) {
+  .activityCardHeader { grid-template-columns: minmax(0, 1fr); }
+  .activityCardArt { aspect-ratio: 2.55; border-inline-start: 0; border-block-start: 1px solid #a4834e55; border-start-end-radius: 0; }
+  .dungeonResults { grid-template-columns: minmax(0, 1fr); }
+  .dungeonClears, .dungeonClears[data-has-clears="true"] { border-inline-end: 0; border-bottom: 1px solid #a4834e55; }
+}
+
+.dungeonLocationPreview { display: flex; }
+.activityCard:has(.dungeonLocationPopup:not([hidden])) { z-index: 2; }
+.dungeonLocationPopup {
+  position: absolute;
+  inset-inline-end: 1rem;
+  inset-block-start: 100%;
+  width: min(30rem, calc(100% - 2rem));
+  z-index: 3;
+  padding: .35rem;
+  border: 1px solid #b99458;
+  border-radius: 9px;
+  background: #141917;
+  box-shadow: 0 10px 30px #000b;
+}
+.dungeonLocationPopup img { display: block; width: 100%; height: auto; border-radius: 5px; }
+.dungeonLocation:focus-visible { outline: 2px solid #f7d68c; outline-offset: 2px; }
+
+.dungeonSection { padding-block: 1rem; }
+.adventureFold > summary {
   display: flex;
-  flex-wrap: wrap;
-  gap: .5rem 1rem;
-  margin: 0;
-  padding: .7rem .9rem;
-  color: #d1c4ae;
-  font-size: .85rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 44px;
+  padding: .65rem .15rem .9rem;
+  border-bottom: 1px solid #c4a16a66;
+  cursor: pointer;
 }
-.dungeonLegend strong { color: #ffe3a8; }
-
-
-.dungeonTable .dungeonNameCell {
-  isolation: isolate;
-  width: 14.5rem;
-  min-width: 14.5rem;
-  padding: .7rem .9rem;
-}
-.dungeonTable tbody td { height: 4.5rem; }
-.dungeonArtwork {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  overflow: hidden;
-}
-.dungeonArtwork img { object-fit: cover; object-position: center; }
-.dungeonArtwork::after {
-  position: absolute;
-  inset: 0;
+.adventureFold > summary:hover h2 { color: #f1d396; }
+.adventureFold > summary:focus-visible { outline: 2px solid #d0ad72; outline-offset: 4px; }
+.adventureFold > summary::-webkit-details-marker { display: none; }
+.adventureFold > summary::after {
   content: "";
-  background: linear-gradient(90deg, #121715f5, #121715a8 69%, #12171545);
+  width: .6rem;
+  height: .6rem;
+  border: solid #d0ad72;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
 }
-.dungeonName {
-  color: #fff0ce;
-  font-family: var(--font-heading), var(--font-cinzel), Georgia, serif;
-  line-height: 1.4;
-  text-shadow: 0 1px 4px #000, 0 1px 7px #000;
+.adventureFold[open] > summary::after { transform: rotate(225deg); }
+.adventureFold > summary h2 { margin: 0; font-size: clamp(1.3rem, 3vw, 2rem); }
+.adventureFold > .subtitle { margin: 1rem 0; }
+.activityCard.battlegroundCard { --activity-ink: #8571504f; --activity-rim: #c9a96d; }
+.battlegroundLocation { color: #d9c9ae; }
+.battlegroundBrief {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  background: #a4834e55;
 }
-.dungeonName .dungeonRelease { font-family: var(--font-body), var(--font-lora), Georgia, serif; }
-.dungeonScroll { scroll-padding-inline-start: 15rem; }
-@media (max-width: 600px) {
-  .dungeonTable .dungeonNameCell { width: 8.5rem; min-width: 8.5rem; }
-  .dungeonScroll { scroll-padding-inline-start: 9rem; }
-  .dungeonArtwork::after { background: linear-gradient(90deg, #121715ed, #1217159e); }
+.battlegroundBrief > div { padding: .95rem var(--activity-inset) 1.05rem; background: #211a28; }
+.battlegroundBrief > div + div { background: #191925; }
+.battlegroundBrief h5 { color: #f0d29a; }
+.battlegroundBrief p { margin: 0; color: #e5d9c6; font-size: .88rem; line-height: 1.5; }
+@media (max-width: 639px) {
+  .battlegroundBrief { grid-template-columns: minmax(0, 1fr); }
 }
 
-.dungeonTable .dungeonLocationCell {
+.portraitFrame {
   position: relative;
-  isolation: isolate;
-  width: 11.25rem;
-  padding-inline: .8rem;
+  display: block;
+  flex: 0 0 auto;
+  width: 96px;
+  height: 116px;
+  margin: 4px;
 }
-.dungeonLocationCell .dungeonArtwork::after {
-  background: linear-gradient(90deg, #17170fee, #17170fa8 70%, #17170f55);
+.portraitFrame .characterPortrait, .portraitFrame .initial { margin: 0; }
+.portraitGlass {
+  display: block;
+  position: relative;
 }
-@media (max-width: 600px) {
-  .dungeonTable .dungeonLocationCell { width: 8rem; }
+.portraitGlass::after {
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+  background: linear-gradient(var(--sweep-angle, 115deg), transparent 39%, var(--flash-edge, #c9dce836) 46%, var(--flash-core, #f3f7ffb8) 50%, var(--flash-edge, #c9dce836) 54%, transparent 62%) no-repeat;
+  background-size: 240% 240%;
+  background-position: var(--sweep-from, 100% 50%);
+  opacity: 0;
+  animation: portraitReflection 10s linear var(--portrait-sweep-delay, 0s) infinite;
+}
+.portraitFrame[data-class="shaman"] { --flash-edge: #69e27845; --flash-core: #b0ff97b8; }
+.portraitFrame[data-class="warrior"] { --flash-edge: #c137304a; --flash-core: #ff8d7db8; }
+.portraitFrame[data-class="mage"] { --flash-edge: #4e88eb50; --flash-core: #9fd2ffcb; }
+.portraitFrame[data-class="rogue"] { --flash-edge: #8784945c; --flash-core: #080611d9; }
+.portraitFrame[data-class="druid"] { --flash-edge: #75432755; --flash-core: #c99360bf; }
+@keyframes portraitReflection {
+  0% { background-position: var(--sweep-from, 100% 50%); opacity: 0; }
+  2%, 6% { opacity: 1; }
+  9%, 100% { background-position: var(--sweep-to, 0% 50%); opacity: 0; }
+}
+.portraitOrbit { position: absolute; inset: -6px; pointer-events: none; }
+.portraitOrbitTrack {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 25px;
+  height: 26px;
+  offset-path: ellipse(50% 50% at 50% 50%);
+  offset-rotate: 0deg;
+  offset-distance: calc(var(--orbit-position, 0%) + var(--orbit-phase, 0%));
+  animation: portraitOrbit var(--orbit-period, 24s) linear infinite var(--orbit-direction, normal);
+}
+.portraitOrbitTrack:nth-child(2) { --orbit-position: 33.333%; }
+.portraitOrbitTrack:nth-child(3) { --orbit-position: 66.667%; }
+@keyframes portraitOrbit { to { offset-distance: calc(var(--orbit-position, 0%) + var(--orbit-phase, 0%) + 100%); } }
+.paladinHammer {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-29deg);
+  filter: drop-shadow(1px 2px 2px #070506) drop-shadow(0 0 3px #f1c46666);
+}
+.paladinHammerHead {
+  position: absolute;
+  top: 3px;
+  left: 1px;
+  width: 23px;
+  height: 12px;
+  border: 1px solid #6b4a29;
+  border-radius: 3px;
+  background:
+    linear-gradient(90deg, #6b4726 0%, #f6d58e 15%, #9e692d 23%, transparent 25% 75%, #9e692d 77%, #f6d58e 86%, #6b4726 100%),
+    linear-gradient(#fff3c5 0%, #d2ad6d 24%, #d9d2b9 29%, #85877c 78%, #45463e 100%);
+  box-shadow: inset 0 1px #fff3c9c0, inset 0 -2px #38271199;
+}
+.paladinHammerHead::after {
+  position: absolute;
+  inset: 3px 8px;
+  background: #fff0af;
+  box-shadow: 0 0 4px #ffe090;
+  content: "";
+  transform: rotate(45deg);
+}
+.paladinHammerGrip {
+  position: absolute;
+  top: 11px;
+  left: 10px;
+  width: 6px;
+  height: 14px;
+  border: 1px solid #422b1c;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #51311f, #b28650 40%, #4a2b1d), repeating-linear-gradient(25deg, #0000 0 2px, #37231d 2px 3px);
+  background-blend-mode: multiply;
+  box-shadow: inset 0 -2px #d5a65f;
+}
+.portraitFrame:hover .portraitOrbitTrack, .playerTop:focus-visible .portraitOrbitTrack { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .portraitOrbitTrack, .portraitGlass::after { animation: none; }
+}
+
+.classOrnament {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-26deg);
+  filter: drop-shadow(1px 2px 2px #070506) drop-shadow(0 0 3px var(--ornament-glow));
+}
+.classOrnament > span {
+  position: absolute;
+  inset: 1px;
+  clip-path: var(--ornament-shape);
+  background: var(--ornament-finish);
+}
+.portraitOrbit[data-class="shaman"] {
+  --ornament-glow: #81dfff99;
+  --ornament-shape: polygon(55% 0, 85% 0, 57% 39%, 85% 39%, 22% 100%, 39% 53%, 15% 53%);
+  --ornament-finish: linear-gradient(120deg, #2b548d 14%, #eaffff 38%, #73d6fb 49%, #25538d 62%, #bbf7ff 79%);
+}
+:is(.portraitOrbit, .levelStrikeEffect)[data-class="warrior"] {
+  --ornament-glow: #ffab6180;
+  --ornament-shape: polygon(50% 0, 64% 17%, 61% 59%, 78% 62%, 77% 71%, 56% 71%, 58% 93%, 50% 100%, 42% 93%, 44% 71%, 23% 71%, 22% 62%, 39% 59%, 36% 17%);
+  --ornament-finish: linear-gradient(180deg, transparent 59%, #d99147 60% 70%, #613320 72% 90%, #ffcb75 91%), linear-gradient(90deg, #696c74 36%, #ecf3ed 50%, #898f98 51%, #434857 66%);
+}
+:is(.portraitOrbit, .levelStrikeEffect)[data-class="mage"] {
+  --ornament-glow: #b7adffad;
+  --ornament-shape: polygon(50% 0, 77% 23%, 84% 65%, 50% 100%, 16% 65%, 23% 23%);
+  --ornament-finish: conic-gradient(from 30deg at 49% 48%, #bfcaff, #7161db, #302061, #965df1, #d7ebff, #bfcaff);
+}
+:is(.portraitOrbit, .levelStrikeEffect)[data-class="rogue"] {
+  --ornament-glow: #bcf17083;
+  --ornament-shape: polygon(62% 0, 67% 22%, 60% 48%, 75% 54%, 73% 63%, 59% 62%, 55% 93%, 45% 100%, 39% 90%, 45% 61%, 29% 57%, 32% 49%, 43% 47%, 49% 18%);
+  --ornament-finish: linear-gradient(180deg, transparent 47%, #d1a159 49% 61%, #3a3026 64% 89%, #af8651 91%), linear-gradient(110deg, #3d5141, #ebffce 51%, #80a57a 53%, #303a34 67%);
+}
+:is(.portraitOrbit, .levelStrikeEffect)[data-class="druid"] {
+  --ornament-glow: #a8ed7780;
+  --ornament-shape: polygon(75% 0, 82% 22%, 81% 45%, 69% 68%, 51% 82%, 39% 82%, 25% 100%, 17% 96%, 33% 78%, 24% 59%, 26% 41%, 45% 19%);
+  --ornament-finish: linear-gradient(125deg, #354d1c 26%, #8fc756 47%, #e6ee99 51%, #4c7c2d 55%, #294820 77%, #aa853e 94%);
+}
+:is(.portraitOrbit, .levelStrikeEffect)[data-class="hunter"] {
+  --ornament-glow: #e9b67478;
+  --ornament-shape: polygon(50% 0, 74% 30%, 55% 26%, 55% 70%, 68% 83%, 68% 97%, 50% 87%, 32% 97%, 32% 83%, 45% 70%, 45% 26%, 26% 30%);
+  --ornament-finish: linear-gradient(180deg, transparent 28%, #b77b46 31% 70%, #c7d7a1 74%, #65824b 95%), linear-gradient(100deg, #646f77, #e2e7dc 50%, #8c969e 53%, #424744);
+}
+
+.portraitFrame[data-class="shaman"] {
+  --sweep-angle: 65deg;
+  --sweep-from: 0% 0%;
+  --sweep-to: 100% 100%;
+  --orbit-phase: 9%;
+  --orbit-period: 29s;
+  --orbit-direction: reverse;
+}
+.portraitFrame[data-class="warrior"] {
+  --sweep-angle: 90deg;
+  --sweep-from: 0% 50%;
+  --sweep-to: 100% 50%;
+  --orbit-phase: 17%;
+  --orbit-period: 22s;
+}
+.portraitFrame[data-class="mage"] {
+  --sweep-angle: 160deg;
+  --sweep-from: 50% 100%;
+  --sweep-to: 50% 0%;
+  --orbit-phase: 25%;
+  --orbit-period: 31s;
+  --orbit-direction: reverse;
+}
+.portraitFrame[data-class="rogue"] {
+  --sweep-angle: 135deg;
+  --sweep-from: 100% 0%;
+  --sweep-to: 0% 100%;
+  --orbit-phase: 5%;
+  --orbit-period: 26s;
+}
+.portraitFrame[data-class="druid"] {
+  --sweep-angle: 20deg;
+  --sweep-from: 50% 0%;
+  --sweep-to: 50% 100%;
+  --orbit-phase: 21%;
+  --orbit-period: 34s;
+  --orbit-direction: reverse;
+}
+.portraitFrame[data-class="hunter"] {
+  --sweep-angle: 45deg;
+  --sweep-from: 100% 100%;
+  --sweep-to: 0% 0%;
+  --orbit-phase: 13%;
+  --orbit-period: 27s;
+}
+
+.shamanStrikeTarget { position: relative; z-index: 3; }
+.shamanStrike {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .shamanStrike { display: none; }
+}
+
+.levelStrikeEffect {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 2;
+}
+.levelStrikeProjectile, .levelStrikeImpact { position: absolute; top: 0; left: 0; opacity: 0; }
+.levelStrikeProjectile { width: 25px; height: 26px; }
+.levelStrikeStreak {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 64px;
+  height: 9px;
+  opacity: 0;
+  transform-origin: right center;
+  clip-path: polygon(0 50%, 90% 0, 100% 25%, 100% 75%, 90% 100%);
+  background:
+    linear-gradient(90deg, transparent 7%, #fff4d800 52%, #fff4d8cf 100%),
+    linear-gradient(90deg, transparent, var(--ornament-glow, #f1c466b8) 85%);
+}
+.levelStrikeImpact {
+  width: 54px;
+  height: 46px;
+  background: radial-gradient(ellipse, #fff5c9b0, var(--ornament-glow, #f1c46688) 32%, transparent 70%);
+}
+.levelStrikeImpact::after {
+  position: absolute;
+  inset: 5px;
+  background: var(--ornament-glow, #f1c46699);
+  content: "";
+}
+.levelStrikeEffect[data-class="paladin"] .levelStrikeImpact::after {
+  clip-path: polygon(50% 0, 56% 37%, 85% 18%, 68% 44%, 100% 50%, 68% 58%, 85% 82%, 56% 65%, 50% 100%, 44% 65%, 15% 82%, 32% 58%, 0 50%, 32% 44%, 15% 18%, 44% 37%);
+}
+.levelStrikeEffect[data-class="warrior"] .levelStrikeImpact::after {
+  clip-path: polygon(4% 83%, 70% 16%, 100% 6%, 82% 28%, 10% 95%);
+  background: linear-gradient(145deg, #ffe8bc, #ff693aa8);
+}
+.levelStrikeEffect[data-class="mage"] .levelStrikeImpact::after {
+  inset: 8px 12px;
+  border: 2px solid #dfcaff;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: 0 0 12px #b48cff;
+}
+.levelStrikeEffect[data-class="rogue"] .levelStrikeImpact {
+  background: radial-gradient(ellipse, #b9e58a9c, #273527af 40%, transparent 72%);
+}
+.levelStrikeEffect[data-class="rogue"] .levelStrikeImpact::after {
+  clip-path: polygon(17% 78%, 88% 13%, 73% 42%, 19% 91%, 48% 39%);
+}
+.levelStrikeEffect[data-class="druid"] .levelStrikeImpact::after {
+  background: radial-gradient(ellipse at 24% 65%, #b6e879 0 10%, transparent 12%), radial-gradient(ellipse at 64% 23%, #d6ec9e 0 9%, transparent 11%), radial-gradient(ellipse at 82% 64%, #75bd46 0 8%, transparent 10%);
+}
+.levelStrikeEffect[data-class="hunter"] .levelStrikeImpact::after {
+  clip-path: polygon(50% 0, 58% 41%, 100% 50%, 58% 59%, 50% 100%, 42% 59%, 0 50%, 42% 41%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .levelStrikeEffect { display: none; }
+}
+
+.activityGuide { max-width: 68ch; margin: 1.25rem 0; color: #e5d9c6; }
+.activityGuide h3 { margin: 0 0 .65rem; font-size: 1.15rem; }
+.activityGuide ol { margin: 0; padding-inline-start: 1.4rem; list-style: decimal; }
+.activityGuide li { padding-inline-start: .15rem; line-height: 1.65; }
+.activityGuide li + li { margin-top: .45rem; }
+.activityGuide li::marker, .activityGuide strong { color: #e5bf73; }
+
+.turnStage {
+  position: relative;
+  --turn-size: 112px;
+}
+
+.addCharacterForm { max-width: 560px; }
+.addCharacterForm [role="alert"] { color: #fca5a5; }
+.addCharacterForm [role="status"] a { color: #f1ce89; }
+
+.rosterPlayerHeading {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  column-gap: 8px;
+}
+
+.rosterAltsButton {
+  min-height: 24px;
+  padding: 0 7px;
+  border: 1px solid #ab8b5594;
+  border-radius: 4px;
+  background: #241b2e;
+  color: #e9cc96;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.rosterAltsControl { position: relative; }
+.rosterAltsButton:hover, .rosterAltsButton[aria-expanded="true"] { background: #392942; }
+.rosterAltsButton[aria-expanded="true"] { position: relative; z-index: 7; }
+.rosterAltsButton:focus-visible { outline: 2px solid #e9cc96; outline-offset: 2px; }
+.rosterAltsLayer {
+  position: absolute;
+  z-index: 6;
+  box-sizing: border-box;
+  max-height: min(430px, 65dvh);
+  overflow: auto;
+  padding: 14px;
+  border: 1px solid #a27d45;
+  border-radius: 8px;
+  background: radial-gradient(ellipse at top, #2e203a, #100c18 75%);
+  color: #e5d9c6;
+  box-shadow: inset 0 0 0 3px #a27d452b, 0 24px 90px #000b;
+  overscroll-behavior: contain;
+}
+.rosterAltsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 218px), 1fr));
+  gap: 14px;
+  align-items: start;
+}
+.rosterAlt { border-top: 1px solid #b38f5844; padding: 12px 0; }
+.rosterAltHeader { display: flex; align-items: center; gap: 10px; }
+.rosterAltHeader h4 { margin: 0; overflow-wrap: anywhere; }
+.rosterAltHeader :is(.playerTop, .portraitFrame, .characterPortrait, .initial) {
+  width: 50px;
+  height: 60px;
+}
+.rosterAltHeader .playerTop { flex: 0 0 50px; }
+.rosterAltHeader .initial { font-size: 19px; }
+.rosterAlt .characterFacts { margin-top: 12px; }
+.rosterAltsGrid .rosterAlt {
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #b38f5844;
+  border-radius: 4px;
+  background: #120e1bb8;
+}
+.rosterAltsGrid .rosterAltHeader { min-height: 76px; gap: 12px; }
+.rosterAltsGrid .rosterAltHeader :is(.playerTop, .portraitFrame, .characterPortrait, .initial) {
+  width: 62px;
+  height: 74px;
+}
+.rosterAltsGrid .rosterAltHeader .playerTop { flex-basis: 62px; }
+.rosterAltsGrid .portraitGlass::after { display: none; }
+.rosterAltsGrid h4 { color: #f1d396; line-height: 1.25; }
+.rosterAltsGrid h4[data-class="druid"] { color: #ffad70; }
+.rosterAltsGrid h4[data-class="hunter"] { color: #b6d782; }
+.rosterAltsGrid h4[data-class="mage"] { color: #8edaf2; }
+.rosterAltsGrid h4[data-class="paladin"] { color: #f5a6cc; }
+.rosterAltsGrid h4[data-class="priest"] { color: #f3ede5; }
+.rosterAltsGrid h4[data-class="rogue"] { color: #f7e78b; }
+.rosterAltsGrid h4[data-class="shaman"] { color: #8dbdff; }
+.rosterAltsGrid h4[data-class="warlock"] { color: #c4abf7; }
+.rosterAltsGrid h4[data-class="warrior"] { color: #e5bb92; }
+.rosterAltHeader .rosterAltMeta { margin: 4px 0 0; font-size: 13px; line-height: 1.4; }
+.rosterAltDetails { margin-top: 10px; }
+.rosterAltDetails summary { color: #e1bf83; font-size: 12px; cursor: pointer; }
+.rosterAltsGrid .characterEditor { margin-top: 8px; padding-top: 0; border: 0; }
+.hunterPet { margin: 18px 0 8px; }
+.hunterPet, .hunterPet a { display: flex; align-items: center; gap: 12px; color: inherit; }
+.hunterPet a { text-decoration: none; }
+.hunterPet img { width: 100px; height: 84px; object-fit: cover; border-radius: 8px; }
+.hunterPet strong { display: block; font-size: 15px; color: #f1d396; }
+.hunterPet small { display: block; margin-top: 4px; font-size: 12px; color: #d8cce0; }
+
+.turnActor,
+.turnEffect {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.turnEffect[data-turn-spell] {
+  width: 46px;
+  height: 13px;
+  border-radius: 18% 50% 50% 18%;
+  transform-origin: 0 50%;
+  box-shadow: none;
+}
+
+.turnEffect[data-turn-spell="frost"] {
+  background: linear-gradient(90deg, transparent, #63a9ff70 30%, #7edbff 66%, #e9fcff 92%);
+  filter: drop-shadow(0 0 6px #58bcff);
+  clip-path: polygon(0 55%, 30% 37%, 56% 30%, 73% 0, 100% 50%, 74% 100%, 56% 70%, 30% 66%);
+}
+
+.turnEffect[data-turn-spell="fire"] {
+  background:
+    radial-gradient(ellipse at 82% 50%, #fff8bb 5%, #ffb541 30%, transparent 58%),
+    linear-gradient(90deg, transparent, #ff46204d 28%, #ff6c1a 68%, #ffc15c);
+  filter: drop-shadow(0 0 7px #ff6325);
+}
+
+.turnActor {
+  width: var(--turn-size);
+  height: var(--turn-size);
+  background-size: contain;
+  background-position: center bottom;
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 3px 3px #0b0619b3);
+  color: #fae5ac;
+  font-size: 36px;
+  line-height: var(--turn-size);
+  text-align: center;
+}
+
+.turnActor[data-turn-sheet] { background-size: 400% 200%; }
+.turnActor:is([data-turn-combat], [data-turn-defeat]) { background-size: 200% 200%; }
+.turnActor[data-turn-kobold] {
+  width: calc(var(--turn-size) * .9);
+  height: calc(var(--turn-size) * .9);
+}
+
+.koboldShockwave {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 4;
+  width: 70px;
+  height: 52px;
+  pointer-events: none;
+  opacity: 0;
+  border-radius: 50%;
+  border: 2px solid var(--shock-color);
+  background: radial-gradient(ellipse, #fff 0%, var(--shock-color) 22%, transparent 62%);
+  box-shadow: 0 0 16px var(--shock-color), inset 0 0 7px var(--shock-color);
+}
+
+.koboldShockwave[data-kobold-comeback="ward"] {
+  width: 56px;
+  height: 72px;
+  background: radial-gradient(ellipse, #fff6c645, #f7d26660 55%, #ffe9a5 88%);
+  border-width: 3px;
+}
+
+.koboldShockwave[data-kobold-comeback="parry"] {
+  border: 0;
+  background: conic-gradient(from 26deg, transparent 24%, #fff5cf 37%, var(--shock-color) 55%, transparent 69%);
+  mask: radial-gradient(ellipse, transparent 50%, #000 58% 74%, transparent 79%);
+}
+
+.koboldShockwave[data-kobold-comeback="thunder"] {
+  width: 100px;
+  border: 0;
+  background: linear-gradient(100deg, transparent, var(--shock-color), #fff, var(--shock-color), transparent);
+  clip-path: polygon(0 64%, 18% 33%, 29% 53%, 42% 8%, 53% 57%, 64% 18%, 75% 62%, 100% 45%, 76% 79%, 64% 44%, 52% 86%, 41% 34%, 29% 72%, 17% 52%);
+}
+
+.koboldShockwave[data-kobold-comeback="feint"] {
+  width: 84px;
+  height: 38px;
+  border: 0;
+  background: radial-gradient(ellipse, #9f7eaa 10%, #402e59b8 48%, transparent 72%);
+  box-shadow: none;
+}
+
+.koboldShockwave[data-kobold-comeback="roar"] {
+  width: 100px;
+  height: 44px;
+  border-color: #b9f29e99;
+  background: radial-gradient(ellipse, transparent 37%, #b9f29e3d 63%, transparent 76%);
+  box-shadow: none;
+}
+
+.turnEffect {
+  width: 24px;
+  height: 7px;
+  border-radius: 50%;
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, transparent, var(--turn-color), #fff);
+  box-shadow: 0 0 12px var(--turn-color);
+}
+
+.turnEffect[data-turn-kind="arrow"] {
+  width: 32px;
+  height: 12px;
+  border-radius: 0;
+  background: linear-gradient(90deg, #eee3b3, #97704c 55%, #f1f2c2 75%);
+  clip-path: polygon(0 12%, 16% 38%, 70% 38%, 70% 0, 100% 50%, 70% 100%, 70% 62%, 16% 62%, 0 88%, 7% 50%);
+}
+
+.turnEffect[data-turn-kind="lightning"] {
+  width: 32px;
+  height: 17px;
+  border-radius: 0;
+  background: linear-gradient(90deg, transparent, var(--turn-color), white);
+  clip-path: polygon(0 54%, 28% 6%, 45% 44%, 62% 0, 74% 50%, 100% 53%, 70% 64%, 59% 32%, 43% 82%, 27% 34%);
+}
+
+.turnEffect:is([data-turn-kind="claw"], [data-turn-kind="slash"], [data-turn-kind="hammer"], [data-turn-kind="palm"]) {
+  width: 38px;
+  height: 38px;
+  transform-origin: center;
+  box-shadow: none;
+}
+
+.turnEffect[data-turn-kind="claw"] {
+  border-radius: 0;
+  background: linear-gradient(#fff, var(--turn-color) 45%, transparent);
+  clip-path: polygon(2% 16%, 15% 6%, 38% 39%, 46% 89%, 25% 45%, 0 20%, 32% 8%, 44% 0, 68% 30%, 73% 83%, 54% 34%, 31% 12%, 64% 8%, 76% 0, 95% 32%, 100% 76%, 81% 38%, 63% 13%);
+}
+
+.turnEffect[data-turn-kind="slash"] {
+  background: transparent;
+  border-top: 4px solid var(--turn-color);
+  box-shadow: 0 -4px 8px -3px var(--turn-color);
+  clip-path: inset(-12px -4px 55%);
+}
+
+.turnEffect[data-turn-kind="hammer"] {
+  border-radius: 0;
+  background: linear-gradient(135deg, #fff, var(--turn-color) 55%, #c78c3a);
+  clip-path: polygon(12% 9%, 69% 9%, 84% 19%, 84% 43%, 69% 54%, 51% 54%, 51% 96%, 38% 96%, 38% 54%, 12% 54%, 3% 42%, 3% 20%);
+}
+
+.turnEffect[data-turn-kind="palm"] {
+  background: radial-gradient(circle, white, var(--turn-color) 35%, transparent 70%);
+}
+
+.turnStage [data-turn-portrait][data-turn-away]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 4px double #e5bf73;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #fff0b5, #ad782f 24%, #f4d491 48%, #795020 73%, #e2bb6b);
+  box-shadow: 0 0 0 1px #66451f, 0 0 0 3px #b58a4555, 0 4px 10px #0009;
+  pointer-events: none;
+}
+
+[data-turn-away] > :is(.portraitGlass, .initial) { visibility: hidden; }
+
+.turnPortal {
+  position: absolute;
+  z-index: 4;
+  width: calc(var(--turn-size) * .68);
+  height: calc(var(--turn-size) * .92);
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #fff 3%, var(--turn-color) 24%, transparent 72%);
+  pointer-events: none;
+  opacity: 0;
+}
+
+.turnDepartureRim {
+  background: radial-gradient(ellipse, color-mix(in srgb, var(--turn-color) 68%, transparent), transparent 77%);
+}
+
+.turnRim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border: 2px solid var(--turn-color);
+  border-radius: 50%;
+  box-shadow: 0 0 4px 2px var(--turn-color), 0 0 13px var(--turn-color), inset 0 0 5px var(--turn-color);
+  opacity: 0;
+  pointer-events: none;
 }

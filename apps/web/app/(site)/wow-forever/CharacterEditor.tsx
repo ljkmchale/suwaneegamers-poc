@@ -5,13 +5,19 @@ import type { WarcraftPlayer } from "@/lib/wowForever";
 import { updateWarcraftCharacter, type CharacterSaveState } from "./actions";
 import styles from "./warcraft.module.css";
 
-export function CharacterEditor({ player, groupId = "group-a" }: { player: WarcraftPlayer; groupId?: string }) {
+export function CharacterEditor({ player, groupId = "group-a", altOwnerId, ownerOptions }: { player: WarcraftPlayer; groupId?: string; altOwnerId?: string; ownerOptions?: [string, string][] }) {
   const [state, action, pending] = useActionState<CharacterSaveState, FormData>(updateWarcraftCharacter, {});
   return <details className={styles.characterEditor}>
     <summary>Edit character</summary>
     <form action={action} className={styles.form}>
       <input type="hidden" name="groupId" value={groupId} />
       <input type="hidden" name="player" value={player.name} />
+      {!!ownerOptions?.length && <label>Alternate belongs to
+        <select name="altOwnerId" defaultValue="">
+          <option value="">{ownerOptions.find(([id]) => id === altOwnerId)?.[1] || (altOwnerId ? "Keep current owner" : "Unassigned")}</option>
+          {ownerOptions.filter(([id]) => id !== altOwnerId).map(([id, name]) => <option key={id} value={id}>{name}</option>)}
+        </select>
+      </label>}
       <label>Character name<input name="character" defaultValue={player.character} maxLength={80} /></label>
       <label>Race<input name="race" defaultValue={player.race} maxLength={80} /></label>
       <label>Class<input name="className" defaultValue={player.className} maxLength={80} /></label>

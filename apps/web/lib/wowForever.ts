@@ -1,10 +1,14 @@
 import { readContent, writeContent } from "@/lib/contentFiles";
+import type { WarcraftServiceStatus } from "./warcraftServiceStatus";
 
-export type WarcraftPlayer = { name: string; hidden?: boolean; character: string; className: string; race?: string; specialization?: string; professions?: string; professionRanks?: string; faction?: string; gender?: string; level: string; image?: string; armoryUrl?: string };
+export type WarcraftPet = { name: string; family: string; level: string; image: string; sourceUrl: string };
+export type WarcraftPlayer = { name: string; ownerName?: string; hidden?: boolean; character: string; className: string; race?: string; specialization?: string; professions?: string; professionRanks?: string; faction?: string; gender?: string; level: string; image?: string; armoryUrl?: string; ownerProfileId?: string; rosterOnly?: true; pet?: WarcraftPet };
 export type WarcraftNight = { id: string; date: string; title: string; notes: string };
 export type WarcraftGuild = { nominations: { id: string; name: string; nominatedBy: string }[]; votes: Record<string, string> };
 export type WarcraftGroup = { dungeonCompletions?: Record<string, string[]>; id: string; name: string; partyName?: string; objective?: string; guild?: WarcraftGuild; discordUrl: string; members: Record<string, string>; players: WarcraftPlayer[]; nights: WarcraftNight[] };
-export type WarcraftHub = { groups?: WarcraftGroup[]; schedule: string; nextNight: string; realm: string; faction: string; objective: string; players: WarcraftPlayer[]; nights: WarcraftNight[] };
+export type WarcraftHub = { groups?: WarcraftGroup[]; serviceStatus?: WarcraftServiceStatus; schedule: string; nextNight: string; realm: string; faction: string; objective: string; players: WarcraftPlayer[]; nights: WarcraftNight[] };
+
+export const warcraftAltGroupId = "group-b";
 
 const initial: WarcraftHub = {
   schedule: "About once a week · day and time to be decided",
@@ -35,6 +39,43 @@ export function separateWarcraftDetails(player: WarcraftPlayer): WarcraftPlayer 
 // Presentation only: keep hidden players and their memberships in stored data.
 export function visibleWarcraftPlayers(players: WarcraftPlayer[]): WarcraftPlayer[] {
   return players.filter(player => !player.hidden);
+}
+
+export function warcraftPlayerOwner(group: WarcraftGroup, player: WarcraftPlayer) {
+  return player.ownerProfileId ?? Object.keys(group.members).find(id => group.members[id] === player.name);
+}
+
+export function ownsWarcraftPlayer(group: WarcraftGroup, player: WarcraftPlayer, profileId?: string, mainGroup?: WarcraftGroup): boolean {
+  if (!profileId || warcraftPlayerOwner(group, player) !== profileId) return false;
+  return !!group.members[profileId] || (group.id === warcraftAltGroupId && !!mainGroup?.members[profileId]);
+}
+
+export function warcraftRoster(group: WarcraftGroup, altGroup?: WarcraftGroup) {
+  const visible = visibleWarcraftPlayers(group.players);
+  const primaryNames = new Set(visible.filter(player => !player.ownerProfileId).map(player => player.name));
+  const alternatesByName = new Map<string, { player: WarcraftPlayer; group: WarcraftGroup }[]>();
+  const unassigned: { player: WarcraftPlayer; group: WarcraftGroup }[] = [];
+  const addAlternate = (ownerName: string, player: WarcraftPlayer, source: WarcraftGroup) => {
+    const alternates = alternatesByName.get(ownerName) ?? [];
+    alternates.push({ player, group: source });
+    alternatesByName.set(ownerName, alternates);
+  };
+  const primary = visible.filter(player => {
+    const ownerName = player.ownerProfileId ? group.members[player.ownerProfileId] : undefined;
+    if (!ownerName || !primaryNames.has(ownerName)) return true;
+    addAlternate(ownerName, player, group);
+    return false;
+  });
+  if (group.id === "group-a" && altGroup?.id === warcraftAltGroupId) {
+    for (const player of visibleWarcraftPlayers(altGroup.players)) {
+      if (!player.character.trim()) continue;
+      const owner = warcraftPlayerOwner(altGroup, player);
+      const ownerName = owner ? group.members[owner] : undefined;
+      if (ownerName && primaryNames.has(ownerName)) addAlternate(ownerName, player, altGroup);
+      else unassigned.push({ player, group: altGroup });
+    }
+  }
+  return { cards: primary.map(player => ({ player, alternates: alternatesByName.get(player.name) ?? [] })), unassigned };
 }
 
 export function getWarcraftHub(): WarcraftHub {

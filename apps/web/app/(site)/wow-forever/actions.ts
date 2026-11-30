@@ -1,12 +1,13 @@
 "use server";
 
 import { warcraftDungeons } from "@/lib/warcraftDungeons";
+import { warcraftDungeonCharacterKey } from "@/lib/warcraftDungeonProgress";
 import { revalidatePath } from "next/cache";
 import { requireAdmin } from "@/lib/adminAuth";
-import { getWarcraftHub, saveWarcraftHub, warcraftGroups } from "@/lib/wowForever";
+import { getWarcraftHub, ownsWarcraftPlayer, saveWarcraftHub, warcraftGroups, warcraftAltGroupId } from "@/lib/wowForever";
 import { getAdminSession } from "@/lib/adminSession";
 import { getUserSession } from "@/lib/userSession";
-import { getWarcraftPlayerName, getWarcraftProfileId } from "@/lib/warcraftInvitations";
+import { getWarcraftProfileId } from "@/lib/warcraftInvitations";
 import { isMemberBlocked } from "@/lib/memberBlocks";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -17,16 +18,66 @@ function field(data: FormData, key: string, max = 300) {
 }
 
 export type CharacterSaveState = { error?: string; success?: string };
+export type CharacterAddState = CharacterSaveState & { groupId?: string };
+
+export async function addWarcraftCharacter(_previous: CharacterAddState, data: FormData): Promise<CharacterAddState> {
+  const admin = (await getAdminSession()).isAdmin === true;
+  const user = await getUserSession();
+  const profileId = getWarcraftProfileId(user.email);
+  const hub = getWarcraftHub();
+  hub.groups ??= warcraftGroups(hub);
+  const group = hub.groups.find(item => item.id === warcraftAltGroupId);
+  const mainGroup = hub.groups.find(item => item.id === "group-a");
+  const isMainMember = !!profileId && !!mainGroup?.members[profileId];
+  if (!admin && (!user.email || isMemberBlocked(user.email) || !profileId || (!isMainMember && !group?.members[profileId]))) {
+    return { error: "You can only add your own alts as a Warcraft group member." };
+  }
+  if (!group) return { error: "The alt roster is unavailable." };
+
+  const character = String(data.get("character") ?? "").trim().replace(/\s+/g, " ");
+  if (!character || character.length > 80) return { error: "Enter a character name between 1 and 80 characters." };
+  const ownerName = field(data, "ownerName", 80);
+  if (!ownerName) return { error: "Enter the character owner's name." };
+  const characterKey = character.toLowerCase();
+  if ([...group.players, ...(mainGroup?.players ?? [])].some(player => player.character.trim().replace(/\s+/g, " ").toLowerCase() === characterKey)) {
+    return { error: "That character is already on the roster." };
+  }
+
+  // A typed name never grants ownership to a different account for members.
+  const matches = new Set(hub.groups.flatMap(item => Object.entries(item.members))
+    .filter(([, name]) => name.trim().toLowerCase() === ownerName.toLowerCase()).map(([id]) => id));
+  if (admin && matches.size !== 1) return { error: "Enter a registered Warcraft player's name so we can identify the owner." };
+  const owner = admin ? [...matches][0] : profileId;
+  const details = { character, ownerName, className: "Undecided", level: "" };
+  if (group.players.some(player => player.name.trim().toLowerCase() === characterKey)) {
+    return { error: "That name is already in use on the alt roster." };
+  }
+  const name = character;
+  group.players.push(owner ? { name, ...details, ownerProfileId: owner } : { name, ...details, rosterOnly: true });
+  saveWarcraftHub(hub);
+  revalidatePath("/wow-forever");
+  return {
+    success: `${character} added to ${group.partyName || group.name}.`,
+    groupId: !admin && isMainMember ? "group-a" : group.id,
+  };
+}
 
 export async function updateWarcraftCharacter(_previous: CharacterSaveState, data: FormData): Promise<CharacterSaveState> {
   const admin = (await getAdminSession()).isAdmin === true;
   const user = await getUserSession();
   const playerName = field(data, "player", 80);
   const groupId = field(data, "groupId") || "group-a";
-  if (!admin && (!user.email || isMemberBlocked(user.email) || getWarcraftPlayerName(user.email, groupId) !== playerName)) {
+  const profileId = getWarcraftProfileId(user.email);
+  const groups = warcraftGroups(getWarcraftHub());
+  const group = groups.find(item => item.id === groupId);
+  const mainGroup = groups.find(item => item.id === "group-a");
+  const existing = group?.players.find(player => player.name === playerName);
+  if (!admin && (!user.email || isMemberBlocked(user.email) || !group || !existing || !ownsWarcraftPlayer(group, existing, profileId, mainGroup))) {
     return { error: "You can only edit your own character." };
   }
-  if (!warcraftGroups(getWarcraftHub()).find(group => group.id === groupId)?.players.some(player => player.name === playerName)) return { error: "Player not found." };
+  if (!existing) return { error: "Player not found." };
+  const altOwnerId = admin && groupId === warcraftAltGroupId ? field(data, "altOwnerId", 80) : "";
+  if (altOwnerId && !Object.hasOwn(mainGroup?.members ?? {}, altOwnerId)) return { error: "Choose a player from Group A." };
   const character = field(data, "character", 80);
   const className = field(data, "className", 80) || "Undecided";
   const level = field(data, "level", 10);
@@ -53,8 +104,15 @@ export async function updateWarcraftCharacter(_previous: CharacterSaveState, dat
   // Re-read after processing the image so another player's recent edit is retained.
   const hub = getWarcraftHub();
   hub.groups = warcraftGroups(hub);
-  const player = hub.groups.find(group => group.id === groupId)?.players.find(player => player.name === playerName);
-  if (!player) return { error: "Player not found." };
+  const currentGroup = hub.groups.find(item => item.id === groupId);
+  const currentMainGroup = hub.groups.find(item => item.id === "group-a");
+  const player = currentGroup?.players.find(player => player.name === playerName);
+  if (!currentGroup || !player) return { error: "Player not found." };
+  if (!admin && !ownsWarcraftPlayer(currentGroup, player, profileId, currentMainGroup)) return { error: "You can only edit your own character." };
+  if (altOwnerId) {
+    if (!Object.hasOwn(currentMainGroup?.members ?? {}, altOwnerId)) return { error: "Choose a player from Group A." };
+    player.ownerProfileId = altOwnerId;
+  }
   Object.assign(player, { character, className, level });
   if (data.has("race")) player.race = field(data, "race", 80);
   if (data.has("specialization")) player.specialization = field(data, "specialization", 160);
@@ -139,7 +197,22 @@ export async function configureWarcraftGroup(data: FormData) {
   const id = field(data, "groupId");
   const existing = id ? hub.groups.find(group => group.id === id) : undefined;
   if (id && !existing) throw new Error("Group not found.");
-  const players = Object.values(members).map(name => existing?.players.find(player => player.name === name) ?? { name, character: "", className: "Undecided", level: "" });
+  const isAltGroup = id === warcraftAltGroupId;
+  const players = Object.values(members).map(name => {
+    const existingPlayer = existing?.players.find(player => player.name === name);
+    if (!existingPlayer) return { name, character: "", className: "Undecided", level: "" };
+    const player = { ...existingPlayer };
+    if (!isAltGroup) {
+      delete player.ownerProfileId;
+      delete player.rosterOnly;
+    }
+    return player;
+  });
+  if (existing) {
+    for (const player of existing.players) {
+      if (!names.has(player.name) && (player.rosterOnly || (isAltGroup && player.character.trim()) || (player.ownerProfileId && members[player.ownerProfileId]))) players.push(player);
+    }
+  }
   if (existing) Object.assign(existing, { name, partyName, discordUrl, members, players });
   else hub.groups.push({ id: crypto.randomUUID(), name, partyName, discordUrl, members, players, nights: [] });
   saveWarcraftHub(hub);
@@ -195,6 +268,7 @@ export async function updateWarcraftDungeon(_previous: CharacterSaveState, data:
   const groupId = field(data, "groupId", 80);
   const playerName = field(data, "player", 80);
   const dungeonId = field(data, "dungeonId", 80);
+  const character = field(data, "character", 80);
   const completed = data.get("completed");
   if (!warcraftDungeons.some(dungeon => dungeon.id === dungeonId) || !["true", "false"].includes(String(completed))) {
     return { error: "Choose a dungeon and completion status." };
@@ -203,14 +277,18 @@ export async function updateWarcraftDungeon(_previous: CharacterSaveState, data:
   const hub = getWarcraftHub();
   hub.groups ??= warcraftGroups(hub);
   const group = hub.groups.find(group => group.id === groupId);
-  if (!admin && (!user.email || isMemberBlocked(user.email) || !profileId || group?.members[profileId] !== playerName)) {
+  const player = group?.players.find(item => item.name === playerName && !item.hidden && (!character || item.character === character));
+  const mainGroup = hub.groups.find(item => item.id === "group-a");
+  if (!admin && (!user.email || isMemberBlocked(user.email) || !group || !player || !ownsWarcraftPlayer(group, player, profileId, mainGroup))) {
     return { error: "You can only update your own dungeon checks." };
   }
-  if (!group?.players.some(player => player.name === playerName && !player.hidden)) return { error: "Player not found." };
+  if (!group || !player) return { error: "Player not found." };
   group.dungeonCompletions ??= {};
   const players = new Set(group.dungeonCompletions[dungeonId] ?? []);
-  if (completed === "true") players.add(playerName);
-  else players.delete(playerName);
+  const key = character ? warcraftDungeonCharacterKey(character) : playerName;
+  if (character) players.delete(playerName);
+  if (completed === "true") players.add(key);
+  else players.delete(key);
   group.dungeonCompletions[dungeonId] = [...players];
   saveWarcraftHub(hub);
   revalidatePath("/wow-forever");

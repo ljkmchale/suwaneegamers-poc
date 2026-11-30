@@ -1,0 +1,8 @@
+## Interface: 11508
+## Title: SG Auction Scan
+## Notes: Scans the Auction House and saves per-item prices for the Suwanee Gamers economy page.
+## Author: Suwanee Gamers
+## Version: 1.0
+## SavedVariables: SGAuctionScanDB
+
+SGAuctionScan.lua
