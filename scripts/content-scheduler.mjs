@@ -193,7 +193,9 @@ const jobs = [
   {
     id: "wow-auctions",
     label: "WoW Forever auction prices (economy ticker)",
-    schedule: { kind: "interval", hours: 1 },
+    // Blizzard publishes the Forever auction snapshot at about :26 past each hour, so check at :31.
+    // (A plain every-hour interval drifted to :23 and always fetched the snapshot before the newest.)
+    schedule: { kind: "times", times: Array.from({ length: 24 }, (_, hour) => `${String(hour).padStart(2, "0")}:31`) },
     command: [node, [
       path.join("apps", "web", "node_modules", "tsx", "dist", "cli.mjs"),
       "--tsconfig", "apps/web/tsconfig.json",
@@ -289,6 +291,7 @@ function tail(value, max = 12_000) {
 
 function scheduleLabel(schedule) {
   if (schedule.kind === "interval") return `every ${schedule.hours}h`;
+  if (schedule.kind === "times") return `at ${schedule.times.length > 3 ? `${schedule.times.length} set times` : schedule.times.join(", ")}`;
   if (schedule.kind === "weekly") return `weekly ${schedule.day} ${schedule.time}`;
   return `${schedule.kind} ${schedule.time}`;
 }
