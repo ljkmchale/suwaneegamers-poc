@@ -19,9 +19,20 @@ function Coins({ copper }: { copper: number }) {
   </span>;
 }
 
-// How often an open page re-reads the market. Prices change about hourly, and the server caches the
-// 24-hour comparison for 15 minutes, so checking more often than this would only repeat the same numbers.
-const REFRESH_MS = 10 * 60_000;
+// The scheduled pull runs at :31 past every hour (Blizzard publishes its snapshot at about :26), so an
+// open page re-reads the market at :32, plus up to 45 seconds of spread so tabs do not all arrive at once.
+const REFRESH_MINUTE = 32;
+const REFRESH_SPREAD_SECONDS = 45;
+// A tab that was hidden catches up on return if its data is older than this.
+const STALE_MS = 30 * 60_000;
+
+/** Milliseconds until the next :32 past the hour. */
+export function msUntilNextRefresh(now = new Date(), random = Math.random()) {
+  const next = new Date(now);
+  next.setMinutes(REFRESH_MINUTE, Math.floor(random * REFRESH_SPREAD_SECONDS), 0);
+  if (next <= now) next.setHours(next.getHours() + 1);
+  return next.getTime() - now.getTime();
+}
 
 const hourLabel = (hour: number) => `${hour % 12 || 12}${hour < 12 ? "am" : "pm"}`;
 const windowLabel = (start: number) => `${hourLabel(start)}–${hourLabel((start + 3) % 24)}`;
@@ -287,20 +298,22 @@ export function AuctionMarket({ storageKey, watchlistEndpoint, market, sampleCan
   const router = useRouter();
   const isLive = market.source !== "sample";
 
-  // Keep an open tab current: re-render the server data on a timer while the tab is visible, and
-  // catch up right away when it becomes visible again after being hidden for a while.
+  // Keep an open tab current: re-read the server data just after each scheduled pull while the tab is
+  // visible, and catch up right away when a long-hidden tab becomes visible again.
   useEffect(() => {
     if (!isLive) return;
     let last = Date.now();
+    let timer: number;
     const refresh = () => {
-      if (document.visibilityState !== "visible") return;
-      last = Date.now();
-      router.refresh();
+      if (document.visibilityState === "visible") { last = Date.now(); router.refresh(); }
     };
-    const timer = window.setInterval(refresh, REFRESH_MS);
-    const onVisible = () => { if (document.visibilityState === "visible" && Date.now() - last >= REFRESH_MS) refresh(); };
+    const arm = () => {
+      timer = window.setTimeout(() => { refresh(); arm(); }, msUntilNextRefresh());
+    };
+    arm();
+    const onVisible = () => { if (document.visibilityState === "visible" && Date.now() - last >= STALE_MS) refresh(); };
     document.addEventListener("visibilitychange", onVisible);
-    return () => { window.clearInterval(timer); document.removeEventListener("visibilitychange", onVisible); };
+    return () => { window.clearTimeout(timer); document.removeEventListener("visibilitychange", onVisible); };
   }, [isLive, router]);
   const [watchOnly, setWatchOnly] = useState(false);
   const [selectedId, setSelectedId] = useState<string>();

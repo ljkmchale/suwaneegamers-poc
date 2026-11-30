@@ -2,8 +2,10 @@
 // which lets the ticker, item table and "Rising" sort show a change before we have two
 // days of our own snapshots.
 export type DayChanges = ReadonlyMap<number, number>;
+const RECHECK_MS = 60_000; // never ask the archive more than once a minute
 
 type Bulk = {
+  t?: number;
   house?: { key?: string; grp?: number };
   f?: string[];
   items?: { id?: number; o?: (number | null)[] }[];
@@ -24,20 +26,27 @@ export function dayChanges(data: Bulk, key: string): DayChanges | undefined {
   return changes;
 }
 
-export async function fetchForeverDayChanges(house: number): Promise<DayChanges | undefined> {
+/**
+ * `needSnapshotAt` is the newest price snapshot we hold (ms). A cached answer older than that is refetched, so the
+ * percentage never lags the price shown beside it.
+ */
+export async function fetchForeverDayChanges(house: number, needSnapshotAt = 0): Promise<DayChanges | undefined> {
   const key = `us-2-${house}`;
+  const cached = memory.get(key);
+  const now = Date.now();
+  // Reuse a cached answer that is at least as new as our snapshot, or one fetched under a minute ago.
+  if (cached && (cached.snapshot >= needSnapshotAt || now - cached.fetchedAt < RECHECK_MS)) return cached.changes;
   try {
     // The ~3 MB response exceeds Next's data-cache limit, so cache the parsed result in memory instead.
-    const cached = memory.get(key);
-    if (cached && cached.until > Date.now()) return cached.changes;
     const response = await fetch(`https://auctionhouse.tk.gg/api/m/${key}`, { cache: "no-store", signal: AbortSignal.timeout(8_000) });
     if (!response.ok) return cached?.changes;
-    const changes = dayChanges(await response.json() as Bulk, key);
-    if (changes) memory.set(key, { until: Date.now() + 15 * 60_000, changes });
+    const data = await response.json() as Bulk;
+    const changes = dayChanges(data, key);
+    if (changes) memory.set(key, { fetchedAt: now, snapshot: typeof data.t === "number" ? data.t : 0, changes });
     return changes ?? cached?.changes;
   } catch {
-    return memory.get(key)?.changes;
+    return cached?.changes;
   }
 }
 
-const memory = new Map<string, { until: number; changes: DayChanges }>();
+const memory = new Map<string, { fetchedAt: number; snapshot: number; changes: DayChanges }>();

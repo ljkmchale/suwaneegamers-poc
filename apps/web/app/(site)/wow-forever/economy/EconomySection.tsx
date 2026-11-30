@@ -15,7 +15,7 @@ async function loadMarket(realm: string, faction: string) {
   const latest = scope && latestAuctionScan(scope.realm, scope.faction, source);
   const now = Date.now();
   const scanned = latest && scope ? scanMarket(auctionPriceHistory(scope.realm, scope.faction, 30, now, source)) : undefined;
-  const changes = scanned && blizzard ? await fetchForeverDayChanges(blizzard.house) : undefined;
+  const changes = scanned && blizzard ? await fetchForeverDayChanges(blizzard.house, (latest?.scannedAt ?? 0) * 1000) : undefined;
   const market = scanned
     ? changes ? { ...scanned, items: scanned.items.map(item => ({ ...item, change24: changes.get(Number(item.id)) })) } : scanned
     : sampleMarket;
