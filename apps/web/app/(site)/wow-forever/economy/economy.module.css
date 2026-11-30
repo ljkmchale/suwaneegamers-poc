@@ -68,14 +68,13 @@
 .tickerEmpty button { padding: .2rem 0; color: #f0ce96; cursor: pointer; text-decoration: underline; text-underline-offset: .2em; }
 .quotes {
   display: flex;
-  overflow-x: auto;
-  overscroll-behavior-inline: contain;
-  scrollbar-width: none;
+  flex-wrap: wrap;
+  min-width: 0;
 }
 .quotes button {
   position: relative;
   display: flex;
-  flex: 1 0 auto;
+  flex: 1 1 auto;
   align-items: center;
   justify-content: center;
   gap: .4rem;
@@ -85,14 +84,7 @@
   white-space: nowrap;
   cursor: pointer;
 }
-.quotes button + button::before {
-  position: absolute;
-  inset-inline-start: 0;
-  width: 1px;
-  height: .8rem;
-  background: #a885514d;
-  content: "";
-}
+.quotes button { box-shadow: inset -1px 0 #a885514d, inset 0 -1px #a885514d; }
 .quotes button[aria-pressed='true']::after {
   position: absolute;
   inset: auto .55rem 1px;
@@ -220,7 +212,7 @@
 }
 .plot {
   position: relative;
-  min-height: clamp(12rem, 30vw, 25rem);
+  min-height: clamp(10rem, 18vw, 14rem);
   margin-inline: .8rem var(--axis-width);
   border-inline-end: 1px solid #b9986359;
 }
