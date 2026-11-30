@@ -203,6 +203,18 @@ const jobs = [
     revalidatePaths: ["/wow-forever"],
   },
   {
+    id: "wow-timing",
+    label: "WoW Forever buy/sell timing analysis (watched items)",
+    schedule: { kind: "daily", time: "04:30" },
+    command: [node, [
+      path.join("apps", "web", "node_modules", "tsx", "dist", "cli.mjs"),
+      "--tsconfig", "apps/web/tsconfig.json",
+      "apps/web/scripts/analyze-wow-timing.ts",
+    ]],
+    timeoutMs: 15 * 60_000,
+    revalidatePaths: ["/wow-forever"],
+  },
+  {
     id: "assistant-brain",
     label: "Voice assistant knowledge base",
     schedule: { kind: "daily", time: "10:52" },
