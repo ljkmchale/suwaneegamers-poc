@@ -4062,6 +4062,30 @@
           },
           "sourceKey": "souls-of-destiny:session-15",
           "sourceHash": "a5f2ef600c6952bb322c9bfc76e60fddd348ea36988f9990ea71085836035462",
+          "current": false
+        },
+        {
+          "id": "auto-souls-of-destiny-session-16",
+          "locationId": "adsuren",
+          "location": "Adsuren",
+          "x": 24.1,
+          "y": 28.6,
+          "session": "Session 16",
+          "title": "Check In Any Time You Like",
+          "summary": "After leaving Adsuren, the Souls of Destiny traveled southwest in a hired carriage through rain and hail, seeking the next stretch of their road and the three distant places Mayless Poysell had named from Lila’s crystal. They took shelter for the night at the Everest Inn, a roadside house whose common room held a scrappy innkeeper, a drunken dragonborn, a silk merchant, and a half-orc child who drew doors. Once the party settled, the halls proved magically haunted: doors shifted, corridors looped, and whispers rose from the walls until the group was thoroughly lost. The session ended when they opened a final door and saw the ground gone beneath them, the entire inn falling from the sky.",
+          "impact": {
+            "type": "warning",
+            "title": "Danger remains at Adsuren",
+            "description": "After leaving Adsuren, the Souls of Destiny traveled southwest in a hired carriage through rain and hail, seeking the next stretch of their road and the three distant places Mayless Poysell had named from Lila’s crystal."
+          },
+          "automatic": true,
+          "confidence": 0.88,
+          "route": {
+            "mode": "local",
+            "points": []
+          },
+          "sourceKey": "souls-of-destiny:session-16",
+          "sourceHash": "5c1dc9180a59d688cb80686cb24381ccded0e2b791229cc7f4304a541ea3dbab",
           "current": true
         }
       ],
@@ -4509,10 +4533,10 @@
   ],
   "sync": {
     "mode": "automatic",
-    "lastGeneratedAt": "2026-11-28T15:50:13.357Z",
+    "lastGeneratedAt": "2026-11-29T15:50:36.016Z",
     "sessionSource": "content/suwaneegamers.db#session_summaries",
     "mapSource": "https://mapeditor.suwaneegamers.net/api/world-data",
-    "generatedStops": 138,
+    "generatedStops": 139,
     "routedSegments": 14,
     "impactLocations": 37
   },
@@ -4852,6 +4876,14 @@
           "title": "Conflict reshaped Adsuren",
           "type": "battle",
           "description": "They arrived to a town in mourning and carried the body to Nature’s Oratory, where they met Berthold Yaseina of the old Luminary Concord and learned that Lix now held Mollywop’s tower while Alaric, her first apprentice, had arrived with a reanimated dragon under his control."
+        },
+        {
+          "campaignId": "souls-of-destiny",
+          "campaignName": "Souls of Destiny",
+          "session": "Session 16",
+          "title": "Danger remains at Adsuren",
+          "type": "warning",
+          "description": "After leaving Adsuren, the Souls of Destiny traveled southwest in a hired carriage through rain and hail, seeking the next stretch of their road and the three distant places Mayless Poysell had named from Lila’s crystal."
         }
       ],
       "crossCampaign": false
