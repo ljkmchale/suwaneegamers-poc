@@ -158,6 +158,8 @@ function CandlePriceHistory({ series, dates, days, averages }: {
   const { yPosition } = scale;
   const xPosition = (index: number) => (index + .5) * 100 / count;
   const closeChange = active ? (active.close / active.open - 1) * 100 : null;
+  // Today's candle is still forming: its last reading is the current price, not a close. Earlier days keep "close".
+  const closeName = (index: number) => index === count - 1 ? "now" : "close";
 
   return <>
     <div className={styles.chart}>
@@ -170,7 +172,7 @@ function CandlePriceHistory({ series, dates, days, averages }: {
           {pinnedIndex !== undefined && <button type="button" className={styles.unpin} onClick={() => setPinnedIndex(undefined)}>Unpin date</button>}
         </div>
         {active && <dl className={styles.ohlc}>{(["open", "high", "low", "close"] as const).map(field => <div key={field}>
-          <dt>{field}</dt><dd><Coins copper={active[field]} /></dd>
+          <dt>{field === "close" ? closeName(activeIndex) : field}</dt><dd><Coins copper={active[field]} /></dd>
         </div>)}</dl>}
       </div>
       <div className={styles.plot} role="group" aria-label="Daily buyout candles. Use arrow keys to inspect and Enter to pin a date."
@@ -188,7 +190,7 @@ function CandlePriceHistory({ series, dates, days, averages }: {
           return <button key={date} ref={node => { candleButtons.current[index] = node; }} type="button"
             className={styles.candle} style={{ left: `${index * 100 / count}%`, width: `${100 / count}%` }}
             data-direction={candle && candle.close < candle.open ? "down" : candle && candle.close > candle.open ? "up" : "flat"} data-active={index === activeIndex}
-            aria-label={candle ? `${date}, open ${candle.open}, high ${candle.high}, low ${candle.low}, close ${candle.close} copper per unit` : `${date}, no price recorded`}
+            aria-label={candle ? `${date}, open ${candle.open}, high ${candle.high}, low ${candle.low}, ${closeName(index)} ${candle.close} copper per unit` : `${date}, no price recorded`}
             aria-pressed={pinnedIndex === index}
             tabIndex={index === (focusedIndex ?? mostRecent) ? 0 : -1}
             onPointerEnter={event => { if (event.pointerType === "mouse") setHoveredIndex(index); }}
