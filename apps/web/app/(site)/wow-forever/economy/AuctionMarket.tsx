@@ -271,13 +271,12 @@ const catalogPageSize = 25;
 const marketTabs = [{ id: "chart", label: "Price chart", icon: ChartNoAxesCombined }, { id: "catalog", label: "Find items", icon: Search }] as const;
 type MarketTab = typeof marketTabs[number]["id"];
 
-export function AuctionMarket({ storageKey, watchlistEndpoint, market, sampleCandles, marketLabel, historyEndpoint, initialHistory }: {
+export function AuctionMarket({ storageKey, watchlistEndpoint, market, sampleCandles, historyEndpoint, initialHistory }: {
   storageKey: string;
   /** Server-side watchlist so the list follows the member across devices; local storage is the fallback. */
   watchlistEndpoint?: string;
   market: AuctionMarketData;
   sampleCandles?: Readonly<Record<string, readonly SampleCandle[]>>;
-  marketLabel?: string;
   historyEndpoint?: string;
   initialHistory?: { itemId: string; data: AuctionHistory };
 }) {
@@ -485,7 +484,6 @@ export function AuctionMarket({ storageKey, watchlistEndpoint, market, sampleCan
             </>}
           </div>}
         </section>
-        {marketLabel && <p className={styles.scanStatus}>{marketLabel}</p>}
       </div>
       <section className={styles.history} role="tabpanel" id="market-panel-chart" aria-labelledby="market-tab-chart" hidden={tab !== "chart"}>
         {!selected ? <p className={styles.empty}>No item prices were recorded in the last 30 days.</p> : <>

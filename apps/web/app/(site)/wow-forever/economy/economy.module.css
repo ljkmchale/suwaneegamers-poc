@@ -97,7 +97,6 @@
   background: #100b16a6;
 }
 .tabs { display: flex; gap: .35rem; }
-.scanStatus { margin: 0; padding: .5rem .15rem; color: #ccbca5; font-size: .83rem; }
 .tabs button {
   display: inline-flex;
   align-items: center;

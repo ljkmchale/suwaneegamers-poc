@@ -44,7 +44,6 @@ export async function EconomySection({ realm, faction, profileId }: { realm: str
     </header>
     <AuctionMarket key={playerId} storageKey={`wow-forever-economy-v1:${playerId}`} watchlistEndpoint="/api/wow-forever/watchlist"
       market={market} sampleCandles={market.source === "sample" ? sampleCandleSeries : undefined}
-      historyEndpoint={blizzard && latest ? "/api/wow-forever/auction-history" : undefined}
-      marketLabel={latest ? blizzard ? `North America · PvP · ${blizzard.faction}` : `${latest.realm} · ${latest.faction}` : undefined} />
+      historyEndpoint={blizzard && latest ? "/api/wow-forever/auction-history" : undefined} />
   </section>;
 }
