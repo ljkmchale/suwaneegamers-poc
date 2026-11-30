@@ -82,7 +82,7 @@
 /* More watched items than fit: loop them across the ticker like a marquee. */
 .quotes[data-scrolling='true'] .quotesTrack { width: max-content; animation: tickerScroll var(--ticker-duration, 30s) linear infinite; }
 .quotes[data-scrolling='true'] .quotesCopy, .quotes[data-scrolling='true'] button { flex: 0 0 auto; }
-@keyframes tickerScroll { to { transform: translateX(-50%); } }
+@keyframes tickerScroll { to { transform: translateX(var(--ticker-shift, -50%)); } }
 .quoteName { color: #e9d5b6; font-weight: 600; }
 .quotePrice { display: flex; align-items: baseline; gap: .35rem; }
 

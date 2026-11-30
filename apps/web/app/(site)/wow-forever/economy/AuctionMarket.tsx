@@ -329,7 +329,8 @@ export function AuctionMarket({ storageKey, watchlistEndpoint, market, sampleCan
   const tableScroll = useRef<HTMLDivElement>(null);
   const quotesView = useRef<HTMLDivElement>(null);
   const quotesCopy = useRef<HTMLDivElement>(null);
-  const [tickerScrolls, setTickerScrolls] = useState(false);
+  // How many repeats of the watched list the marquee track holds (at least two, more for short lists).
+  const [tickerCopies, setTickerCopies] = useState(2);
 
   useEffect(() => {
     const syncedKey = `${storageKey}:synced`;
@@ -451,13 +452,17 @@ export function AuctionMarket({ storageKey, watchlistEndpoint, market, sampleCan
   const visibleItems = items.slice(firstRow, firstRow + catalogPageSize);
   // A new page (or a new search/sort) should start at the top of the scrolling list.
   useEffect(() => { tableScroll.current?.scrollTo?.({ top: 0 }); }, [visiblePage, search, category, sort, watchOnly]);
-  // Scroll the ticker only when the watched items don't fit; a short list stays still.
+  // The ticker always scrolls. Repeat the list enough times that the track is at least one view-width
+  // longer than the distance it travels, so a short list still loops seamlessly with no gap.
   const watchedCount = tickerItems.length;
   useEffect(() => {
     const view = quotesView.current;
     const copy = quotesCopy.current;
     if (!view || !copy || typeof ResizeObserver === "undefined") return;
-    const measure = new ResizeObserver(() => setTickerScrolls(copy.scrollWidth > view.clientWidth + 1));
+    const measure = new ResizeObserver(() => {
+      const width = copy.scrollWidth;
+      setTickerCopies(width > 0 ? Math.min(40, Math.max(2, Math.ceil(view.clientWidth / width) + 1)) : 2);
+    });
     measure.observe(view);
     measure.observe(copy);
     return () => measure.disconnect();
@@ -466,7 +471,8 @@ export function AuctionMarket({ storageKey, watchlistEndpoint, market, sampleCan
   const tickerQuotes = (duplicate: boolean) => tickerItems.map(item => <button key={item.id} type="button" tabIndex={duplicate ? -1 : undefined}
     aria-pressed={duplicate ? undefined : selected?.id === item.id} data-selected={selected?.id === item.id} onClick={() => showHistory(item)}>
     <span className={styles.quoteName}>{item.name}</span>
-    <span className={styles.quotePrice}><Buyout item={item} days={market.days} lowest /><Change item={item} /></span>
+    {/* The percentage is the change in the median, so show the median beside it (the panel and chart use it too). */}
+    <span className={styles.quotePrice}><Buyout item={item} days={market.days} /><Change item={item} /></span>
   </button>);
   return <div className={`${styles.shell} ${styles.market}`}>
     <div className={styles.workspace}>
@@ -484,11 +490,11 @@ export function AuctionMarket({ storageKey, watchlistEndpoint, market, sampleCan
             }}><Icon size={18} aria-hidden="true" />{label}</button>)}
         </div>
         <section className={styles.ticker} aria-label="Your auction price ticker">
-          {tickerItems.length > 0 ? <div ref={quotesView} className={styles.quotes} data-scrolling={tickerScrolls}>
-            <div className={styles.quotesTrack} style={{ "--ticker-duration": `${Math.max(24, tickerItems.length * 6)}s` } as CSSProperties}>
+          {tickerItems.length > 0 ? <div ref={quotesView} className={styles.quotes} data-scrolling="true">
+            <div className={styles.quotesTrack} style={{ "--ticker-duration": `${Math.max(24, tickerItems.length * 6)}s`, "--ticker-shift": `${-100 / tickerCopies}%` } as CSSProperties}>
               <div ref={quotesCopy} className={styles.quotesCopy}>{tickerQuotes(false)}</div>
-              {/* A second copy makes the loop seamless; assistive tech and keyboard users only get the first. */}
-              {tickerScrolls && <div className={styles.quotesCopy} aria-hidden="true">{tickerQuotes(true)}</div>}
+              {/* Extra copies make the loop seamless; assistive tech and keyboard users only get the first. */}
+              {Array.from({ length: tickerCopies - 1 }, (_, index) => <div key={index} className={styles.quotesCopy} aria-hidden="true">{tickerQuotes(true)}</div>)}
             </div>
           </div> : <div className={styles.tickerEmpty}>
             {!storageReady ? <span>Loading your ticker…</span> : <>
