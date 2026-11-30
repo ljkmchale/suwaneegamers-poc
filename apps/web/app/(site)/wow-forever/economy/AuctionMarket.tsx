@@ -18,8 +18,9 @@ function Coins({ copper }: { copper: number }) {
   </span>;
 }
 
-function Change({ item }: { item: AuctionItem }) {
-  const change = dailyChange(item);
+function Change({ item, prices }: { item: AuctionItem; prices?: readonly (number | null)[] }) {
+  // The selected item can pass its archive-backed daily closes, which cover days our own snapshots do not.
+  const change = dailyChange(prices ? { ...item, prices } : item);
   if (change === null) return <span aria-label="Daily change unavailable">—</span>;
   return <span className={styles.change} data-direction={change >= 0 ? "up" : "down"}>
     {change > 0 && "+"}{change.toFixed(1)}%
@@ -433,7 +434,7 @@ export function AuctionMarket({ storageKey, market, sampleCandles, marketLabel, 
         <dl className={styles.metrics} data-live={!isSample}>
           {!isSample && <div><dt>Lowest buyout / unit</dt><dd><Buyout item={selected} days={market.days} lowest showDate /></dd></div>}
           <div><dt>{priceLabel}</dt><dd><Buyout item={selected} days={market.days} /> {isSample && <small>per unit</small>}</dd></div>
-          <div><dt>{isSample ? "24-hour change" : "Change since yesterday"}</dt><dd><Change item={selected} /></dd></div>
+          <div><dt>{isSample ? "24-hour change" : "Change since yesterday"}</dt><dd><Change item={selected} prices={dailyPrices} /></dd></div>
           <div><dt>7-day average</dt><dd>{average === undefined ? "—" : <Coins copper={average} />}</dd></div>
           <div><dt>{isSample ? "Units listed" : "Units in latest observation"}</dt><dd>{current ? selected.units.toLocaleString("en-US") : "—"}</dd></div>
         </dl>
