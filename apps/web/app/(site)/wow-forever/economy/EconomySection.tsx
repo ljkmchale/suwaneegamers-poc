@@ -32,10 +32,10 @@ export async function EconomySection({ realm, faction, profileId }: { realm: str
   return <section id="economy" className={`${warcraftStyles.section} ${styles.embedded}`} aria-labelledby="economy-heading">
     <header className={styles.embeddedHeader}>
       <h2 id="economy-heading">Auction House Economy</h2>
-      {latest ? <p className={styles.scanFreshness}>
-        {blizzard ? "Blizzard API snapshot" : `Last scanned${latest.scannedBy ? ` by ${latest.scannedBy},` : ""}`}{" "}
+      {!latest ? <span className={styles.preview}>Sample market data</span> : !blizzard && <p className={styles.scanFreshness}>
+        {`Last scanned${latest.scannedBy ? ` by ${latest.scannedBy},` : ""}`}{" "}
         <time dateTime={new Date(latest.scannedAt * 1000).toISOString()}>{age}</time>
-      </p> : <span className={styles.preview}>Sample market data</span>}
+      </p>}
     </header>
     <AuctionMarket key={playerId} storageKey={`wow-forever-economy-v1:${playerId}`}
       market={market} sampleCandles={market.source === "sample" ? sampleCandleSeries : undefined}

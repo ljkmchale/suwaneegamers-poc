@@ -394,22 +394,6 @@ export function AuctionMarket({ storageKey, market, sampleCandles, marketLabel, 
     <span className={styles.quotePrice}><Buyout item={item} days={market.days} lowest /><Change item={item} /></span>
   </button>);
   return <div className={`${styles.shell} ${styles.market}`}>
-    <section className={styles.ticker} aria-label="Your auction price ticker">
-      <div className={styles.tickerHeader}><ChartNoAxesCombined size={15} aria-hidden="true" /><h2>Your ticker</h2></div>
-      {tickerItems.length > 0 ? <div ref={quotesView} className={styles.quotes} data-scrolling={tickerScrolls}>
-        <div className={styles.quotesTrack} style={{ "--ticker-duration": `${Math.max(24, tickerItems.length * 6)}s` } as CSSProperties}>
-          <div ref={quotesCopy} className={styles.quotesCopy}>{tickerQuotes(false)}</div>
-          {/* A second copy makes the loop seamless; assistive tech and keyboard users only get the first. */}
-          {tickerScrolls && <div className={styles.quotesCopy} aria-hidden="true">{tickerQuotes(true)}</div>}
-        </div>
-      </div> : <div className={styles.tickerEmpty}>
-        {!storageReady ? <span>Loading your ticker…</span> : <>
-          <span>{saved.length > 0 ? "No prices available for your watched items." : "Watch items to see their prices here."}</span>
-          <button type="button" onClick={showCatalog}>Find items</button>
-        </>}
-      </div>}
-    </section>
-
     <div className={styles.workspace}>
       <div className={styles.workspaceHeader}>
         <div className={styles.tabs} role="tablist" aria-label="Auction market">
@@ -424,6 +408,20 @@ export function AuctionMarket({ storageKey, market, sampleCandles, marketLabel, 
               tabButtons.current[next.id]?.focus();
             }}><Icon size={18} aria-hidden="true" />{label}</button>)}
         </div>
+        <section className={styles.ticker} aria-label="Your auction price ticker">
+          {tickerItems.length > 0 ? <div ref={quotesView} className={styles.quotes} data-scrolling={tickerScrolls}>
+            <div className={styles.quotesTrack} style={{ "--ticker-duration": `${Math.max(24, tickerItems.length * 6)}s` } as CSSProperties}>
+              <div ref={quotesCopy} className={styles.quotesCopy}>{tickerQuotes(false)}</div>
+              {/* A second copy makes the loop seamless; assistive tech and keyboard users only get the first. */}
+              {tickerScrolls && <div className={styles.quotesCopy} aria-hidden="true">{tickerQuotes(true)}</div>}
+            </div>
+          </div> : <div className={styles.tickerEmpty}>
+            {!storageReady ? <span>Loading your ticker…</span> : <>
+              <span>{saved.length > 0 ? "No prices available for your watched items." : "Watch items to see their prices here."}</span>
+              <button type="button" onClick={showCatalog}>Find items</button>
+            </>}
+          </div>}
+        </section>
         {marketLabel && <p className={styles.scanStatus}>{marketLabel}</p>}
       </div>
       <section className={styles.history} role="tabpanel" id="market-panel-chart" aria-labelledby="market-tab-chart" hidden={tab !== "chart"}>

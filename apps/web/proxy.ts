@@ -24,6 +24,9 @@ const PUBLIC_PATHS = [
   "/api/analytics/events", // visit beacon; it also fires on the sign-in page
   "/api/myra/health/summary", // sanitized capability status used by Myra herself
   "/api/version", // non-sensitive identity of the production bundle actually serving
+  // Local-development verification sign-in. NODE_ENV is fixed at build time, so a production
+  // bundle never lists it, and the route itself also 404s anywhere but local development.
+  ...(process.env.NODE_ENV === "development" ? ["/api/dev-verify"] : []),
 ];
 
 // Server-to-server callers that carry their own bearer secret and have no
