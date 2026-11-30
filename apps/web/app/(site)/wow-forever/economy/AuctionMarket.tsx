@@ -1,6 +1,7 @@
 "use client";
 
 import { ChartNoAxesCombined, Search, Star } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import type { AuctionCandle, AuctionHistory, PriceTiming } from "@/lib/foreverAuctionHistory";
 import { auctionDateLabel, averagePrice, dailyChange, latestQuote, movingAverage, type AuctionItem, type AuctionMarketData } from "./auctionMarketData";
@@ -17,6 +18,10 @@ function Coins({ copper }: { copper: number }) {
     <span>{remainder}<abbr title="copper">c</abbr></span>
   </span>;
 }
+
+// How often an open page re-reads the market. Prices change about hourly, and the server caches the
+// 24-hour comparison for 15 minutes, so checking more often than this would only repeat the same numbers.
+const REFRESH_MS = 10 * 60_000;
 
 const hourLabel = (hour: number) => `${hour % 12 || 12}${hour < 12 ? "am" : "pm"}`;
 const windowLabel = (start: number) => `${hourLabel(start)}–${hourLabel((start + 3) % 24)}`;
@@ -280,6 +285,24 @@ export function AuctionMarket({ storageKey, watchlistEndpoint, market, sampleCan
   const [storageReady, setStorageReady] = useState(false);
   const [storageAvailable, setStorageAvailable] = useState(true);
   const [synced, setSynced] = useState(false);
+  const router = useRouter();
+  const isLive = market.source !== "sample";
+
+  // Keep an open tab current: re-render the server data on a timer while the tab is visible, and
+  // catch up right away when it becomes visible again after being hidden for a while.
+  useEffect(() => {
+    if (!isLive) return;
+    let last = Date.now();
+    const refresh = () => {
+      if (document.visibilityState !== "visible") return;
+      last = Date.now();
+      router.refresh();
+    };
+    const timer = window.setInterval(refresh, REFRESH_MS);
+    const onVisible = () => { if (document.visibilityState === "visible" && Date.now() - last >= REFRESH_MS) refresh(); };
+    document.addEventListener("visibilitychange", onVisible);
+    return () => { window.clearInterval(timer); document.removeEventListener("visibilitychange", onVisible); };
+  }, [isLive, router]);
   const [watchOnly, setWatchOnly] = useState(false);
   const [selectedId, setSelectedId] = useState<string>();
   const [query, setQuery] = useState("");

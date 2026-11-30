@@ -23,6 +23,7 @@ vi.mock("@/lib/wowForever", () => ({
   warcraftGroups: () => [],
 }));
 vi.mock("next/navigation", () => ({
+  useRouter: () => ({ refresh: vi.fn() }),
   notFound: vi.fn(),
   redirect: (destination: string) => { throw new Error(destination); },
 }));
