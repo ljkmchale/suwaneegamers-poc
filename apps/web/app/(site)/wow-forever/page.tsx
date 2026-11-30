@@ -227,7 +227,7 @@ export default async function WarcraftPage({ searchParams }: { searchParams: Pro
         : group.id === "group-a" ? <RosterTurns>{roster}</RosterTurns> : roster}
     </section>
 
-    {(canAddAlt || unassigned.length > 0) && <section id="alts" className={`${styles.section} ${styles.editor}`} aria-labelledby="alts-heading">
+    {(canAddAlt || unassigned.length > 0) && <section id="alts" className={`${styles.section} ${styles.editor} ${styles.altsSection}`} aria-labelledby="alts-heading">
       <h2 id="alts-heading">Alts</h2>
       {canAddAlt && <details id="add-character">
         <summary>Add an alt</summary>

@@ -815,7 +815,7 @@ summary.activitySubhead:hover { color: #ffe7ba; }
   cursor: pointer;
 }
 
-.rosterAltsControl { position: relative; }
+.rosterAltsControl { position: static; }
 .rosterAltsButton:hover, .rosterAltsButton[aria-expanded="true"] { background: #392942; }
 .rosterAltsButton[aria-expanded="true"] { position: relative; z-index: 7; }
 .rosterAltsButton:focus-visible { outline: 2px solid #e9cc96; outline-offset: 2px; }
@@ -1078,3 +1078,6 @@ summary.activitySubhead:hover { color: #ffe7ba; }
   opacity: 0;
   pointer-events: none;
 }
+
+/* The Alts section matches the roster's width so its left edge lines up. */
+.section.altsSection { max-width: 1560px; }

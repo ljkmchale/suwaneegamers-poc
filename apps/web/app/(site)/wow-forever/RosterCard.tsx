@@ -15,18 +15,22 @@ export function RosterCard({ name, count, children, alternates }: { name: string
     const trigger = button.current;
     const panel = layer.current;
     const positionLayer = () => {
-      const anchor = trigger.getBoundingClientRect();
-      const cardLeft = (trigger.closest("article") ?? trigger).getBoundingClientRect().left;
+      const card = (trigger.closest("article") ?? trigger).getBoundingClientRect();
+      const heading = (trigger.parentElement?.parentElement ?? trigger).getBoundingClientRect();
+      const cardLeft = card.left;
       const viewportWidth = document.documentElement.clientWidth;
       const margin = 12;
       const preferredWidth = 260 + Math.min(Math.max(count - 1, 0), 2) * 230;
-      const width = Math.min(preferredWidth, viewportWidth - margin * 2);
+      // Keep the left edge on the card; shrink to the room available, and only slide left if even a narrow panel won't fit.
+      const minWidth = Math.min(260, viewportWidth - margin * 2);
+      const width = Math.max(minWidth, Math.min(preferredWidth, viewportWidth - margin - cardLeft));
       // Open under the heading, lined up with the card's left edge like the rest of the roster.
       const left = Math.max(margin, Math.min(cardLeft, viewportWidth - width - margin));
 
       panel.style.width = `${width}px`;
-      panel.style.left = `${left - anchor.left}px`;
-      panel.style.top = "calc(100% + 8px)";
+      // The layer is positioned against the card (the control is static), so measure from the card.
+      panel.style.left = `${left - card.left}px`;
+      panel.style.top = `${heading.bottom - card.top + 8}px`;
     };
     positionLayer();
     window.addEventListener("resize", positionLayer);
