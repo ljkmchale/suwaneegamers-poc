@@ -30,3 +30,29 @@ describe("dailyChange", () => {
     expect(dailyChange(item)).toBeCloseTo(10);
   });
 });
+
+import { priceTiming } from "@/lib/foreverAuctionHistory";
+
+describe("priceTiming", () => {
+  // Hourly prices for two weeks: cheap at 15:00-17:00 Eastern, dear at 21:00-23:00 Eastern.
+  const start = Date.UTC(2026, 10, 1, 5);
+  const times = Array.from({ length: 24 * 14 }, (_, i) => start + i * 3_600_000);
+  const hourET = (t: number) => Number(new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour: "numeric", hourCycle: "h23" }).format(t));
+  const prices = times.map(t => hourET(t) >= 15 && hourET(t) <= 17 ? 80 : hourET(t) >= 21 && hourET(t) <= 23 ? 120 : 100);
+
+  it("finds the cheap and dear windows", () => {
+    const timing = priceTiming(times, prices);
+    expect(timing?.buyHour).toBe(15);
+    expect(timing?.sellHour).toBe(21);
+    expect(timing?.buyHourPct).toBeLessThan(-10);
+    expect(timing?.weak).toBe(false);
+  });
+
+  it("flags a flat price as having no clear pattern", () => {
+    expect(priceTiming(times, times.map(() => 100))?.weak).toBe(true);
+  });
+
+  it("needs enough history", () => {
+    expect(priceTiming(times.slice(0, 30), prices.slice(0, 30))).toBeUndefined();
+  });
+});

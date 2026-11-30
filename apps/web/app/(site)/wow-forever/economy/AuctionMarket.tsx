@@ -2,7 +2,7 @@
 
 import { ChartNoAxesCombined, Search, Star } from "lucide-react";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import type { AuctionCandle, AuctionHistory } from "@/lib/foreverAuctionHistory";
+import type { AuctionCandle, AuctionHistory, PriceTiming } from "@/lib/foreverAuctionHistory";
 import { auctionDateLabel, averagePrice, dailyChange, latestQuote, movingAverage, type AuctionItem, type AuctionMarketData } from "./auctionMarketData";
 import type { SampleCandle } from "./sampleMarket";
 import styles from "./economy.module.css";
@@ -16,6 +16,21 @@ function Coins({ copper }: { copper: number }) {
     {(gold > 0 || silver > 0) && <span>{silver}<abbr title="silver">s</abbr></span>}
     <span>{remainder}<abbr title="copper">c</abbr></span>
   </span>;
+}
+
+const hourLabel = (hour: number) => `${hour % 12 || 12}${hour < 12 ? "am" : "pm"}`;
+const windowLabel = (start: number) => `${hourLabel(start)}–${hourLabel((start + 3) % 24)}`;
+const signed = (pct: number) => `${pct > 0 ? "+" : ""}${Math.round(pct)}%`;
+
+function Timing({ timing }: { timing: PriceTiming }) {
+  if (timing.weak) return <div className={styles.timing} aria-label="Buy and sell timing"><span className={styles.timingNote}>No clear best time — this item's price stays fairly steady through the week.</span></div>;
+  const buy = `Usually cheapest on ${timing.buyDay}s (${signed(timing.buyDayPct)}) and around ${windowLabel(timing.buyHour)} ET (${signed(timing.buyHourPct)}).`;
+  const sell = `Usually dearest on ${timing.sellDay}s (${signed(timing.sellDayPct)}) and around ${windowLabel(timing.sellHour)} ET (${signed(timing.sellHourPct)}).`;
+  return <div className={styles.timing} aria-label="Buy and sell timing">
+    <p title={buy}><strong data-side="buy">Buy</strong> {timing.buyDay.slice(0, 3)} · {windowLabel(timing.buyHour)}</p>
+    <p title={sell}><strong data-side="sell">Sell</strong> {timing.sellDay.slice(0, 3)} · {windowLabel(timing.sellHour)}</p>
+    <small>Eastern time · from the last 30 days of prices vs this item's own average</small>
+  </div>;
 }
 
 function Change({ item, prices }: { item: AuctionItem; prices?: readonly (number | null)[] }) {
@@ -453,6 +468,7 @@ export function AuctionMarket({ storageKey, watchlistEndpoint, market, sampleCan
         {!selected ? <p className={styles.empty}>No item prices were recorded in the last 30 days.</p> : <>
         <div className={styles.panelHeader}>
           <div><p className={styles.kicker}>{selected.category}</p><h2>{selected.name}</h2></div>
+          {history?.timing && <Timing timing={history.timing} />}
           {watchButton(selected, true)}
         </div>
         <dl className={styles.metrics} data-live={!isSample}>

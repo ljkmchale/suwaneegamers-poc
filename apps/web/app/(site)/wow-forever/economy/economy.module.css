@@ -307,3 +307,13 @@
   .tableScroll :is(th, td) { padding-inline: .35rem; }
   .tableScroll th { white-space: normal; }
 }
+
+/* Buy/sell timing sits in the empty space of the item header, between the name and the Watch button. */
+.timing { display: grid; gap: .15rem; margin-left: auto; padding: .45rem .8rem; border: 1px solid #b38f5844; border-radius: 6px; background: #120e1b99; }
+.timing p { margin: 0; font-size: .9rem; color: #f1e3c2; white-space: nowrap; }
+.timing strong { display: inline-block; min-width: 2.6rem; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; }
+.timing strong[data-side="buy"] { color: #8fd6a0; }
+.timing strong[data-side="sell"] { color: #f0b86e; }
+.timing small, .timingNote { font-size: .72rem; color: #c8bda8; line-height: 1.4; }
+.timingNote { max-width: 26rem; }
+@media (max-width: 700px) { .timing { margin-left: 0; width: 100%; order: 3; } .timing p { white-space: normal; } }
