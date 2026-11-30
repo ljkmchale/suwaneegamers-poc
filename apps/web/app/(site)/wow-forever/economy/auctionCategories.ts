@@ -12,6 +12,38 @@ const categoriesByItemId: Record<number, string> = {
   2452: "Herbs", // Swiftthistle
 };
 
-export function auctionCategory(itemId: number) {
-  return categoriesByItemId[itemId] ?? "Other";
+export type ItemClass = { cls: string; sub: string };
+
+const tradeGoods: Record<string, string> = {
+  Leather: "Leather & hides",
+  Cloth: "Cloth",
+  "Metal & Stone": "Ore & bars",
+  Herb: "Herbs",
+  Cooking: "Meat & cooking",
+  Enchanting: "Enchanting materials",
+  Elemental: "Elemental",
+  Parts: "Parts",
+  Other: "Trade goods",
+};
+
+/** A category from the game's own item class and subclass (as the public auction archive reports them). */
+export function categoryFromClass({ cls, sub }: ItemClass): string | undefined {
+  switch (cls) {
+    case "Trade Goods": return tradeGoods[sub] ?? "Trade goods";
+    case "Consumable":
+      if (sub === "Food & Drink") return "Food & drink";
+      if (sub === "Potions" || sub === "Elixirs" || sub === "Flasks") return "Potions & elixirs";
+      return "Consumables";
+    case "Armor": return "Armor";
+    case "Weapon": return "Weapons";
+    case "Recipe": return "Recipes";
+    case "Container": return "Bags";
+    case "Projectile": case "Quiver": return "Ammo";
+    default: return undefined;
+  }
+}
+
+/** The hand-picked list wins; otherwise the item's class decides; anything else is "Other". */
+export function auctionCategory(itemId: number, itemClass?: ItemClass) {
+  return categoriesByItemId[itemId] ?? (itemClass && categoryFromClass(itemClass)) ?? "Other";
 }

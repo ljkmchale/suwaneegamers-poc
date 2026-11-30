@@ -1,5 +1,5 @@
 import type { PriceHistory } from "@/lib/auctionScanStore";
-import { auctionCategory } from "./auctionCategories";
+import { auctionCategory, type ItemClass } from "./auctionCategories";
 
 export type AuctionItem = {
   id: string;
@@ -34,14 +34,14 @@ export function auctionScope(realm: string, faction: string): AuctionScope | und
   return { realm: realmName, faction: factionName === "alliance" ? "Alliance" : "Horde" };
 }
 
-export function scanMarket(history: PriceHistory): AuctionMarketData {
+export function scanMarket(history: PriceHistory, classes?: ReadonlyMap<number, ItemClass>): AuctionMarketData {
   return {
     source: "scan",
     days: history.days,
     items: history.items.map(item => ({
       id: String(item.itemId),
       name: item.name,
-      category: auctionCategory(item.itemId),
+      category: auctionCategory(item.itemId, classes?.get(item.itemId)),
       units: item.quantity,
       lowestBuyout: item.low,
       observedAt: item.observedAt,

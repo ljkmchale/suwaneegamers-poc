@@ -1,5 +1,5 @@
 import { auctionPriceHistory, latestAuctionScan } from "@/lib/auctionScanStore";
-import { fetchForeverDayChanges } from "@/lib/foreverDayChange";
+import { fetchForeverBulk } from "@/lib/foreverDayChange";
 import { blizzardAuctionSource, blizzardForeverMarket, refreshBlizzardAuctions } from "@/lib/blizzardAuctionMarket";
 import warcraftStyles from "../warcraft.module.css";
 import { AuctionMarket } from "./AuctionMarket";
@@ -14,10 +14,11 @@ async function loadMarket(realm: string, faction: string) {
   const source = blizzard ? blizzardAuctionSource : undefined;
   const latest = scope && latestAuctionScan(scope.realm, scope.faction, source);
   const now = Date.now();
-  const scanned = latest && scope ? scanMarket(auctionPriceHistory(scope.realm, scope.faction, 30, now, source)) : undefined;
-  const changes = scanned && blizzard ? await fetchForeverDayChanges(blizzard.house, (latest?.scannedAt ?? 0) * 1000) : undefined;
+  // One bulk archive read supplies each item's class (for its category) and its lowest-price change.
+  const bulk = latest && blizzard ? await fetchForeverBulk(blizzard.house, latest.scannedAt * 1000) : undefined;
+  const scanned = latest && scope ? scanMarket(auctionPriceHistory(scope.realm, scope.faction, 30, now, source), bulk?.classes) : undefined;
   const market = scanned
-    ? changes ? { ...scanned, items: scanned.items.map(item => ({ ...item, lowChange24: changes.get(Number(item.id)) })) } : scanned
+    ? bulk ? { ...scanned, items: scanned.items.map(item => ({ ...item, lowChange24: bulk.changes.get(Number(item.id)) })) } : scanned
     : sampleMarket;
   const age = latest ? scanAge(latest.scannedAt, now) : undefined;
   return { latest, market, age, blizzard };
