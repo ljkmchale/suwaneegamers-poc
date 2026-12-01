@@ -248,17 +248,27 @@
         ],
         "shadowfang-keep": [
           "character:cerenia shadethorn",
-          "character:theron bahndoso"
+          "character:theron bahndoso",
+          "character:eve everlast"
         ],
         "blackfathom-deeps": [
-          "character:cerenia shadethorn"
+          "character:cerenia shadethorn",
+          "character:eve everlast"
         ],
         "the-stockade": [
           "character:cerenia shadethorn",
-          "character:xikar lionmaine"
+          "character:xikar lionmaine",
+          "character:eve everlast"
         ],
         "excavation-site-wetlands": [
-          "character:xikar lionmaine"
+          "character:xikar lionmaine",
+          "character:eve everlast"
+        ],
+        "city-of-dalaran": [
+          "character:eve everlast"
+        ],
+        "razorfen-kraul": [
+          "character:eve everlast"
         ]
       }
     },
@@ -404,8 +414,27 @@
       "nights": [],
       "partyName": "Azeroth Explorers",
       "dungeonCompletions": {
-        "hall-of-thanes": [],
-        "excavation-site-wetlands": []
+        "hall-of-thanes": [
+          "character:rochelle rivengale"
+        ],
+        "excavation-site-wetlands": [
+          "character:rochelle rivengale"
+        ],
+        "blackfathom-deeps": [
+          "character:rochelle rivengale"
+        ],
+        "shadowfang-keep": [
+          "character:rochelle rivengale"
+        ],
+        "the-stockade": [
+          "character:rochelle rivengale"
+        ],
+        "wailing-caverns": [
+          "character:rochelle rivengale"
+        ],
+        "deadmines": [
+          "character:rochelle rivengale"
+        ]
       }
     }
   ],
