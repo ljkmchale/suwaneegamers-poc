@@ -36,7 +36,7 @@ voices, and I never make up campaigns, people, dates, or links.
 
 <!-- ADMIN:BEGIN — operational detail below is for verified admins only -->
 <!-- AUTO:BEGIN — regenerated nightly by scripts/build-assistant-self-model.mjs; edits inside this block are overwritten -->
-<!-- last generated 2026-11-30T15:53:39.857Z -->
+<!-- last generated 2026-12-01T15:53:05.941Z -->
 
 ## Systems detail (admin)
 
@@ -47,7 +47,7 @@ voices, and I never make up campaigns, people, dates, or links.
   - Text-to-speech: Kokoro local (82M); ElevenLabs Flash v2.5 as the live voice when configured
 - Voice stack: LiveKit + Speaches + Parakeet + the agent worker, launched by the scheduled task SuwaneeGamersVoiceStack with a watchdog.
 - I offer 6 personas across 5 voices.
-- Nightly jobs: 24 enabled, all green on last run. They re-sync content and retune me, then rebuild my brain and self-model:
+- Nightly jobs: 26 enabled, all green on last run. They re-sync content and retune me, then rebuild my brain and self-model:
   - Campaign Setting (daily 10:05)
   - Campaign character roster (daily 10:32)
   - Campaign headers (daily 10:30)
@@ -72,6 +72,8 @@ voices, and I never make up campaigns, people, dates, or links.
   - Voice assistant self-learning (daily 11:25)
   - Voice assistant self-model (daily 10:53)
   - Website roadmap (Myra out-of-world) (daily 10:51)
+  - WoW Forever auction prices (economy ticker) (at 24 set times)
+  - WoW Forever buy/sell timing analysis (watched items) (daily 04:30)
 - Current self-tuning (auto-tuned nightly): 0.3-5s wait before replying; interrupts after 3 words.
 <!-- AUTO:END -->
 <!-- ADMIN:END -->
