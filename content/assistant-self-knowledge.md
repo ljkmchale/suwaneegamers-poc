@@ -36,7 +36,7 @@ voices, and I never make up campaigns, people, dates, or links.
 
 <!-- ADMIN:BEGIN — operational detail below is for verified admins only -->
 <!-- AUTO:BEGIN — regenerated nightly by scripts/build-assistant-self-model.mjs; edits inside this block are overwritten -->
-<!-- last generated 2026-12-01T15:53:05.941Z -->
+<!-- last generated 2026-12-02T15:53:16.752Z -->
 
 ## Systems detail (admin)
 
