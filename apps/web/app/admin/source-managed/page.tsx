@@ -459,6 +459,9 @@ export default async function SourceManagedPage({ searchParams }: SourceManagedP
                     <span><span className="text-[#9080a0]">Last success:</span> {formatDateTime(job.lastSuccessAt)}</span>
                     {job.lastDurationMs && <span className="text-[#9080a0]">{formatDuration(job.lastDurationMs)}</span>}
                   </div>
+                  {job.id === "wow-quest-catalog" && job.lastMessage && (
+                    <p className="mt-2 text-xs text-[#a89880]">{job.lastMessage}</p>
+                  )}
                 </div>
               );
             })}

@@ -1,10 +1,11 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { DungeonProgress } from "@/app/(site)/wow-forever/DungeonProgress";
 import { warcraftDungeons } from "@/lib/warcraftDungeons";
 
 vi.mock("@/app/(site)/wow-forever/actions", () => ({ updateWarcraftDungeon: vi.fn() }));
 vi.mock("next/image", () => ({ default: ({ fill, unoptimized, ...props }: any) => <img {...props} /> }));
+afterEach(() => vi.unstubAllGlobals());
 
 describe("Dungeon clears", () => {
   it("offers an interior map in every cover with a separate entrance zone control", () => {
@@ -94,5 +95,36 @@ describe("Dungeon clears", () => {
     expect(values.get("player")).toBe("Xypher");
     expect(values.get("character")).toBe("Xypher Wingbrow");
     expect(values.get("completed")).toBe("false");
+  });
+
+  it("shows dungeon quest readiness for the selected main or alternate", async () => {
+    const fetchLog = vi.fn()
+      .mockResolvedValueOnce(Response.json({ faction: "Alliance", active: [92458], completed: [], earlierSteps: {} }))
+      .mockResolvedValueOnce(Response.json({
+        faction: "Alliance", active: [], completed: [], earlierSteps: { 92458: { id: 999, name: "Start of the chain" } },
+      }));
+    vi.stubGlobal("fetch", fetchLog);
+    render(<DungeonProgress
+      players={[{ name: "Larry", characters: [
+        { groupId: "group-a", player: "Larry", character: "Xikar Lionmaine", completed: [], canEdit: false },
+      ] }]}
+      additionalQuestCharacters={[{ groupId: "group-b", player: "Xypher", character: "Xypher Wingbrow" }]}
+    />);
+    const dungeon = within(screen.getByRole("article", { name: "City of Dalaran" }));
+    fireEvent.click(dungeon.getByText("Dungeon quests"));
+    const picker = screen.getByLabelText("Check dungeon quests for");
+    fireEvent.change(picker, { target: { value: JSON.stringify(["group-a", "Larry", "Xikar Lionmaine"]) } });
+    expect(await dungeon.findByText("In quest log")).toBeVisible();
+    const [allianceQuest, hordeQuest] = dungeon.getAllByRole("link", { name: "Heart of Disruption" });
+    expect(within(hordeQuest.closest("li")!).getByText("Other faction")).toBeVisible();
+
+    fireEvent.change(picker, { target: { value: JSON.stringify(["group-b", "Xypher", "Xypher Wingbrow"]) } });
+    expect(dungeon.queryByText("In quest log")).toBeNull();
+    expect(await within(allianceQuest.closest("li")!).findByText("Not in quest log")).toBeVisible();
+    expect(dungeon.getByRole("link", { name: "Start of the chain" })).toHaveAttribute("href", "https://foreverchanges.pro/quest/999");
+    expect(fetchLog.mock.calls.map(([url]) => url)).toEqual([
+      "/api/wow-forever/quest-progress?group=group-a&player=Larry&view=dungeons",
+      "/api/wow-forever/quest-progress?group=group-b&player=Xypher&view=dungeons",
+    ]);
   });
 });

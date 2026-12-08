@@ -4,8 +4,8 @@ campaign: "Might of Dragons"
 visibility: players
 tags: [quick-reference, synthesis, auto-curated]
 source_title: "MoD - Campaign Player Notes"
-source_hash: "d68917b0235b73c158850b3aa6fabdd0314102cabe6eb5ce891ba3f60f972509"
-curated_at: "2026-11-14T15:47:27.669Z"
+source_hash: "07c2910f5e5650cfdb93a896285157045a87371102f759fb3a110ed638c37bf3"
+curated_at: "2026-12-03T15:47:54.558Z"
 curated_by: "curate-sources.mjs (claude-sonnet-5)"
 ---
 # Might of Dragons Quick Reference
@@ -15,67 +15,66 @@ Campaign: Might of Dragons
 *This is a living quick-reference page, kept current with the latest campaign notes.*
 
 ## Current Status
-As of Session 09 (9/11/2026 real-time; in-game 23rd of Nessare 1246), the party is aboard a ship bound for BoneGate near StoneShore, provided by Hehlem, pursuing the Bane of Nethyndria cult and the dragon-raiders who attacked Kelaad. Annabella was absent this session. The party recently acquired Cici Sea Horses and a stock of Burton Berries to sustain them.
+As of Session 10 ("Bonegate: To the Whore House?"), in-game date **28th of Nessare 1246**, the party has just arrived in **Bonegate**. They discovered a hidden magical teleportation chamber (disguised as a brothel, "The Lacey Leg") that led to a hologram of Daimon's mentor, the **Wizard in Red**, who revealed his obsession with becoming a dragon and has sent a message to another apprentice in **Stone Shore**. The party ended the session at character level 4.
 
 ## Active Party Members
 
 | Character | Player | Species | Class | Deity/Notes |
 |---|---|---|---|---|
-| Annabella | Player 1 | Tiefling | Cleric | Soulbearer; informant for Advence of Harmony; adopted the kobold Seven/Allan |
-| Daimon | Player 2 | Human | Rogue | - |
-| Glain | Player 3 | Human | Artificer | Offered membership in The Meridian; remains undecided |
-| Onog | Player 4 | Half-orc | Warlock | Informant for Advence of Harmony |
-| Lycrus | Player 5 | Human | Paladin | Worships Amriel; pledged to The Meridian; wields a Longsword +1; killed Tyrcoril Sunwalker and defeated Yghartovo Mossrage |
+| Annabella | Player 1 | Tiefling | Cleric | Soulbearer; Scribe background; protector of Seven/Allan the kobold |
+| Daimon | Player 2 | Human | Rogue | Criminal background; former mentor is the Wizard in Red |
+| Glain | Player 3 | Human | Artificer | Scribe background; undecided on joining The Meridian |
+| Onog | Player 4 | Half-orc | Warlock | Wayfarer background; informant for Advents of Harmony |
+| Lycrus | Player 5 | Human | Paladin | Amriel; Soldier background; wields Longsword +1; pledged to The Meridian |
 
 ## Key NPCs
-- **Izesin Olorie** - Male elf; original hirer of the party in Kelaad.
-- **Annoel'ue Olorie** - Female elf; Izesin's daughter; currently in Bonegate.
-- **Harbormaster Fanson Edgelow** - Male human; acts as "mayor" of Kelaad.
-- **Sergeant Raug Morley** - Male human; head of Kelaad's defense.
-- **Unknown Green Dragon** - Evil dragon involved in the Kelaad raids.
-- **Yghartovo Mossrage** - Male green half-dragon; champion of the raiders and right hand to Uthcha in the Cult of Nethyndria; defeated by Lycrus.
-- **Walben Jamhorn** - Male human monk; returning to Mosshold.
-- **Alvalora Xavdos** - Female half-elf monk; ally in Raselle; member of Advence of Harmony; was tortured by Mayrro.
-- **Uthcha Soruth** - Female human, "Orange Adorned"; high-ranking Cult of Nethyndria member; wounded by Glain.
-- **Tyrcoril Sunwalker** - Male half-elf mercenary; member of the Sunken Eye's; killed by Lycrus before he could repent.
-- **Mayrro** - Half-piss blue dragon; high-ranking cult member who tortured Alvalora; left the raider camp under Uthcha's care.
-- **Nethyndria** - Red dragon; "dead" draco-lich founder of the Cult of Nethyndria, vanquished with her phylactery destroyed; has a blue dragon consort.
-- **Seven/Allan** - Winged kobold; owner of a talking stick; adopted and protected by Annabella.
-- **Hehlem Valig** - Friend of Alvalora and member of The Meridian; provided armor and a ship to the party.
-- **Madam Maelis** - Traveling fortune teller from the Marrood, accompanied by a halfling butler; read the party's fortunes.
+- **Izesin Olorie** – Male Elf; the party's original hirer in Kelaad.
+- **Annoel'ue Olorie** – Female Elf; Izesin's daughter, currently in Bonegate.
+- **Harbormaster Fanson Edgelow** – "Mayor" of Kelaad.
+- **Sergeant Raug Morley** – Head of Kelaad's defense.
+- **Yghartovo Mossrage** – Male Green Half-dragon; Champion of the Raiders and right hand to Uthcha in the Cult of Nethyndria; was "dog-walked" (soundly defeated) by Lycrus.
+- **Uthcha Soruth** – Female Human, "Orange Adorned"; high-ranking cult member in the Cult of Nethyndria.
+- **Mayrro** – Half-Piss Blue Dragon; high-ranking cult member who tortured Alvalora, left in Uthcha's care.
+- **Nethyndria** – Red Dragon Draco-Lich; "dead" founder of the Cult of Nethyndria, vanquished with her phylactery destroyed; has a blue dragon consort.
+- **Seven/Allan** – Winged Kobold; owner of a talking stick, adopted and protected by Annabella.
+- **Alvalora Xavdos** – Female Half-elf Monk; member of the Advents of Harmony, recruited Annabella and Onog as informants.
+- **Hehlem Valig** – Friend of Alvalora; member of The Meridian, recruited Lycrus and Glain.
+- **Madam Maelis** – Fortune teller from the Marrood, traveled with a halfling butler.
+- **Walben Jamhorn** – Male Human Monk, returning to Mosshold.
+- **Tyrcoril Sunwalker** – Male Half-elf mercenary of the Sunken Eye's; killed by Lycrus before he could repent.
+- **Unknown Green Dragon** – Evil dragon responsible for the attack on Kelaad.
 
 ## Factions & Organizations
-- **Bane of Nethyndria** (Cult of Nethyndria) - Cult responsible for the Kelaad raids and dragon-egg operations; recently rebuilt and using dragons in attacks as a new tactic; led historically by the draco-lich Nethyndria.
-- **Advence of Harmony** - Information-gathering organization pursuing peace; recruited Annabella and Onog as informants via owl pendants.
-- **The Meridian** - A more combative group of knights led in part by Hehlem Valig; recruited Lycrus (pledged) and Glain (undecided).
-- **Sunken Eye's** - Group that Tyrcoril Sunwalker belonged to.
+- **Bane of Nethyndria** – Cult using dragons in attacks as a new tactic during its rebuilding; responsible for the raid on Kelaad and the (destroyed) dragon egg batch; heading toward BoneGate near Stone Shore.
+- **Advents of Harmony** – Information-gathering organization pursuing peace; recruited Annabella and Onog as informants, giving them owl pendants for communication.
+- **The Meridian** – A more combative group of knights led in part by Hehlem Valig; Lycrus has pledged, Glain remains undecided.
+- **Sunken Eye's** – Group Tyrcoril Sunwalker belonged to.
 
 ## Key Locations
-- **Kelaad** - Starting town; site of the initial raid and dragon attack.
-- **Keep of Kelaad** - Refuge during the raid; site of planning with local leaders.
-- **Raider Camp / Hatchery Caves** - Site of the dragon-egg nursery and ambush; papers recovered here pointed south.
-- **Skarden** - Waypoint south of the raider camp.
-- **Berphar** - Destination to which raider goods were being funneled.
-- **Raselle** ("City of the Setting Sun") - City where the party met Alvaora, fought in an inn's fight pit, and brokered deals with Advence of Harmony and The Meridian.
-- **BoneGate / StoneShore** - Current destination of the cult and the party, reached by ship.
-- **Mosshold** - Destination Walben Jamhorn was returning to.
+- **Kelaad** – Starting town; site of the raider attack and dragon assault.
+- **Raider Camp / Hatchery Caves** – Site of the destroyed dragon egg hatchery; papers recovered pointing south toward Skarden and Berphar.
+- **Raselle** – "City of the Setting Sun"; met Alvaora, fought in a fight pit, learned the cult's true name and destination.
+- **The Black Deer** – Restaurant in Raselle where factions recruited party members.
+- **BoneGate** – Near Stone Shore; current cult destination and party's present location.
+- **No Good Alley / The Lacey Leg** – Disguised magical teleportation chamber in Bonegate, secretly Daimon's mentor's hideaway.
+- **Stone Shore** – Location of another apprentice of the Wizard in Red.
+- **Mosshold** – Destination of Walben Jamhorn.
 
 ## Active Quests & Objectives
-- Track down and stop the Bane of Nethyndria cult, now heading toward BoneGate near StoneShore.
-- Serve as informants for the Advence of Harmony (Annabella, Onog).
-- Consider formal membership in The Meridian (Glain).
-- Maintain the Cici Sea Horses using Burton Berries for the ongoing journey.
+- Track and stop the Bane of Nethyndria cult, now believed to be operating around BoneGate/Stone Shore.
+- Investigate the Wizard in Red's plan to become a dragon and the message sent to his apprentice in Stone Shore.
+- Fulfill informant duties for the Advents of Harmony (Annabella, Onog).
+- Decide on and fulfill obligations to The Meridian (Lycrus pledged; Glain undecided).
 
 ## Open Threads
-- The identity of the unknown evil Green Dragon tied to the original Kelaad raid.
-- The full extent of Mayrro's role and current whereabouts after leaving the raider camp.
-- Why Annoel'ue Olorie is in Bonegate.
-- Whether Nethyndria's blue dragon consort remains active or poses a future threat despite her "death."
-- The ultimate destination/purpose of goods being sent to Berphar.
+- Identity and fate of the apprentice in Stone Shore receiving the Wizard in Red's message.
+- Current whereabouts and intentions of Mayrro, left under Uthcha's care.
+- Whereabouts of Nethyndria's blue dragon consort.
+- The true extent of the Wizard in Red's madness and his goal of becoming a dragon.
+- The ultimate fate/plans of the surviving Cult of Nethyndria leadership (Uthcha, Yghartovo).
 
 ## Recent Developments
-- **Session 06** - Party at the Raider Camp discusses plans; directed to meet Alvalora in Raselle.
-- **Session 07** - Party infiltrates the Hatchery Caves, recovers documents pointing south through Skarden toward Berphar.
-- **Session 08 (Questioning Morals)** - Party meets fortune teller Madam Maelis; later mediates and fights a conflict between orc fugitives and bounty hunters outside Raselle.
-- **Session 08 (Raselle)** - Party reunites with Alvaora in Raselle, fights in an inn's beast pit, and splits into factions: Annabella/Onog recruited by Advence of Harmony; Lycrus/Glain approached by The Meridian. Learn the cult's true name, Bane of Nethyndria, and that they're heading to BoneGate near StoneShore; Hehlem arranges a ship.
-- **Session 09** - Party sails toward BoneGate; Annabella is absent and ill; Onog has a notable cultural experience; the party acquires Cici Sea Horses and gathers Burton Berries to sustain them, fighting corrupted Burton Berriez and a panther in the process.
+- **Session 08 (Farther Roads: Questioning Morals)** – Party meets fortune teller Madam Maelis; later resolves a violent dispute between orc criminals and bounty hunters outside Raselle, defeating the hunters.
+- **Session 08 (Farther Roads: Raselle)** – Party reunites with Alvaora in Raselle, reports on the cult and destroyed dragon eggs; fights in an arena for armor upgrades; learns the cult's true name, Bane of Nethyndria, and its destination of BoneGate near Stone Shore. Annabella and Onog recruited by the Advents of Harmony; Lycrus and Glain courted by The Meridian (Lycrus pledges).
+- **Session 09 (Gay Pirates, Gayer Sex)** – Party sails toward Bonegate; acquires Burton Berries to sustain their Cici Sea Horses for months.
+- **Session 10 (Bonegate: To the Whore House?)** – Party arrives in Bonegate; discovers a hidden teleportation sigil disguised as a brothel leading to a hologram of Daimon's mentor, the Wizard in Red, who reveals his obsession with becoming a dragon and sends a message to an apprentice in Stone Shore.

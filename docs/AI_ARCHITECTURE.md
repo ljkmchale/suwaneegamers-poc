@@ -322,8 +322,93 @@ Five- and ten-day moving averages require observations on each day of the
 window. Missing prices stay blank. `economy/sampleMarket.ts` provides labelled sample candles until
 the first matching scan. The Find items tab contains the catalog and watchlist.
 The ticker shows only the signed-in player's watched items with available
-prices. Watchlists use browser storage scoped to the player profile. Production code
-changes require a site build and slot activation.
+prices. `/api/wow-forever/watchlist` syncs the member's watchlist with
+`wow_watchlists` through `lib/wowWatchlist.ts`, with profile-scoped browser
+storage as a fallback. Production code changes require a site build and slot
+activation.
+
+On the hub, the Party Roster, Dungeons, Battlegrounds, Guild Naming and admin
+headings use the section banners in `warcraft.module.css`. The roster, dungeon
+and battleground backgrounds load versioned WebP files through
+`/media/images/wow-forever/`. Dungeons, Battlegrounds and Guild Naming use
+their banners as native disclosure summaries. The roster banner's scroll icon
+opens the existing add-alt form for eligible members and retains access to
+other alts when present. The game-night and realm cards retain their planning layout.
+Each lower banner backdrop uses its own versioned `*-header-tear-v1.png` alpha
+mask across the viewport. Titles and controls stay aligned with section content.
+The section bodies fade into the hub background. Only the artwork layer is
+masked, so text, disclosure controls, and the positioned player Alts layer stay
+unobstructed.
+Foldable section banners use the painted icon atlas on the left and a CSS
+chevron that follows the native disclosure state.
+Main roster cards and the alts inside each player's layer use the same native
+Character details disclosure for character facts and pet information.
+Main character names and levels stay visible beside portraits, including the
+existing level animations.
+Quest details for mains and alts load on demand through
+`/api/wow-forever/quest-progress`. The route uses party roster visibility or
+admin access and resolves the character from the DB-first roster. It checks the
+Forever US profile identity before combining Blizzard's completed quest IDs
+with the versioned race- and class-filtered area catalog. Quest history includes
+unfinished catalogued quests and completions that lack a confirmed place.
+The generator combines pinned quest records, QuestieDB corrections and
+client area, category, and quest line tables. Quest details numbers verified
+linear steps, shows cross-zone membership, and links related quests at
+branches. The dungeon character picker
+uses the route's `view=dungeons` mode to compare the curated run quests against
+the selected character's active log and completion history. A catalogued
+earlier step can be shown when the run quest is missing from the log.
+Results have a 15-minute server revalidation interval. See
+`lib/warcraftQuestCatalog/README.md` for the generator and source revisions.
+Gear Challenge is available beside Quest details for named mains and alts.
+Both open in the same viewport-positioned roster popover without resizing
+the roster cards.
+A player can choose an equipped item and the panel fills in its
+recommended replacement and acquisition activity. Both answers can be edited.
+The panel shows the completed challenge sentence as they type and uses the
+same format for recommendations in other slots. The picker checks equipped
+gear for upgrades, starts blank, and clears the draft when closed or when Clear
+is selected. Equipped pieces and their upgrades use Blizzard item ID plus
+slot, with normalized name plus slot when the ID is unavailable.
+Recommendations favor gear near the character's level among
+comparable stat upgrades and show both item level and required equip level. The
+`/api/wow-forever/gear-challenges` route checks roster visibility and uses
+Blizzard's Forever US summary, equipment and active talent group on demand.
+The server caches the result for 15 minutes. The recommendations compare
+equipped items with a pinned WoWSims Forever extract of dungeon drops and
+ordinary vendor gear. See `lib/warcraftGearCatalog/README.md` for source and
+refresh details. The extract ships with the app. No content job rewrites it.
+Changes require a site build and activation.
+The weekly `wow-quest-catalog` content scheduler job compares the upstream
+quest and relationship sources, Forever client tables and dungeon pickup sources. Its
+review report and candidate are stored in `data/wow-quest-catalog/`. Approved
+catalog and curated dungeon note changes still go through a site build and
+activation. The scheduler never publishes its candidate.
+The Azeroth Adventurers main roster uses the transparent `party-guild-hall-v2.webp`. On
+desktop the masthead keeps the upper region's natural aspect ratio, and the
+roster body starts at the matching row of the same image. The tear mask
+applies along the top of the masthead and the bottom of the body artwork.
+The windows and fireplace from `party-guild-hall-v1.webp` show through
+feathered side masks behind the desktop pillars.
+Narrow screens use the hall artwork in the masthead and retain the roster's
+usual content width. The masthead blends the embossed brass and enamel
+`poole-family-crest-v2.webp` into the artwork's shield. The scroll disclosure
+sits on the desktop flag.
+Main and alternate character entries use open layouts within the guild hall.
+The main party, Dungeons and Battlegrounds banners include their supporting
+text, so the activity descriptions are visible even when the folds are closed.
+
+The Economy masthead shows Blizzard's latest stored snapshot time in Eastern
+time for feed-backed prices. On desktop, `economy/economy.module.css` paints the
+masthead and workspace from matching regions of the same
+`/media/images/wow-forever/auction-house-continuous-frame-v1.webp` illustration.
+The desktop masthead keeps the upper region's natural aspect ratio. Both
+regions use the same width and meet on the same image row so the timber
+supports continue around either market tab. The top and bottom tear masks
+apply to the artwork's outer edges, so the timber at the join stays visible.
+Below 1024px the masthead and its loading state crop the same transparent
+illustration with the `auction-house-header-tear-v1.png` mask, and the chart
+uses slim edge trim.
 
 Might of Dragons uses `mod-chronicle-poc/build-chronicle.mjs`, its player-notes
 source in `google-doc-sources.json`, and the `might-of-dragons` Chronicle sync
@@ -358,23 +443,21 @@ After saving profile details, the daily Armory automation runs
 official character-specific render for each named character in both parties,
 including entries that already have a portrait. It trims empty space from
 Blizzard's transparent render and fits the entire character inside the oval
-portrait frame. It saves a WebP named by its content hash under
+portrait frame. The main roster enlarges the padded Armory image by 12%
+inside the existing gold oval. The refresh saves a WebP named by its content hash under
 `apps/web/media/images/wow-forever/characters/`, and updates `players[].image`
 and applicable legacy mirrors through `writeContent()`. A missing, ambiguous,
 or failed render preserves the saved image and is retried on the next run.
 Portrait checks are reported separately from profile verification. The dynamic
 media route serves new files immediately, and changed image URLs bypass cached
 portraits without a build or restart.
-The hub retains its full-width painted world background and torn parchment
-planning band. The existing Chronicles reader retains its direct route. The torn mask lives at
-`/media/images/wow-forever/torn-fiber-mask-v3.svg`; roster entries remain open
-and unboxed against the world backdrop. The Alliance emblem is locally stored as
+The hub layers `/media/images/wow-forever/midnight-blue-texture-v1.webp` over
+the midnight-blue base beneath its hero art, torn parchment planning band and
+section banners. The existing Chronicles reader retains its
+direct route. The torn mask lives at
+`/media/images/wow-forever/torn-fiber-mask-v3.svg`. The Alliance emblem is locally stored as
 `/media/images/wow-forever/blizzard-alliance-logo.png`, sourced from Blizzard's
 `https://worldofwarcraft.blizzard.com/en-us/game/races/` page.
-
-The painted world background uses `azeroth-road-cinematic-v1.webp`, graded with
-editable Curves and Color Balance layers in PhotoCraft. Its native working file
-is `artwork-drafts/wow-azeroth-cinematic.pcraft`; the source remains intact.
 
 Hub action buttons use a forged gold/enamel CSS treatment with hover-only light
 sweep, pressed and focus states, and reduced-motion support. The EffectCraft
@@ -385,7 +468,6 @@ The hero title uses Blizzard's transparent `blizzard-forever-logo.png` from the
 official Forever page (alt text supplies the accessible h1). Torn seams use a
 continuous polygon mask with no displaced alpha islands; hero artwork underlaps
 the parchment by 150px.
-This keeps the fixed world background from leaking through the hero/parchment seam.
 
 The v3 tear silhouette follows the Forever reference: broad uneven coastlines
 and sparse long fibers rather than a uniform fine zigzag. Its continuous SVG
@@ -454,11 +536,12 @@ mapping as a fallback for older records. Characters without a visible Group A
 owner appear under Other alts. Admins can assign an owner from Group A. Only the
 main portraits participate in roster animations.
 
-Group A's `/wow-forever` roster uses `RosterTurns.tsx` to randomly choose a
-portrait visit or a kobold encounter. The first eligible turn is a fight.
-Later encounters have a one-in-three chance and take priority after two portrait
-visits when a defender is fully visible. Each turn type picks a random eligible
-actor from those who have played it the fewest times. The shared minute
+Group A's `/wow-forever` roster uses `RosterTurns.tsx` to stage kobold
+encounters and show pendant highlights for reduced motion. Each picks a random
+eligible character from those who have played it the fewest times. Kobold
+encounters require a fully visible defender and all required sprites. The first
+eligible turn is an encounter. Later turns have a one-in-three chance to start
+one and are otherwise idle, with at most two idle turns between encounters. A minute
 cooldown starts when a turn finishes and the portrait is restored. A turn
 requires either a viewport at least 720px wide and 600px tall or a viewport
 at least 1024px wide with a primary input that supports hover and fine pointing.
@@ -469,9 +552,7 @@ through the image route only when their turn starts. Five character sheets are
 stored alongside the Armory portraits, Xypher uses `xypher-mage-sprites-v1.webp`,
 and the druid also loads `druid-bear-form-v2.webp`. All sheets use four walk
 poses and four action poses. The bear walks and mauls using its own sheet
-between the druid's shapeshifts. The actor falls back to the visible portrait
-or initials if their sprite is unavailable.
-During a portrait visit the actor aims at other pendant rims. During a fight
+between the druid's shapeshifts. During a fight
 `koboldEncounter.ts` coordinates two sprites, three exchanges, and a
 class-specific finishing move. The kobold collapses using
 `kobold-miner-defeat-v1.webp` and stays down before the defender returns.
@@ -481,9 +562,8 @@ fire and frost projectiles that travel from the caster to their targets.
 The opponent and defender combat sheets load on demand. Other roster turns
 and Group A level strikes wait for the encounter to finish. A queued fight
 lets active strikes finish and holds off new ones. Reduced-motion
-visitors receive pendant highlights only. Both turn types position actors
-relative to the roster and restore the defender's pendant on completion or
-cancellation.
+visitors receive pendant highlights only. Encounters position actors relative
+to the roster and restore the defender's pendant on completion or cancellation.
 No content job owns this effect. Activation requires a site build and slot switch.
 
 Xikar Lionmaine is Larry's main in Group A. His hunter walk-and-shoot sheet

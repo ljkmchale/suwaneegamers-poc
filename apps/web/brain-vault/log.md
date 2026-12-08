@@ -980,3 +980,11 @@ Chronological record of ingests, queries, lint passes, and major wiki changes.
 
 - Refreshed [[quick/SoD Quick Reference]] from current SoD notes (claude-sonnet-5).
 - Refreshed [[quick/Bloody Endeavor Quick Reference]] from current Bloody Endeavor notes (claude-sonnet-5).
+
+## [2026-12-01] synthesis | Quick Reference auto-curation
+
+- Refreshed [[quick/Bloody Endeavor Quick Reference]] from current Bloody Endeavor notes (claude-sonnet-5).
+
+## [2026-12-03] synthesis | Quick Reference auto-curation
+
+- Refreshed [[quick/Might of Dragons Quick Reference]] from current Might of Dragons notes (claude-sonnet-5).

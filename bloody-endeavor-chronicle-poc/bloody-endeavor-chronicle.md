@@ -2801,7 +2801,7 @@ The poison the Sable Shadows use seems to explode the victims’ heads 1 minute 
 Session Date:  November 9th, 2026
 In-game Date:  31st of Paramor, 1246
 Starting Location:  Underbelly, Gevakaln (Gibblecon(?))
-We’re led to a tavern closer to the edge of the city, the Pushing Crook. It’s the worst establishment we’ve been in since we came to Gevakaln, with vagabonds and homeless around. We’re traveling with the weefolk and the half-orc from the Dissent, led into the basement. We’re greeted by a human, 2 half-elves, and another half-orc. On the far wall is a tapestry of Gevakaln and another door on the opposite wall. They look unusually optimistic and jovial.
+We’re led to a tavern closer to the edge of the city, the Pushing Crook. It’s the worst establishment we’ve been in since we came to Gevakaln, with vagabonds and the homeless around. We’re traveling with the weefolk and the half-orc from the Dissent, led into the basement. We’re greeted by a human, 2 half-elves, and another half-orc. On the far wall is a tapestry of Gevakaln and another door on the opposite wall. They look unusually optimistic and jovial.
 The human asks the half-orc we came in with, “Gunurk, who are these people?” We introduce ourselves to the group and we evangelize Esadi. We learn about Dissent Ablation, who want wealth distribution around the world. We let him know that we’re looking for Albross’s Brother. He introduces us to the members of the Dissent:  JB (The leader), Danfinas Palen, Vinynore (Viny), Jniddwun Dortris , Gnurk Salistay, Paabris Salistay, as well as Adelaide Teufel who we already met. We give the Dissent credit for destroying the warehouse, and explain the situation we’re in. Pagern attempts to sus him out, he seems truthful. Adelaide’s dad runs the Sable Shadows. They have a lot of connections to the sewers, kidnapping people and bringing them there. The guards have been occupying the area, guarding the entrances to the Sewers and in the sewers themselves.
 We ask for information on the Sable Shadows. They keep their prisoners in the Sewers, which are connected to The Villa of Passion, Adelaide’s dad’s villa. Count Tetravin Teufel is his name. We discuss our plan to find Albross’s brother, who we assume is in the tunnels. JB lets us know that the fire at the warehouse will likely prevent us from leaving (unless we work for him) We take a long rest here
 We meet the blue sea-elf bartender, he’s unbearably depressed and tired of life. He’s also good at killing people. We leave at the ramp, paying the guards way too much (2 platinum each) to get out. Kibbit offers potatoes to the guard, who declines. We make our way to the upper district. The guard goes with Kibbit, who's in disguise, to deliver the potatoes to “her nephew”. She leads him on a wild goose chase for a while. Kibbit drops the potatoes, and sneaks away while the guard is picking them up. We make our way over to the Spiral in the meantime.  We speak with Namys about what happened. He gives us the information he knows. The prisoners and fight clubs of the Sable Shadows are underneath the Villa of Passion. The brother was researching about Gods and angels in the library when he was taken.
@@ -2813,14 +2813,58 @@ After 15 minutes, Caelion casts Sending
 You Ok?
 Response: We’re ok, found the count’s right hand man, stairwell behind the lift.
 Kibbit continues upward and finds a door. He hears the large crackle of fire and wind. They go back down to the basement fighting ring. They go through the back right door, hearing talking through one of 4 doors, private meeting rooms. They go back to the fighting ring room and go through the back left door. It's a set of stairs going down. They find a room where someone can talk to a fighter safely. Pagern goes back to meet with the group. Kibbit steals an Apron from the kitchen to disguise himself as a cook and attempts to sneak past the sleeping guard. It’s just a sleeping quarters, so he leaves him alone. Kibbit goes to floor 2 and looks for a hidden door. He finds where he’s level with the rest of the party. He makes his way to the meeting rooms and investigates the first door where he hears noises, he opens the door and sees stairs going up and down.
-Kibbit goes up the stairs, leading to a well lit double door. He attempts to pick the lock but fails, instead using the key he stole from the man. It opens. There's a well lit area with chairs and tables, a stairwell going up, and a door across the way. There are 6 guards in the room. He manages to sneak past and make his way to the rest of the group. Kibbit explores further above where we originally entered, hearing rain through a door. He opens it, and finds a lounge area with an open courtyard getting rained on. There's a door
+Kibbit goes up the stairs, leading to a well lit double door. He attempts to pick the lock but fails, instead using the key he stole from the man. It opens. There's a well lit area with chairs and tables, a stairwell going up, and a door across the way. There are 6 guards in the room. He manages to sneak past and make his way to the rest of the group. Kibbit explores further above where we originally entered, hearing rain through a door. He opens it, and finds a lounge area with an open courtyard getting rained on. There's a door.
 Rhody cast barkskin on Albross. Kibbit disguises himself as a messenger and forges a letter to get Albross’s brother out. Rhody knocks on the door acting as a guard, we’re welcomed in. Lightning strikes as the door opens.
 – The Session Ends Here –
 10
 	Character level at end of the session
 	3
 	Sessions played at that level
-	Primary Quests
+	47 - Customer Service Nightmare
+Session Date:  November 30th, 2026
+In-game Date:  31st of Paramor, 1246
+Starting Location:  The Villa of Passion, Brydove, Gevakaln
+Pagern takes out a can. On the side, written in Elvish script is “WhoopAss”
+Albross whispers, “Evil dies tonight”
+Kibbit says, “What?”
+Albross repeats a little louder, “Evil dies tonight!”
+The door opens, “Come in”
+Roadie slinks inside
+A well dressed man in a tunic or vest or something.
+Strawberry blonde hair. Peachy scruff. Sits at his desk
+Motions the two at the door inside.
+Roadie stands by the door.
+Kibbit produces his forged letter …
+
+
+“This dude is in prison. Bremos, he is called. He is to be released immediately”
+Tetrafin Tightfall? Maybe (Tatravin Teufel)
+He goes to his desk. Letter opener engaged. He rolls a 20 to open the letter.
+
+
+“There is a request to release Bremos. The Lord of Gevakaln requests that Bremos be released into the guard’s custody”- Some Guy with a made up name.  Formwell Breckenall
+Kibbit’s Deception? 21
+He looks over. We got him!
+“Why me?” he asks. “The guards?”
+He stamps it. Approved!
+Pagern does NOT cast Fireball
+This is a really nice bedroom. Big bed. Things on the wall. A stand. A shelf. Books. Yada yada
+We head to collect the dude.
+Count “Killme” Tetravin Teufel
+We decide that we’re going to go back to the room to take his armor and kill him before collecting Bremos. As we reopen the door to his room, the armor comes to life when Pagern tries to cast telekinesis. Combat starts …
+            * ROUND ONE: Kibbit sneaks up to the top of the door and shoots the count with his new crossbow. Albross casts Guardian of Faith in the room, reappearing. Pagern casts fireball directly into the room, Caelion casts Dust of Suleimon, targeting the armor. The Guardian hits the count, who steps to the front door and looks at Caelion. Caelion’s brain is rattled, and he loses his magical ability (Befuddlement). Rhody casts hunters mark on the count and hits him once with Orc Reaver. The Guardian of Faith hits the armor, who misses when it attacks Albross.
+            * ROUND TWO: Kibbit disengages and backs up, then shoots at the count. Albross attempts to cast Chill Touch but a magical barrier prevents the attack. Pagern casts ANOTHER fireball, hitting the count again. The wardrobe is incinerated. Caelion drinks a Greater Healing Potion. The count  takes damage from Albross of Faith and then reaches out and touches both Rhody and Albross, charming them while doing psychic damage.  Rhody moves over to Caelion and casts Cure Wounds.
+            * ROUND THREE: Kibbit shoots the count in the heart, killing him.
+Kibbit dons his signet ring.  The party puts the count in the bag of holding. Albross casts Greater Restoration on Caelion, fixing the befuddlement. We take the secret stairs and towards the arena. We trick the guard in charge of the fighters to take us to them, but after we look at all the fighters none of them are Bremos. We make our way to the stairs where Kibbit heard voices and we go down them. We go down a long hall way, hearing the sound of rushing water, eventually making our way to the sewers. The sewers strangely smell of pine, and the water is crystal clear. We go right at the T, finding a long hallway with many doors. We get to a set of double doors, hearing talking about the deaths at the warehouse. We open the doors and find a group of about 7 people in a room with a fountain with flowing red water. We ask for their help to find Bremos, they give us to a lieutenant and we speak to her. She’s being difficult at first, and after some arguing she draws her sword and combat ensues.
+            * ROUND ONE: The Lieutenant attempts to swing at Kibbit, but Kibbit aura farms and dodges all three of her swings. Kibbit disengages and climbs up one of the columns, hiding. The Priest rips off a part of her flesh and casts a spell, summoning a shadow. She then attempts to stab Rhody but misses. Pagern casts fireball on top of everyone.  None die but most are bloodied. The Sable Shadow members attack, hitting multiple members. Rhody gets severely wounded, getting crit on and sent flying. He stands up and one-two hits and kills the enemy that knocked him over. “This is how you do a gut shot” and spills their guts all over the ground. Caelion uses Spirit Guardians and kills all the goons in the room. Albross walks over to the Priest and casts Chill Touch.
+            * ROUND TWO: The lieutenant runs to Caelion and swings at him, attempting to break his concentration. The shadow attacks Pagern. She then attempts to swing at Rhody but misses. Kibbit shoots the priest, killing her as her head explodes. She stands back up, headless, calling upon her goddess Diverra to help her. The corpses of the goons rise up as zombies. She rips off more flesh, summoning another Shadow. She goes to stab Albross, paralyzing him. She stabs again, KILLING Albross as his soul is sucked into the blade. Pagern casts yet another fireball to kill all the freshly revived zombies. Rhody hits the priestess, dealing massive damage. Caelion casts Mass Cure Wounds and gives all remaining members Followers of Esadi 20 hp.
+            * ROUND THREE: The lieutenant attacks, severing Rhody’s right hand critically. Kibbit shoots at the lieutenant, convincing the Never Missa to hit. The Priest attempts to stab Rhody but misses. Pagern casts fireball again. Rhody punches the lieutenant. Caelion invokes a duplicate, then casts Spirit Guardian.
+            * ROUND FOUR: The Lieutenant attacks the duplicate, revealing the “deception. She then swings at Rhody twice, hitting once. She then runs to the real Caelion, but fails to leave Spiritual Guardians. Kibbit goes to shoot her with Never Missa, misses, convinces the bolt to try again, and gets parried. The priestess swings at Rhody and misses, flying off to the Lieutenant and hitting the real Caelion, paralyzing him. Pagern, surprise surprise, casts fireball. The Lieutenant explodes, spewing blood and guts everywhere. The Priestess seems to be immune to fire. Rhody swings once at the Priestess, hits, then fumbles the second hit and falls on his ass. Caelion is still paralyzed.
+            * ROUND FIVE: Kibbit shoots the priestess “In the va-jay-jay” and she dies. Initiative does not end as the souls she held in her tattoos fly back to their bodies. One soul flies into Albross. Pagern telekinetically moves Albross’s body towards Caelion. Rhody prays to Esadi for his friend Albross. Caelion reaches down into the bag. Esadi has transformed the 300gp Jade in the bag into a 300 gp diamond. Caelion casts Gentle Repose on Albross.
+Albross is dead but stable for now. Pagern casts detect magic, revealing a magic source within the statue. With his off hand Rhody eventually breaks open the statue, revealing a vase pouring red liquid. Kibbit finds a chest, disarms the traps and opens the chest, finding gold (about 100 coins, 50 gp/ 50 pp), gems (10 worth 15 each), a potion of healing, and a potion of cloudy gray oil.
+Rhody’s hand is completely severed. We listen in to a closed door, hearing what sounds like someone smoking a bong. We open the door, revealing what appears to be an alchemist’s room with a Gabuk. Kibbit talks to him. We realize this is the guy making the head exploding poison. We tell the Gabuk to seek out the Cloak at the Spiral to sell his services to Namus. His name is Wolfgang Paul. After he collects his stuff he leaves
+The party investigates the rest of the sewers, listening to different doors. Eventually we listen in and find a door where we hear someone getting tortured for information. We run in, opening the door to find it’s Bremos getting tortured. The one torturing him is a tall figure with a glowing green hand.
+Primary Quests
 
 
 	Quest

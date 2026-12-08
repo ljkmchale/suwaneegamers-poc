@@ -19,7 +19,7 @@ const reducedMotionMedia = "(prefers-reduced-motion: reduce)";
 const turnCooldown = 60_000;
 const eligibilityInterval = 2_000;
 const fightChance = 1 / 3;
-const maxZapsBetweenFights = 2;
+const maxIdleTurnsBetweenFights = 2;
 const partySpriteGround = 218 / 224;
 
 type ClassAction = { effect: "spell" | "arrow" | "lightning" | "slash" | "claw" | "hammer" | "palm"; color: string };
@@ -44,10 +44,10 @@ export function RosterTurns({ children }: { children: ReactNode }) {
   const stage = useRef<HTMLDivElement>(null);
   const stop = useRef<AbortController | null>(null);
   const nextTurnAt = useRef(0);
-  const zapCounts = useRef(new Map<string, number>());
+  const highlightCounts = useRef(new Map<string, number>());
   const fightCounts = useRef(new Map<string, number>());
-  const lastCharacter = useRef({ zap: "", fight: "" });
-  const zapsSinceFight = useRef(maxZapsBetweenFights);
+  const lastCharacter = useRef({ highlight: "", fight: "" });
+  const idleTurnsSinceFight = useRef(maxIdleTurnsBetweenFights);
   const [motionAvailable, setMotionAvailable] = useState(false);
 
   useEffect(() => {
@@ -104,30 +104,33 @@ export function RosterTurns({ children }: { children: ReactNode }) {
       if (!character || !action || !isVisible(portrait)) return [];
       return [{ portrait, character, className, action }];
     });
-    const defenders = visible.filter(entry => isVisible(entry.portrait, true) && defenderSprites.has(entry.character.toLowerCase()));
-    const fight = !reduced.matches && defenders.length > 0 && (
-      area.hasAttribute("data-roster-fight-pending") || zapsSinceFight.current >= maxZapsBetweenFights || Math.random() < fightChance
-    );
+    const fight = !reduced.matches;
+    const candidates = fight
+      ? visible.filter(entry => isVisible(entry.portrait, true) && defenderSprites.has(entry.character.toLowerCase()))
+      : visible.filter(entry => canPlay(entry.portrait));
+    if (fight && candidates.length > 0 && !area.hasAttribute("data-roster-fight-pending") &&
+        idleTurnsSinceFight.current < maxIdleTurnsBetweenFights && Math.random() >= fightChance) {
+      // Keep the encounter spacing while leaving the former portrait-visit slot idle.
+      idleTurnsSinceFight.current++;
+      nextTurnAt.current = performance.now() + turnCooldown;
+      return;
+    }
     // Let an active level strike finish before starting the encounter.
-    area.toggleAttribute("data-roster-fight-pending", fight);
-    if (fight && entries.some(portrait => levelBusy(portrait.closest("article")))) return;
-    const turn = fight ? "fight" : "zap";
-    const counts = fight ? fightCounts.current : zapCounts.current;
-    const candidates = fight ? defenders : visible.filter(entry => canPlay(entry.portrait));
+    area.toggleAttribute("data-roster-fight-pending", fight && candidates.length > 0);
     if (!candidates.length) return;
+    if (fight && entries.some(portrait => levelBusy(portrait.closest("article")))) return;
+    const turn = fight ? "fight" : "highlight";
+    const counts = fight ? fightCounts.current : highlightCounts.current;
     const countFor = (character: string) => counts.get(character) ?? 0;
     const fewestTurns = Math.min(...candidates.map(entry => countFor(entry.character)));
     const next = candidates.filter(entry => countFor(entry.character) === fewestTurns);
     const alternatives = next.filter(entry => entry.character !== lastCharacter.current[turn]);
     const pool = alternatives.length ? alternatives : next;
     const { portrait: origin, character, className, action } = pool[Math.floor(Math.random() * pool.length)];
-    const targets = entries.filter(portrait => portrait !== origin);
     let started = false;
-    const recordTurn = (played: "fight" | "zap") => {
-      const playedCounts = played === "fight" ? fightCounts.current : zapCounts.current;
-      playedCounts.set(character, (playedCounts.get(character) ?? 0) + 1);
-      lastCharacter.current[played] = character;
-      if (played === "zap") zapsSinceFight.current++;
+    const recordTurn = () => {
+      counts.set(character, countFor(character) + 1);
+      lastCharacter.current[turn] = character;
       started = true;
     };
     const controller = new AbortController();
@@ -166,7 +169,8 @@ export function RosterTurns({ children }: { children: ReactNode }) {
       }
 
       if (reduced.matches) {
-        recordTurn("zap");
+        recordTurn();
+        const targets = entries.filter(portrait => portrait !== origin);
         for (const portrait of [origin, ...targets, origin]) {
           await highlight(portrait, 540);
           cleanup();
@@ -174,8 +178,6 @@ export function RosterTurns({ children }: { children: ReactNode }) {
         return;
       }
 
-      const image = origin.querySelector("img");
-      const portraitSource = image?.currentSrc || image?.src;
       const loadArt = (src: string) => new Promise<boolean>(resolve => {
         const art = new window.Image();
         const finish = (loaded: boolean) => {
@@ -194,16 +196,17 @@ export function RosterTurns({ children }: { children: ReactNode }) {
       });
       const usesOriginalSprite = className === "mage" && origin.hasAttribute("data-turn-xypher");
       const sprite = usesOriginalSprite ? xypherSprite : partySprites.get(character.toLowerCase());
-      const duelArt = fight ? defenderSprites.get(character.toLowerCase()) : undefined;
+      const duelArt = defenderSprites.get(character.toLowerCase());
       const [hasSprite, hasBear, hasDuel, hasKobold, hasDefeat] = await Promise.all([
         sprite && loadArt(sprite),
         className === "druid" && loadArt(bearForm),
         duelArt && loadArt(duelArt),
-        fight && loadArt(koboldSprite),
-        fight && loadArt(koboldDefeatSprite),
+        loadArt(koboldSprite),
+        loadArt(koboldDefeatSprite),
       ]);
       if (controller.signal.aborted || !canPlay(origin)) return;
-      if (fight && entries.some(portrait => levelBusy(portrait.closest("article")))) return;
+      if (entries.some(portrait => levelBusy(portrait.closest("article")))) return;
+      if (!sprite || !duelArt || !hasSprite || !hasDuel || !hasKobold || !hasDefeat || (className === "druid" && !hasBear)) return;
 
       let animated = false;
       const showArt = (src?: string, sheet = false) => {
@@ -213,15 +216,15 @@ export function RosterTurns({ children }: { children: ReactNode }) {
         actor.style.backgroundImage = src ? `url(${JSON.stringify(src)})` : "";
         actor.textContent = src ? "" : character.slice(0, 1).toUpperCase();
       };
-      const originalArt = hasSprite ? sprite : portraitSource;
-      showArt(originalArt, Boolean(hasSprite));
+      const originalArt = sprite;
+      showArt(originalArt, true);
       bolt.dataset.turnKind = action.effect;
       bolt.style.setProperty("--turn-color", action.color);
       actor.style.opacity = "0";
       actor.hidden = false;
       const size = actor.offsetWidth;
       const height = actor.offsetHeight;
-      const bootLine = hasSprite ? (usesOriginalSprite ? .95 : partySpriteGround) : 1;
+      const bootLine = usesOriginalSprite ? .95 : partySpriteGround;
       const move = (x: number, y: number, direction: number) =>
         `translate(${x}px,${y}px) scaleX(${direction})`;
       const framePosition = (frame: number) => `${(frame % 4) * 100 / 3}% ${frame < 4 ? 0 : 100}%`;
@@ -242,8 +245,6 @@ export function RosterTurns({ children }: { children: ReactNode }) {
           x: Math.max(0, Math.min(bounds.width - size, onRight ? right : left)),
           y: frame.bottom - bounds.top - height * bootLine,
           facing: onRight ? -1 : 1,
-          rimX: (onRight ? frame.right : frame.left) - bounds.left,
-          rimY: frame.top + frame.height / 2 - bounds.top,
         };
       };
 
@@ -328,83 +329,28 @@ export function RosterTurns({ children }: { children: ReactNode }) {
         await teleportAt(false);
         if (hasBear) await shiftForm(true);
       };
-      const lane = hasDuel && hasKobold && hasDefeat && hasSprite && (className !== "druid" || hasBear)
-        ? koboldLane(area.getBoundingClientRect(), doorstep, size, height)
-        : undefined;
-      if (lane && duelArt) {
-        area.setAttribute("data-roster-fighting", "");
-        recordTurn("fight");
-        await playKoboldEncounter({
-          actor, kobold, bolt, lane, size, height, className, color: action.color, defenderSprite: duelArt,
-          travelSprite: originalArt!,
-          animate, cleanup, depart, walkTo,
-          place: (at, facing) => {
-            position = { ...doorstep, ...at, facing };
-            actor.style.transform = move(at.x, at.y, facing);
-          },
-        });
-        actor.removeAttribute("data-turn-combat");
-        showArt(hasBear ? bearForm : originalArt, true);
-      } else {
-        recordTurn("zap");
-        await depart();
-      }
-
-      for (const target of lane && duelArt ? [] : targets) {
-        const stand = landingBeside(target);
-        const { rimX, rimY, facing } = stand;
-        await walkTo(stand, facing);
-        actor.style.transform = move(stand.x, stand.y, facing);
-        cleanup();
-        pose(5);
-        await animate(actor, [{ opacity: 1 }, { opacity: 1 }], className === "hunter" ? 650 : 200);
-        const ranged = action.effect === "spell" || action.effect === "arrow" || action.effect === "lightning";
-        bolt.hidden = false;
-        if (ranged) {
-          pose(6);
-          const reach = usesOriginalSprite && hasSprite ? .88 : .68;
-          const handX = stand.x + size * (facing > 0 ? reach : 1 - reach);
-          const handY = stand.y + height * (usesOriginalSprite && hasSprite ? .26 : .46);
-          const dx = rimX - handX;
-          const dy = rimY - handY;
-          const angle = Math.atan2(dy, dx);
-          const travel = Math.max(0, Math.hypot(dx, dy) - bolt.offsetWidth);
-          const aim = `translate(${handX}px,${handY - bolt.offsetHeight / 2}px) rotate(${angle}rad)`;
-          await animate(bolt, [{ transform: aim }, { transform: `${aim} translateX(${travel}px)` }], className === "hunter" ? 380 : 240);
-        } else {
-          const attack = `translate(${rimX - bolt.offsetWidth / 2}px,${rimY - bolt.offsetHeight / 2}px)`;
-          const swing = className === "rogue" ? -42 : 48;
-          await Promise.all([
-            animate(actor, [
-              { transform: move(stand.x, stand.y, facing) },
-              { transform: move(stand.x + facing * (hasBear ? 34 : 25), stand.y - 7, facing), offset: .46 },
-              { transform: move(stand.x, stand.y, facing) },
-            ], 440),
-            animate(bolt, [
-              { transform: `${attack} rotate(${-swing}deg) scale(.4)`, opacity: 0 },
-              { transform: `${attack} rotate(${swing * .25}deg)`, opacity: 1, offset: .46 },
-              { transform: `${attack} rotate(${swing}deg) scale(1.15)`, opacity: 0 },
-            ], 440),
-            animated && animate(actor, [
-              { backgroundPosition: framePosition(5), easing: "steps(1, end)" },
-              { backgroundPosition: framePosition(6), easing: "steps(1, end)", offset: .32 },
-              { backgroundPosition: framePosition(7), offset: .75 },
-            ], 440),
-          ]);
-        }
-        bolt.hidden = true;
-        pose(7);
-        await highlight(target);
-        cleanup();
-        position = stand;
-      }
+      const lane = koboldLane(area.getBoundingClientRect(), doorstep, size, height);
+      if (!lane) return;
+      area.setAttribute("data-roster-fighting", "");
+      recordTurn();
+      await playKoboldEncounter({
+        actor, kobold, bolt, lane, size, height, className, color: action.color, defenderSprite: duelArt,
+        travelSprite: originalArt,
+        animate, cleanup, depart, walkTo,
+        place: (at, facing) => {
+          position = { ...doorstep, ...at, facing };
+          actor.style.transform = move(at.x, at.y, facing);
+        },
+      });
+      actor.removeAttribute("data-turn-combat");
+      showArt(hasBear ? bearForm : originalArt, true);
 
       await walkTo(doorstep, -exitDirection);
       actor.style.transform = move(doorstep.x, doorstep.y, -exitDirection);
       cleanup();
       if (hasBear) await shiftForm(false);
       await teleportAt(true);
-      if (lane && duelArt) zapsSinceFight.current = 0;
+      idleTurnsSinceFight.current = 0;
     } catch {
       // A canceled animation or unavailable sprite leaves the static portrait visible.
     } finally {

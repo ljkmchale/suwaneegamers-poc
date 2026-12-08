@@ -5,11 +5,11 @@ visibility: players
 tags: [source, google-doc, player-notes]
 source_raw: "raw/might-of-dragons-player-notes.md"
 source_url: "https://docs.google.com/document/d/1SnaAoT3QroSE480rDqjxJKr5yqdJoo_fJwS9hKN1-LU/edit"
-source_hash: "d68917b0235b73c158850b3aa6fabdd0314102cabe6eb5ce891ba3f60f972509"
+source_hash: "07c2910f5e5650cfdb93a896285157045a87371102f759fb3a110ed638c37bf3"
 source_status: processed
 raw_status_before_import: "stale"
-imported_at: "2026-11-14T15:45:33.278Z"
-pulled_at: "2026-11-14T15:45:33.208Z"
+imported_at: "2026-12-03T15:46:00.815Z"
+pulled_at: "2026-12-03T15:46:00.741Z"
 ---
 
 # MoD - Campaign Player Notes
@@ -17,15 +17,15 @@ pulled_at: "2026-11-14T15:45:33.208Z"
 Campaign: Might of Dragons
 Source: [Google Doc](https://docs.google.com/document/d/1SnaAoT3QroSE480rDqjxJKr5yqdJoo_fJwS9hKN1-LU/edit)
 Raw source: [[raw/might-of-dragons-player-notes.md]]
-Raw hash: `d68917b0235b73c158850b3aa6fabdd0314102cabe6eb5ce891ba3f60f972509`
-Imported: 2026-11-14T15:45:33.278Z
+Raw hash: `07c2910f5e5650cfdb93a896285157045a87371102f759fb3a110ed638c37bf3`
+Imported: 2026-12-03T15:46:00.815Z
 
 ## Imported Notes
 
 # MoD - Campaign Player Notes
 
 Source: [Google Doc](https://docs.google.com/document/d/1SnaAoT3QroSE480rDqjxJKr5yqdJoo_fJwS9hKN1-LU/edit)
-Pulled: 2026-11-14T15:45:33.208Z
+Pulled: 2026-12-03T15:46:00.741Z
 
 Players
 
@@ -262,7 +262,7 @@ City of the Setting Sun
 The group met up with Alvaora in Raselle, informing her about the cult and their (now destroyed) batch of dragon eggs and where the raiders are heading. While she goes over the info the party spends time in the inn's fight pit in exchange for armor upgrades provided by Hehlem. They defeat the captured beast, Snappy.
 Black Deer, Back Deals
 Meeting in the back of The Black Deer restaurant, The party split into cliques to talk about what to do moving forward.
-Alvaora reveals to Annabella and O-nog she is part of an organization called Advence of Harmony, a group interested in the collection of information in the pursuit of peace. She recruits them as informants, giving them owl pendants to communicate via.
+Alvaora reveals to Annabella and O-nog she is part of an organization called Advents of Harmony, a group interested in the collection of information in the pursuit of peace. She recruits them as informants, giving them owl pendants to communicate via.
 Hehlem talks with Lycrus and Glain about his group The Meridian, they have a more combative approach to issues and asks the two to join. They were given armor for their pledge (Well Lycrus pledged, Glain wants to stay open for now).
 The cult's proper name is Bane of Nethyndria. Their methods of using dragons in attacks is a rather new tactic used by the cult during their rebuilding these past few years. They are heading towards BoneGate near StoneShore. Hehlem has prepared a ship for the party to depart south.
  – The End of the Session – 
@@ -272,17 +272,35 @@ The cult's proper name is Bane of Nethyndria. Their methods of using dragons in 
 	Sessions played at that level
 	09 – Farther Roads: Gay Pirates, Gayer Sex
 Session Date:  11/11/2026
-In-game Date:  23rd of Nessare 1246
+In-game Date:  24th of Nessare 1246
 Session Starting Location:  On Boat going to Bonegate
 Players missing this Session: Anabella (Emchi)
 Annabella says racist things against Half Orcs and then proceeds to throw up the rest of the time.
 On gay pirate ship (literally had the pride flag on the mast). Onog learns about gay sex.
-The horses are Cici Sea Horses. If they eat Burton Berries they don’t get hungry for a long time. We have no Burton Berries, so go to cove to get them. Burton Berries apparently can become evil? Fight Burton Berriez and weird Panther.
+The horses are Cici Sea Horses. If they eat Burton Berries they don’t get hungry for a long time. We have no Burton Berries, so go to cove to get them. Burton Berries apparently can become evil? Fight Burton Berries and weird Panther.
 Have 63 Burton Berries (Feed them to our horses so they do not have to eat for 4 months)
  – The End of the Session – 
 4
 	Character level at end of the session
 	3
+	Sessions played at that level
+	10 – Bonegate: To the Whore House? 
+Session Date:  12/2/ 2026 
+In-game Date:  28th of Nessare 1246
+Session Starting Location:  Arriving at Bonegate
+Learning manners
+The ship's captain took our horse and Allen around the city while we went in. He told us Celibin armlet lives in the stretched hand
+Looking for an educating ‘good time’ for O-nog, the party follows Daimon into No good Ally. They enter a dark rundown building, but inside is gold and pristine with magical qualities. Turns out to be a magic teleporting whore house (has a teleportation sigil inside, with a symbol of a lady putting on a stocking).
+Be polite!
+The lacey leg (the front) was a disguise for Daimon’s mentor’s home, he talked with a past hologram of his mentor (The WIzard in Red). He wanted to become a dragon, and it seems to have turned him mad. The hologram is sending a message to another apprentice in Stone Shore.
+
+
+
+
+ – The End of the Session – 
+4
+	Character level at end of the session
+	4
 	Sessions played at that level
 	Reputation:
 Friendly, Neutral, Hostile, Unknown

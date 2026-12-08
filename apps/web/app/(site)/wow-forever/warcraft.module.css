@@ -1,10 +1,17 @@
-.characterPortrait,.initial{display:block;width:72px;height:88px;max-width:100%;flex-shrink:0;object-fit:cover;border:4px double #e5bf73;border-radius:50%;padding:3px;background:linear-gradient(135deg,#fff0b5 0%,#ad782f 24%,#f4d491 48%,#795020 73%,#e2bb6b 100%);box-shadow:0 0 0 1px #66451f,0 0 0 3px #b58a4555,inset 0 0 0 1px #fff0bc88,0 4px 10px #0009;margin:4px 4px 16px}
+.characterPortrait,.initial,.armoryPortrait{display:block;width:72px;height:88px;max-width:100%;flex-shrink:0;object-fit:cover;border:4px double #e5bf73;border-radius:50%;padding:3px;background:linear-gradient(135deg,#fff0b5 0%,#ad782f 24%,#f4d491 48%,#795020 73%,#e2bb6b 100%);box-shadow:0 0 0 1px #66451f,0 0 0 3px #b58a4555,inset 0 0 0 1px #fff0bc88,0 4px 10px #0009;margin:4px 4px 16px}
 .player:has(> .characterEditor[open]){grid-column:span 2;align-self:start}
 @media(max-width:400px){.player:has(> .characterEditor[open]){grid-column:span 1}}
 .characterEditor{margin-top:20px;border-top:1px solid #b38f5844;padding-top:14px}.characterEditor summary{font-size:12px;color:#e1bf83;cursor:pointer}.characterEditor .form{gap:12px}.characterEditor input[type=file]{font-size:11px;padding:8px;overflow:hidden}.characterEditor .removeImage{display:flex;align-items:center;gap:8px}.characterEditor .removeImage input{width:auto}.characterEditor button:disabled{opacity:.6;cursor:wait}.characterEditor [role=alert]{color:#fca5a5}
-.page{position:relative;isolation:isolate;min-height:100vh;color:var(--color-text-secondary,#c8bda8);font-family:var(--font-body),var(--font-lora),Georgia,serif;padding-bottom:48px}
-.worldBackdrop{position:fixed;inset:0;z-index:-2;background:url('/media/images/wow-forever/azeroth-road-cinematic-v1.webp') center/cover no-repeat;pointer-events:none}
-.worldVeil{position:fixed;inset:0;z-index:-1;background:linear-gradient(180deg,#08050fbf,#08050fc9 45%,#08050fee),linear-gradient(90deg,#08050f9c,transparent 55%,#08050fa8);pointer-events:none}
+.page{position:relative;isolation:isolate;min-height:100vh;background:#0e0f1e;color:var(--color-text-secondary,#c8bda8);font-family:var(--font-body),var(--font-lora),Georgia,serif;padding-bottom:48px}
+.page::before {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  background: url('/media/images/wow-forever/midnight-blue-texture-v1.webp') center / cover no-repeat;
+  opacity: .72;
+  pointer-events: none;
+  content: "";
+}
 .page h1,.page h2,.page h3{font-family:var(--font-heading),var(--font-cinzel),serif;color:var(--color-text-primary,#e8dfc8)}
 .page h2{font-size:clamp(27px,3vw,40px);line-height:1.35;margin:0 0 18px}
 .page h3{font-size:25px;line-height:1.4;margin:18px 0 10px}
@@ -124,7 +131,7 @@
 .realmCard .objective p{font-size:14px}.details div{align-items:center}.factionEmblem{width:42px;height:50px}
 .roster{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 42px}
 .player{border:0;border-top:1px solid #c4a16a66;border-radius:0;background:linear-gradient(180deg,#20152c44,transparent 85%);padding:24px 12px}
-.characterPortrait,.initial{width:96px;height:116px}.playerTop{width:108px;height:136px}
+.characterPortrait,.initial,.armoryPortrait{width:96px;height:116px}.playerTop{width:108px;height:136px}
 .landscapeBreak{min-height:680px;margin-top:10px;margin-bottom:0}
 
 .landscapeBreak::after{background:linear-gradient(0deg,#08050f55,transparent 30%,transparent 80%,#08050f55)}
@@ -133,9 +140,14 @@
 @media(max-width:700px){.hero{min-height:780px;padding-bottom:70px}.planning{padding:48px 24px;gap:28px}.roster{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.player{padding:22px 0}.player h3{font-size:23px}.landscapeBreak{min-height:540px}.upcomingNights{gap:18px}.planning .nextNightTime{font-size:21px}}
 @media(max-width:400px){.roster{grid-template-columns:1fr}}
 
-/* Preserve the painted scenery; local shading keeps the roster legible. */
-.worldVeil{background:linear-gradient(180deg,#08050f88,#08050f99 42%,#08050fcc),linear-gradient(90deg,#08050f66,transparent 55%,#08050f77)}
-#party.section{background:radial-gradient(ellipse at center,#08050f88,transparent 76%)}
+.partySection > .sectionBody {
+  --section-fill: #32202a91;
+}
+.partySection .roster > .player {
+  border-top-color: #b68b5f85;
+  background: linear-gradient(180deg, #4c2b2447, #24172b38 27%, transparent 82%);
+}
+.partySection > .sectionBody > :is(.subtitle, .small) { color: #dfcdbd; }
 .hero{padding-bottom:80px}
 .player{position:relative;box-shadow:none}.player h3{text-shadow:0 2px 14px #000}.player>p{text-shadow:0 1px 8px #000}
 
@@ -205,11 +217,20 @@
   margin: 0;
   color: #f0d29a;
   font-size: 1.15rem;
+  padding: .3rem 0;
+}
+.activityZoneHeading::before {
+  flex: 0 0 .4rem;
+  aspect-ratio: 1;
+  border: 1px solid #c09a59;
+  transform: rotate(45deg);
+  content: "";
 }
 .activityZoneHeading::after {
   flex: 1;
-  height: 1px;
-  background: linear-gradient(90deg, #c09a59a6, transparent);
+  height: 3px;
+  border-block: 1px solid transparent;
+  border-image: linear-gradient(90deg, #c09a59a6, transparent) 1;
   content: "";
 }
 .activityCard {
@@ -505,7 +526,355 @@ summary.activitySubhead:hover { color: #ffe7ba; }
 }
 .adventureFold[open] > summary::after { transform: rotate(225deg); }
 .adventureFold > summary h2 { margin: 0; font-size: clamp(1.3rem, 3vw, 2rem); }
-.adventureFold > .subtitle { margin: 1rem 0; }
+
+.sectionBanner, .adventureFold > summary.sectionBanner {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: clamp(.65rem, 1.6vw, 1.25rem);
+  min-width: 0;
+  min-height: var(--banner-height, clamp(5.5rem, 8.7vw, 8rem));
+  padding: clamp(1rem, 2vw, 1.6rem) clamp(.85rem, 2.8vw, 2.1rem);
+  border: 0;
+}
+.sectionBanner::before {
+  position: absolute;
+  z-index: -1;
+  inset-block: 0;
+  left: 50%;
+  width: calc(100vw + 4px);
+  transform: translateX(-50%);
+  background:
+    linear-gradient(90deg, #100a14f0 0%, #150e18bd 43%, #18101d24 100%),
+    var(--banner-art, none) right 50% / var(--banner-art-size, cover) no-repeat,
+    var(--banner-ground, #241a27);
+  mask: var(--banner-tear) center / 100% 100% no-repeat alpha;
+  pointer-events: none;
+  content: "";
+}
+.sectionBanner + .sectionBody {
+  min-width: 0;
+  margin-block-start: -.35rem;
+  padding: clamp(.8rem, 1.6vw, 1.3rem);
+  background: linear-gradient(180deg, var(--section-fill, #281c285c), transparent min(16rem, 100%));
+}
+.sectionBanner + .sectionBody > :is(.subtitle, .activityGuide, p, details):first-child { margin-block-start: 0; }
+.dungeonSection[data-activity="battlegrounds"] .sectionBody { --section-fill: #26334a66; }
+.page .sectionBanner h2 {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  min-width: 0;
+  margin: 0;
+  color: #ffe8bb;
+  font-size: clamp(1.2rem, 2.7vw, 2.12rem);
+  line-height: 1.18;
+  overflow-wrap: anywhere;
+  text-shadow: 0 2px 8px #0b070d;
+}
+.sectionBanner .eyebrow { margin: 0 0 .35rem; }
+.sectionBanner > div { min-width: 0; }
+.sectionBannerText {
+  display: block;
+  max-width: 49ch;
+  margin: .4rem 0 0;
+  color: #e2d2c2;
+  font: 400 clamp(.8rem, 1.3vw, .98rem)/1.45 var(--font-body), Georgia, serif;
+  text-shadow: 0 1px 6px #0b070d;
+}
+.partySection {
+  --banner-tear: url('/media/images/wow-forever/party-roster-header-tear-v1.png');
+}
+.sectionBanner[data-theme="party"] {
+  --banner-art: url('/media/images/wow-forever/party-roster-banner-v1.webp');
+}
+.adventurersHall {
+  --guild-hall-art: url('/media/images/wow-forever/party-guild-hall-v2.webp');
+}
+.adventurersHall .roster > .player,
+.adventurersHall .rosterAltsGrid .rosterAlt {
+  border: 0;
+  background: none;
+}
+.adventurersHall .portraitFrame :is(.armoryPortrait, .initial, .portraitGlass:not(.armoryPortrait) > .characterPortrait) {
+  border: 4px solid transparent;
+  background:
+    radial-gradient(ellipse at 26% 22%, #ffe1a03f, transparent 47%) padding-box,
+    radial-gradient(ellipse at 80% 78%, #3b23147a, transparent 48%) padding-box,
+    linear-gradient(145deg, #9d7647, #c3a06b 42%, #85603a 74%, #ad8651) padding-box,
+    repeating-linear-gradient(102deg, #29140855 0 1px, transparent 1px 3px, #d3965538 3px 4px, transparent 4px 7px) border-box,
+    linear-gradient(145deg, #865332, #47281a 55%, #703f24) border-box;
+  box-shadow: 0 0 0 1px #2b170e, 0 0 0 3px #573420, inset 0 0 0 1px #d7aa68, 0 4px 10px #0009;
+}
+.adventurersHall .portraitGlass::after { filter: opacity(.55); }
+.adventurersHall > .sectionBody {
+  position: relative;
+  isolation: isolate;
+  background: none;
+}
+.adventurersHall > .sectionBody::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(180deg, #31243865, transparent 16rem),
+    linear-gradient(0deg, #2821336b, transparent 6rem);
+  mask: linear-gradient(#000 calc(100% - 2rem), transparent calc(100% - 2rem)),
+    var(--banner-tear) center bottom / 100% 9rem no-repeat alpha;
+  pointer-events: none;
+  content: "";
+}
+.adventurersHall > .sectionBanner {
+  --hall-art-width: max(100vw, 42rem);
+  --hall-art-shift: clamp(0px, calc((35rem - 100vw) * .19), 2rem);
+  min-height: clamp(8.7rem, 17vw, 12rem);
+  padding-block-start: max(5.25rem, 12.6vw);
+  padding-inline-start: calc(50% + var(--hall-art-shift) - var(--hall-art-width) * .185);
+}
+.adventurersHall > .sectionBanner > .paintedIcon { display: none; }
+.adventurersHall > .sectionBanner::before {
+  background:
+    linear-gradient(0deg, #111525, transparent 65%),
+    var(--guild-hall-art) calc(50% + var(--hall-art-shift)) top / var(--hall-art-width) auto no-repeat;
+  mask: linear-gradient(transparent 16%, #000 16%),
+    var(--banner-tear) center / 100% 100% no-repeat alpha;
+}
+.adventurersHall > .sectionBanner::after {
+  position: absolute;
+  z-index: -1;
+  top: calc(var(--hall-art-width) * .148);
+  left: calc(50% + var(--hall-art-shift) - var(--hall-art-width) * .256);
+  width: calc(var(--hall-art-width) * .083);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  background: url('/media/images/wow-forever/poole-family-crest-v2.webp') center / contain no-repeat;
+  filter: drop-shadow(.5px 1px .5px #351a0de0);
+  opacity: .9;
+  pointer-events: none;
+  content: "";
+}
+.sectionBanner[data-theme="party"]:has(.rosterAddAlt) { padding-inline-end: 4rem; }
+.sectionBanner[data-theme="party"]:has(.rosterAddAlt[open]) { z-index: 8; }
+.rosterAddAlt {
+  position: absolute;
+  inset-inline-end: .6rem;
+  inset-block-end: .75rem;
+  text-align: start;
+}
+.rosterAddAlt > summary {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  list-style: none;
+  cursor: pointer;
+}
+.rosterAddAlt > summary::-webkit-details-marker { display: none; }
+.rosterAddAlt > summary:focus-visible { outline: 2px solid #f2d69b; outline-offset: 4px; }
+.rosterAddAlt[open] > summary .sectionFoldIcon::after { transform: rotate(45deg); }
+.rosterFlagLabel { display: none; }
+.adventurersHall .rosterAddAlt > summary {
+  height: 3.65rem;
+  grid-template-rows: auto 1fr;
+  justify-items: center;
+}
+.adventurersHall .rosterFlagLabel {
+  position: relative;
+  display: block;
+  color: #ffdfa0;
+  font: 700 .7rem/1 var(--font-body), Georgia, serif;
+  letter-spacing: .03em;
+  text-shadow: 0 1px #4b2b12, 0 -1px #b17b3a;
+}
+.adventurersHall .rosterAddAlt .sectionFoldIcon {
+  width: 100%;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+.adventurersHall .rosterAddAlt .sectionFoldIcon::before { content: none; }
+.adventurersHall .rosterAddAlt .sectionFoldIcon::after {
+  inset-inline-end: .35rem;
+  inset-block-end: .2rem;
+  border-color: #f5d591;
+  filter: drop-shadow(0 1px 1px #382009);
+}
+.adventurersHall .rosterAddAlt .paintedIcon {
+  position: relative;
+  filter: sepia(.92) saturate(.78) contrast(.86) drop-shadow(0 1px .5px #48280d);
+}
+.adventurersHall .rosterAddAlt .paintedIcon::before {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(124deg, #b08449 0 .65px, #fff2c9 .65px 1.5px);
+  mask: url('/media/images/wow-forever/warcraft-icons-v1.webp') 50% top / 300% 200% no-repeat;
+  mix-blend-mode: multiply;
+  content: "";
+}
+.adventurersHall .rosterAddAlt > summary:hover .paintedIcon,
+.adventurersHall .rosterAddAlt > summary:focus-visible .paintedIcon {
+  filter: sepia(.92) saturate(.78) brightness(1.22) drop-shadow(0 1px .5px #48280d);
+}
+@media (width < 1024px) {
+  .adventurersHall .rosterAddAlt > summary { position: relative; }
+  .adventurersHall .rosterAddAlt > summary::before {
+    position: absolute;
+    inset: -.35rem .1rem -.45rem;
+    background: linear-gradient(100deg, #6c461f, #ad7835 45%, #704713);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 84%, 0 100%);
+    pointer-events: none;
+    content: "";
+  }
+}
+.rosterAddAltPanel {
+  position: absolute;
+  inset-block-start: calc(100% + .55rem);
+  inset-inline-end: 0;
+  width: min(26rem, 100vw - 4rem);
+  max-height: min(29rem, 65dvh);
+  overflow: auto;
+  padding: 1rem;
+  border: 1px solid #9c774b;
+  border-radius: .45rem;
+  background: #191522;
+  box-shadow: 0 12px 32px #0009;
+}
+.rosterAddAltPanel .roster { grid-template-columns: minmax(0, 1fr); margin-top: 1rem; }
+@media (min-width: 1024px) {
+  .section.adventurersHall {
+    --guild-hall-scenery: url('/media/images/wow-forever/party-guild-hall-v1.webp');
+    --guild-hall-sides: linear-gradient(90deg,
+      transparent, #000 1.25%, #000 4.5%, transparent 8%,
+      transparent 92%, #000 95.5%, #000 98.75%, transparent);
+    --guild-hall-width: 1672;
+    --guild-hall-height: 941;
+    --guild-hall-join: 354;
+    --guild-hall-header-scale: calc(100% * var(--guild-hall-height) / var(--guild-hall-join));
+    --guild-hall-body-scale: calc(100% * var(--guild-hall-height) / (var(--guild-hall-height) - var(--guild-hall-join)));
+    max-width: none;
+    padding-inline: 0;
+  }
+  .adventurersHall > .sectionBanner {
+    aspect-ratio: var(--guild-hall-width) / var(--guild-hall-join);
+    min-height: 0;
+    padding: clamp(7.25rem, 10.5vw, 14rem) 18% .75rem 31%;
+    justify-content: center;
+    text-align: center;
+  }
+  .adventurersHall > .sectionBanner :is(.eyebrow, h2) { justify-content: center; }
+  .adventurersHall > .sectionBanner:has(.rosterAddAlt) { padding-inline-end: 18%; }
+  .adventurersHall .rosterAddAlt {
+    inset-inline: 82.4% auto;
+    inset-block: 68% auto;
+    transform: translate(-50%, -50%);
+  }
+  .adventurersHall > .sectionBanner::before {
+    inset-inline: 0;
+    width: auto;
+    transform: none;
+    background: var(--guild-hall-art) center top / 100% var(--guild-hall-header-scale) no-repeat;
+  }
+  .adventurersHall > .sectionBanner::after {
+    top: 69.5%;
+    left: 24.4%;
+    width: 8.3%;
+  }
+  .adventurersHall > .sectionBody {
+    margin-block-start: 0;
+    min-height: calc(100vw * (var(--guild-hall-height) - var(--guild-hall-join)) / var(--guild-hall-width));
+    padding: 1.25rem 13% clamp(2rem, 4vw, 4rem) 20%;
+  }
+  .adventurersHall > .sectionBody::before {
+    background: var(--guild-hall-art) center bottom / 100% var(--guild-hall-body-scale) no-repeat;
+    mask: linear-gradient(#000 calc(96% - 1.35rem), transparent calc(96% - 1.35rem)),
+      var(--banner-tear) center 96% / 100% 9rem no-repeat alpha;
+  }
+  .adventurersHall > .sectionBanner > div::before,
+  .adventurersHall > .sectionBody::after {
+    position: absolute;
+    z-index: -2;
+    inset: 0;
+    pointer-events: none;
+    content: "";
+  }
+  .adventurersHall > .sectionBanner > div::before {
+    background: var(--guild-hall-scenery) center top / 100% var(--guild-hall-header-scale) no-repeat;
+    mask-image: var(--guild-hall-sides), linear-gradient(transparent 59%, #000 95%);
+    mask-composite: intersect;
+  }
+  .adventurersHall > .sectionBody::after {
+    background: var(--guild-hall-scenery) center bottom / 100% var(--guild-hall-body-scale) no-repeat;
+    mask-image: var(--guild-hall-sides), linear-gradient(#000 78%, transparent 95%);
+    mask-composite: intersect;
+  }
+}
+@media (1024px <= width < 1200px) {
+  .adventurersHall .rosterMainProfile { flex-direction: column; align-items: flex-start; }
+}
+.sectionBanner[data-theme="dungeons"] {
+  --banner-art: url('/media/images/wow-forever/dungeons-banner-v1.webp');
+  --banner-tear: url('/media/images/wow-forever/dungeons-header-tear-v1.png');
+  --banner-ground: #35241d;
+}
+.sectionBanner[data-theme="battlegrounds"] {
+  --banner-art: url('/media/images/wow-forever/battlegrounds-banner-v1.webp');
+  --banner-tear: url('/media/images/wow-forever/battlegrounds-header-tear-v1.png');
+  --banner-ground: #212733;
+}
+.sectionBanner[data-theme="guild"] {
+  --banner-tear: url('/media/images/wow-forever/guild-header-tear-v1.png');
+  --banner-ground: linear-gradient(110deg, #3e252b, #563c29);
+}
+.sectionBanner[data-theme="admin"] {
+  --banner-tear: url('/media/images/wow-forever/party-management-header-tear-v1.png');
+}
+.sectionBanner[data-theme="admin"][data-tear="groups"] {
+  --banner-tear: url('/media/images/wow-forever/group-management-header-tear-v1.png');
+}
+.sectionBanner:is([data-theme="guild"], [data-theme="admin"]) {
+  --banner-height: clamp(4.15rem, 5.2vw, 5.3rem);
+}
+.adventureFold > summary.sectionBanner:hover::before {
+  filter: brightness(1.15);
+}
+.adventureFold > summary.sectionBanner::after { content: none; }
+.sectionFoldIcon {
+  position: relative;
+  flex: 0 0 2.65rem;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border: 1px solid #b48c55;
+  border-radius: .4rem;
+  background: linear-gradient(145deg, #503a35, #201622 68%);
+  box-shadow: inset 0 0 0 2px #d9b47424, 0 2px 6px #0b060ac0;
+}
+.sectionFoldIcon::before, .sectionFoldIcon::after {
+  position: absolute;
+  content: "";
+}
+.sectionFoldIcon::before {
+  inset-inline-end: -.2rem;
+  inset-block-end: -.17rem;
+  width: 1rem;
+  height: 1rem;
+  border: 1px solid #be9459;
+  border-radius: 50%;
+  background: #211321;
+}
+.sectionFoldIcon::after {
+  inset-inline-end: .13rem;
+  inset-block-end: .16rem;
+  width: .32rem;
+  height: .32rem;
+  border: solid #ffe1a0;
+  border-width: 0 2px 2px 0;
+  transform: rotate(-45deg);
+}
+.adventureFold[open] > summary .sectionFoldIcon::after { transform: rotate(45deg); }
+.sectionBanner:is(:hover, :focus-visible) .sectionFoldIcon { border-color: #f4d299; }
+.sectionBanner[data-theme="battlegrounds"] .sectionFoldIcon {
+  background: linear-gradient(145deg, #404a58, #171824 68%);
+}
 .activityCard.battlegroundCard { --activity-ink: #8571504f; --activity-rim: #c9a96d; }
 .battlegroundLocation { color: #d9c9ae; }
 .battlegroundBrief {
@@ -534,6 +903,23 @@ summary.activitySubhead:hover { color: #ffe7ba; }
 .portraitGlass {
   display: block;
   position: relative;
+}
+.armoryPortrait {
+  margin: 0;
+  overflow: hidden;
+}
+.armoryPortrait .characterPortrait {
+  position: absolute;
+  inset: 3px;
+  width: calc(100% - 6px);
+  height: calc(100% - 6px);
+  max-width: none;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  transform: scale(1.12);
 }
 .portraitGlass::after {
   position: absolute;
@@ -787,6 +1173,20 @@ summary.activitySubhead:hover { color: #ffe7ba; }
 .activityGuide li { padding-inline-start: .15rem; line-height: 1.65; }
 .activityGuide li + li { margin-top: .45rem; }
 .activityGuide li::marker, .activityGuide strong { color: #e5bf73; }
+.dungeonSection[data-activity="dungeons"] { --brief-accent: #b88b60; }
+.dungeonSection[data-activity="battlegrounds"] { --brief-accent: #9ba8ba; }
+.dungeonSection[data-activity] .activityGuide {
+  border-inline-start: 1px solid var(--brief-accent);
+  padding-inline-start: 1rem;
+}
+.dungeonSection[data-activity] .activityZoneHeading::before { border-color: var(--brief-accent); }
+.dungeonSection[data-activity] .activityZoneHeading::after {
+  border-image-source: linear-gradient(90deg, var(--brief-accent), transparent);
+}
+.guildSection .guildVoting,
+.editor > .sectionBanner[data-theme="admin"] + .sectionBody > details {
+  background: linear-gradient(180deg, #7654381b, transparent 7rem);
+}
 
 .turnStage {
   position: relative;
@@ -794,6 +1194,7 @@ summary.activitySubhead:hover { color: #ffe7ba; }
 }
 
 .addCharacterForm { max-width: 560px; }
+.rosterAddAltPanel > .addCharacterForm { margin-top: 0; }
 .addCharacterForm [role="alert"] { color: #fca5a5; }
 .addCharacterForm [role="status"] a { color: #f1ce89; }
 
@@ -874,8 +1275,117 @@ summary.activitySubhead:hover { color: #ffe7ba; }
 .rosterAltsGrid h4[data-class="warlock"] { color: #c4abf7; }
 .rosterAltsGrid h4[data-class="warrior"] { color: #e5bb92; }
 .rosterAltHeader .rosterAltMeta { margin: 4px 0 0; font-size: 13px; line-height: 1.4; }
-.rosterAltDetails { margin-top: 10px; }
-.rosterAltDetails summary { color: #e1bf83; font-size: 12px; cursor: pointer; }
+.rosterCharacterDetails { margin-top: 10px; }
+.rosterCharacterDetails > summary,
+.rosterPopoverTrigger { color: #e1bf83; font-size: 12px; cursor: pointer; }
+.rosterCharacterDetails > summary { list-style: none; }
+.rosterCharacterDetails > summary::-webkit-details-marker { display: none; }
+.rosterCharacterDetails > summary::before,
+.rosterPopoverTrigger::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-inline-end: 6px;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+.rosterCharacterDetails[open] > summary::before,
+.rosterPopoverTrigger[aria-expanded="true"]::before { transform: rotate(90deg); }
+.rosterPopoverPanel.questDetails {
+  position: fixed;
+  inset: auto;
+  box-sizing: border-box;
+  margin: 0;
+  padding: .8rem;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid #a27d45;
+  border-radius: 8px;
+  background: #181422;
+  color: #e5d9c6;
+  box-shadow: 0 16px 48px #000b;
+}
+.rosterPopoverHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  margin-bottom: .55rem;
+  color: #f1d396;
+}
+.rosterPopoverHeader button { min-height: 2rem; padding-inline: .35rem; }
+.questDetails {
+  margin-top: .55rem;
+  padding: .65rem;
+  border: 1px solid #a47c495e;
+  background: #181422;
+}
+.questDetails > p { margin: 0 0 .6rem; }
+.questDetails label { display: grid; gap: .25rem; font-size: .8rem; }
+.questDetails label + label { margin-top: .5rem; }
+.questDetails input, .questDetails select {
+  width: 100%;
+  min-width: 0;
+  padding: .4rem;
+  border: 1px solid #a47c498c;
+  background: #100d19;
+  color: inherit;
+}
+.questDetails button { color: #f1ce89; text-decoration: underline; cursor: pointer; }
+.gearChallenge { overflow-wrap: anywhere; }
+.gearChallenge fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.gearChallenge legend { margin-bottom: .45rem; color: #f1d396; font-weight: bold; }
+.gearSearch { display: flex; align-items: end; gap: .5rem; margin-bottom: .5rem; }
+.gearSearch label { flex: 1; min-width: 0; }
+.gearSearch button { min-height: 2rem; }
+.gearSearch button:disabled { opacity: .55; cursor: default; }
+.gearChallenge p { margin: .35rem 0; line-height: 1.45; }
+.gearChallenge p.gearChallengeSentence { margin: .65rem 0; }
+.gearChallenge a { color: #f1ce89; text-decoration: underline; }
+.gearChallenge .gearBuild { color: #cfbb9a; font-size: .75rem; }
+.gearChallengeActions { display: flex; flex-wrap: wrap; gap: .35rem .9rem; margin-top: .35rem; }
+.gearChallengeActions button { min-height: 2rem; }
+.gearChallengeActions button:disabled { opacity: .6; cursor: wait; }
+.questPagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .4rem;
+  margin-top: .65rem;
+  font-size: .8rem;
+}
+.questPagination button {
+  min-height: 2rem;
+  padding: .15rem .45rem;
+  border: 1px solid #a47c498c;
+  border-radius: 3px;
+  background: #241b2e;
+  text-decoration: none;
+}
+.questPagination button:disabled { opacity: .55; cursor: default; }
+.questAreas {
+  display: grid;
+  gap: .35rem;
+  margin-top: .55rem;
+}
+.questAreas > details { padding: .3rem .2rem; border-bottom: 1px solid #a47c493d; }
+.questAreaCount { margin-inline-start: .3rem; white-space: nowrap; color: #e6d8b8; }
+.questAreas progress { width: 100%; height: .5rem; accent-color: #c19a5a; }
+.questAreas ul { margin: .4rem 0; padding-inline-start: 1.25rem; list-style: disc; font-size: .8rem; }
+.questChain { margin: .2rem 0 .55rem; padding-inline-start: .55rem; list-style: none; }
+.questChain li { margin: .15rem 0; }
+.questContext { display: block; color: #cab99e; margin-block: .15rem; }
+.questContextInline { color: #cab99e; font-weight: normal; }
+.questContext a, .questContextInline a { color: #f1ce89; text-decoration: underline; }
+.questStatus { display: inline-block; margin-inline-start: .4rem; color: #dfc096; font-size: .75rem; }
+.questStatus[data-completed="true"] { color: #a8dbb3; }
+.rosterMainProfile { display: flex; align-items: center; gap: .75rem; }
+.rosterMainProfile > .playerTop { flex-shrink: 0; }
+.rosterMainIdentity { display: grid; gap: .35rem; min-width: 0; overflow-wrap: anywhere; }
+.rosterMainIdentity strong { color: #f1d396; line-height: 1.3; }
+.rosterMainIdentity > span { color: #e5d9c6; font-size: .85rem; }
 .rosterAltsGrid .characterEditor { margin-top: 8px; padding-top: 0; border: 0; }
 .hunterPet { margin: 18px 0 8px; }
 .hunterPet, .hunterPet a { display: flex; align-items: center; gap: 12px; color: inherit; }
@@ -1078,6 +1588,3 @@ summary.activitySubhead:hover { color: #ffe7ba; }
   opacity: 0;
   pointer-events: none;
 }
-
-/* The Alts section matches the roster's width so its left edge lines up. */
-.section.altsSection { max-width: 1560px; }

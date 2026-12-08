@@ -52,7 +52,7 @@ async function fetchPortrait(player: WarcraftPlayer) {
   }
   const source = new URL(character.render?.foreground?.url ?? "");
   if (source.origin !== "https://render.worldofwarcraft.com"
-      || !/^\/forever-us\/character\/\d+\/\d+-main-raw\.png$/.test(source.pathname)) {
+      || !/^\/forever-us\/character\/(?:\d+\/)?\d+\/\d+-main-raw\.png$/.test(source.pathname)) {
     throw new Error("Character-specific Blizzard render unavailable");
   }
   const response = await fetchOfficial(source);

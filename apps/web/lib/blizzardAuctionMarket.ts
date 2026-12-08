@@ -1,8 +1,5 @@
 // Not marked "server-only": also imported by the standalone scripts/refresh-wow-auctions.ts job
-import { readFileSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { parseEnv } from "node:util";
-import { contentDir } from "@/lib/contentFiles";
+import { blizzardCredentials, getBlizzardToken } from "@/lib/blizzardAuth";
 import { latestAuctionScan, saveAuctionScan } from "@/lib/auctionScanStore";
 import { summarizeForeverAuctions } from "@/lib/foreverAuctionFeed";
 
@@ -25,40 +22,6 @@ export function blizzardForeverMarket(realm: string, factionLabel: string): Mark
   if (!match || !realm.trim() || /^to be decided$/i.test(realm.trim())) return;
   const alliance = match[1].toLowerCase() === "alliance";
   return { realm: realm.trim(), faction: alliance ? "Alliance" : "Horde", house: alliance ? 110 : 113 };
-}
-
-function credentials(): BattleNet | undefined {
-  let id = process.env.BLIZZARD_CLIENT_ID;
-  let secret = process.env.BLIZZARD_CLIENT_SECRET;
-  if (!id || !secret) {
-    try {
-      // The app runs under apps/web; the developer credentials live in the workspace root.
-      const envPath = join(/*turbopackIgnore: true*/ dirname(contentDir()), ".env.local");
-      const file = parseEnv(readFileSync(/*turbopackIgnore: true*/ envPath, "utf8"));
-      id ??= file.BLIZZARD_CLIENT_ID;
-      secret ??= file.BLIZZARD_CLIENT_SECRET;
-    } catch {
-      return;
-    }
-  }
-  if (id && secret) return { id, secret };
-}
-
-async function getToken(auth: BattleNet): Promise<string> {
-  const response = await fetch("https://oauth.battle.net/token", {
-    method: "POST",
-    headers: {
-      Authorization: `Basic ${Buffer.from(`${auth.id}:${auth.secret}`).toString("base64")}`,
-      "Content-Type": "application/x-www-form-urlencoded",
-    },
-    body: "grant_type=client_credentials",
-    cache: "no-store",
-    signal: AbortSignal.timeout(12_000),
-  });
-  if (!response.ok) throw new Error(`Battle.net token request returned ${response.status}`);
-  const payload = await response.json() as { access_token?: string };
-  if (!payload.access_token) throw new Error("Battle.net token response was empty");
-  return payload.access_token;
 }
 
 function getGameData(token: string, path: string, namespace: string, query?: Record<string, string>) {
@@ -95,8 +58,8 @@ async function itemNames(token: string, itemIds: readonly number[]) {
   return new Map(itemIds.map(id => [id, catalog.get(Math.floor(id / 1000) * 1000)?.names.get(id)]));
 }
 
-async function importSnapshot(market: Market, auth: BattleNet) {
-  const token = await getToken(auth);
+async function importSnapshot(market: Market, auth: NonNullable<ReturnType<typeof blizzardCredentials>>) {
+  const token = await getBlizzardToken(auth);
   const resource = `ruleset/1/auctions/${market.house}`;
   const load = (path: string) => getGameData(token, path, "dynamic-forever-us");
   const responses = await Promise.all([load(resource), load(`${resource}/commodities`)]);
@@ -133,7 +96,7 @@ export async function refreshBlizzardAuctions(market: Market) {
   if (state && Date.now() - state.lastAttempt < retryMs) return;
   const latest = latestAuctionScan(market.realm, market.faction, blizzardAuctionSource);
   if (latest && Date.now() - latest.scannedAt * 1000 < snapshotFreshMs) return;
-  const auth = credentials();
+  const auth = blizzardCredentials();
   if (!auth) return;
   const pending = importSnapshot(market, auth).catch(error => {
     console.warn("[wow-auctions]", error instanceof Error ? error.message : "Refresh failed");

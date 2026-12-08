@@ -1,9 +1,8 @@
 # Bloody Endeavor - Campaign Player Notes
 
 Source: [Google Doc](https://docs.google.com/document/d/1p35JgGjlsAk6Ul8Y3cJC5P6Jdedr3pHSQQ29Y0ljBuc/edit)
-Pulled: 2026-06-15T22:25:01.410Z
+Pulled: 2026-11-30T15:45:37.909Z
 
-🫅 Players
 Players
 
 
@@ -40,25 +39,25 @@ Players
 	15 (18)
 	18 (20)
 	15
-	19(21)
+	17(20)
 	Perception
 	11
 	15
 	13
 	14
-	17
+	19
 	Investigation
 	10
 	10
 	9
 	18
-	10
+	11
 	Insight
 	11
 	18
 	13
 	17
-	14
+	15
 	Senses
 	Devil’s Sight 120’ (see normally in magical & nonmagical darkness)
 	Darkvision 60’
@@ -101,31 +100,397 @@ Sylvan
 
 	Muerg
 	Magic Items
-	Leather +1
+	Tome of Leadership 
+Bowl of Commanding Water Elementals
+Leather +1
 Ring of Warmth (a)
 Luckstone (a)
 	Necklace of Prayer Beads (a)
 Gem of Brightness
 Pearl of Power (a)
 +1 Shield
-	Amulet of Health (a)
+Bag of Holding*
+	Kretopulus The Broken Blade (a)
+Amulet of Health (a)
 Ring of Protection (a)
 Periapt of Wound (a)
-Vicious Shortsword
-	Boots of Levitation (a)
+Scimitar +2
+	Staff of Frost (a)
+Boots of Levitation (a)
 Medallion of Thoughts (a)
 	Rune of Sennogin (a)
 OrcReaver (a)
 ½ Plate of Nec.Res. (a)
 Returning Pitchfork
-Thornfeeder
 Mabel’s Monocle
 +1 Shield
-Clawed Glove
-	Alive
-	* 	* 	* 	* 	* 	
 
-📜 Sessions
+
+	Alive
+	* 	* 	* 	* 	* 	Party Inventory Magic Items:
+Bag of Holding, Thornfeeder, Clawed Glove
+
+
+Name
+	Importance
+	Description
+	Notes
+	Alasfolen - The Slave Camp
+	Mylaerla (My-leer-la)
+	Slave Keeper
+	Female Elf
+	The Mistress
+	Sitmus Runegrip
+	Slave
+	Male Dwarf
+	Male Dwarf
+His tribe sent him to find help
+	Lagakh Morn
+	Slave
+	Female Orc
+	Worships The One-Eye
+Lucerion’s babe
+	Oskard
+	Slave
+	Male Bugbear
+	Loner / wood hermit
+	Azer Launce
+	Slave
+	Male Human
+	Guard in Gevakaln
+	Halynor Caifir
+	Slave
+	Female Half-elf
+	Noble’s daughter from Climbor
+	Lyeneru Olokas
+	Slave
+	Female Wood Elf
+	Speaks a language from a different land
+	Caifir Family of Climbor
+	Elderman Heilcaena Caifir
+	Climbor
+	Female Elf
+	Elderman
+Halynor’s mom
+	Inriel 
+	Climbor
+	Male
+	Trusted Ally
+Lurch, too tall to tell race
+The Caifir’s butler
+	Alavara
+	Climbor
+	Female Elf
+	Maid at the Caifir Estate
+Lucerion talked her up a bit
+	City of Climbor
+	Cud Thongen
+	The Hole in Climbor
+	Male Half-Orc
+	
+
+	Colet 
+	The Two Moons
+	Male Human
+	
+
+	Amelnia
+	The Two Moons
+	Female Human
+	Bar wench
+	Lady Roysia Coarsepetal
+	The Drunk Doves
+	Female Half Elf
+	Wannabe Adventurer and young Noble. Hired us to find a sword in the Hole of Climbor 
+	Rober Gerbold
+	P’n’S
+	Male Human
+	Owner of the P’n’S leathershop
+	Colbath’s Keep 
+	Noble family that has a keep outside of Climbor
+	Victor Colbath
+	Noble
+	Male Elf
+	Keep southeast near mountains
+Lost wife and sons to some disease
+	Eva Colbath
+	Noble’s daughter
+	Female Elf
+	Victor’s daughter and last remaining family member. Currently dying of an unknown disease.
+	Neha
+	Wizard
+	Female
+	Wizard keeping Eva Colbath alive by freezing her in ice (Cold Breath disciple probably). Fled into the mountains (east).
+	Vallen Greensill
+	Priest
+	Male Human
+
+
+	Priest for Lord Colbath
+loyal to the Lord and does not like the Cold Breath cult. Informed us about the Bone Marigold. 
+	Abdule
+	Colbath’s Keep
+	Male Human
+	He’s dead
+	Raymond Barta
+	Colbath’s Keep
+	Male
+	The “champion” bound to Eva
+	Paramond
+	Colbath’s Keep
+	Monk
+	Follower of the Cold Breath
+	Volmer Qiharice
+	
+
+	Elf
+	Flower Hunter (Dead)
+	The Winged One’s Group (Flower Cave) 
+	Sirn Zuss
+	
+
+	Kobold
+	Sent the other kobolds to scout around outside the cave. Which we killed most of. Is now dead.
+	Aishka The Brazen
+	Took treasure
+	Blue Halfdragon
+	Much tougher looking than our dragonborn. Lots of Breath weapon (NO REALLY … A LOT). 
+We weren’t able to kill him and let him go.
+	Cult of Verander 
+	Cult that tends to be underneath cities, worshipping an elf named Verander
+	Peargrain Crawbert
+	
+
+	Male Human
+	Cousin of the Daeloris. Scrawny
+Hiring muscle
+Met his end being thrown from the bridge
+	Lilian 
+	
+
+	Female
+	CV Hunter
+	Orc Fort
+	Chief Sharpmire
+	Orc Leader
+	
+
+	
+
+	Knight Ligart
+	
+
+	Male
+	Met on way to Witguard
+	Saildreith (Blair)
+	Dragon
+	Adult copper dragon
+	
+
+	Ana Belen Sandoval
+	
+
+	
+
+	Agent from Pelveron, the Dalasor Coast territory
+	Witguard
+	Ola Gretel
+	Witguard
+	Half Elf Female Guard
+	Charisma 19
+	Gregory Gregorson
+	
+
+	Little kid
+	He is taking us for a hike
+	Raul Nebe
+	
+
+	
+
+	Ola’s Boss
+	Vilihame Oddnel
+	Magistrate of Witguard
+	
+
+	
+
+	Sable Shadows
+	Jasper “Five-Fingers”
+	Hunting Lozire
+	Tiefling (rogue?) 
+	Mercenary hired to hunt down and collect from Lozire for her debts. His posse was killed and he escaped ‘promising’ to send the boss off our trail
+	Seventh Company of Paendley
+	Miss Ade
+	
+
+	
+
+	Member of the Paragon Tear
+	Ralajyre
+	
+
+	
+
+	Member of the Paragon Tear - Recruiter / Trainer
+Miss Ade’s tutor
+	Tralar
+	South of Witguard
+	
+
+	Went crazy and fled into the encampment’s cave
+	Captain Dorralei
+	->
+	Captain of the 7th
+	
+
+	Other … 
+	Masked Man
+	
+
+	
+
+	First met at cabin (Session 3)
+Encounter when looking for 7th Co. (Session 21)
+	Elzz Ebme
+	Magic item merchant
+	Little Wizard (Goblin)
+	Found on the way to find 7th Co.
+	Nomadic Tribes of Yag’vur
+	Hol’gardur
+	Crabuld & Ondus Runegrip
+	
+
+	Young cousins, dwarves
+	
+
+	Fomeck Runegrip
+	Elder of Hol’gardur
+	dwarf
+	
+
+	Presagiath
+	Predator of the Sierra
+	Adult(?)  White Dragon, female
+	
+
+	Monks of Iohir
+	
+
+	
+
+	
+
+	The Cold Breath (Huldi)
+	Leader of the Monks of Iohir
+	Human(?), male. 
+	Looking for the Rimestone shards to cause a new ice age.
+	The Sacred Crows
+	
+
+	
+
+	
+
+	Armaros Eligor
+	
+
+	Male High Elf Wizard
+
+
+	
+
+	Rina Sarthona
+	
+
+	Female Half-elf Rogue
+
+
+	
+
+	Hefeic Icehelm
+	
+
+	Male Mountain Dwarf Cleric
+
+
+	Chainmail - scarred, cracks; Tattoos on his bald head
+
+
+	Mhaenal “Maw” Cargwyn
+	
+
+	Female Tiefling Ranger
+	
+
+	Kotio Etric
+	
+
+	Male Copper Dragonborn Barbarian
+
+
+	
+
+	Khagdaruhl
+	
+
+	
+
+	
+
+	Ambassador Udohi Greythane
+	Sponsor of the Party
+	
+
+	Sent the Sacred Crows on the Blind Goat Quest
+	High Justice Flintfall
+	Jester/Announcer
+	
+
+	
+
+	Lord Emperor Thundermaw VI
+	Emperor of Khagdaruhl
+	
+
+	
+
+	Ambassador Nym Perxidor
+	Ambassador to Dalasar Coast
+	
+
+	Chatty one
+	Colorful Wizards
+	
+
+	
+
+	
+
+	The Celadon Wizard
+	Mentor
+	
+
+	Mentor to Pagern (Not nice) 
+	Zhis’ta The Purple
+	Ring of Respect Champion
+	
+
+	Half drow… half spider…
+	
+
+	
+
+	
+
+	
+
+	
+
+
+
+
+
 01 - Prisoners
 Session Date:  September 9, 2024
 In-game Date:  Uncertain - Year 1246
@@ -2110,438 +2475,411 @@ ITS INITIATIVE – Combat vs. some Stranger Thing
          * ROUND 3:  Rhody sees the history of the Universe, then hits it with his pitchfork and Orcreaver, missing it with the pitchfork. Lucerion hits with his swords then heals himself with Lay on Hands. The stars burn him for more damage. The creature sends Albross to space with his nub, but Albross doesn’t come back frozen. The tentacles open up again as Stardust covers Pagern, Albross and Rhody. Albross goes down. Caelion casts Mass Healing Word, bringing back Albross. He attempts to Toll the Dead, succeeding. Albross brushes the stars off and casts Armor of Agathys. Pagern sees the history of the Universe and is teleported right next to the creature
          * ROUND 4:  Rhody attacks the creature, which uses its reaction to swap place, causing Rhody to attack Albross.  Lucerion brushes off the stars and Misty Steps to a spot close to him. The creature freezes Pagern in place then tries to breathe the stardust breath on Albross, Rhody, and Caelion but misses. He starts to run, tricking Rhody into attacking Albross again. Caelion casts Spirit Guardians, shredding the creature to bits. Combat ends.
 – The Session Ends Here – 
-37 - Name
+37 - Taking the Fight to Iohir
 Session Date:  June 15th, 2026
 In-game Date:  22nd of Paramor, 1246
 Starting Location:  Khagdaruhl
 Rimestone Pedestal Room
-We start in the Rimestone room, a large semi-circular room, where we finished the combat in the last session.  Pagern recognizes it as a temple dedicated to noone, the Rimestone Temple.  The walls have black frozen branch-like tendrils that are frozen.  There are two dead dwarven guards that accompanied Master Hulei (Cold Breath).
-We make it the Dalgurn, watcher of the stone.  He opens the passage to the throne rooms.  The Lord Emperor and his Ambassador 
+We start in the Rimestone room, a large semi-circular room, where we finished the combat in the last session.  Pagern recognizes it as a temple dedicated to noone, the Rimestone Temple.  The walls have black frozen branch-like tendrils that are frozen.  There are two dead dwarven guards that accompanied Master Huldi (Cold Breath).
+We make it the Dalgurn, watcher of the stone.  He opens the passage to the throne rooms.  The Lord Emperor and his ambassadors are in the room.  We tell him that Master Huldi took the last pieces and left using his magical “cold breath” ability to travel through the mists.  The Lord Emperor says he needs to consult with his ambassadors about the situation.  He says that there is an Arcane Waypoint that goes between Khagdaruhl and Iohir Monastery.
+We are escorted out of the Great Hall and we go to our quarters.
+We see a monk of Iohir that is a disciple of Master Polar Snake.  The other Master is Icy Sow.  Lucerion told the monk that Grandmaster Huldi got the Rimestone from Khagdaruhl. With that knowledge, heads to the Arcane Waypoint, which we learn is in the Great Hall.  We head back to our quarters and rest.
+After a long rest, we go to the Great Hall to meet with the Lord Emperor. As we step in, we see a court jester, but more like a punching bag for the Lord Emperor. He says that some of the monks are innocent, and brings out the disciple that we recently saw that he had interrogated as evidence.  He calls forth 2 duergar guards, one robed and one in full plate.  He asks the guards to escort us to the arcane waypoint.  Rhody recommends that the dwarves also get the Sacred Crows.  
+(We hear the jester being beaten by the Lord Emperor)
+We go get supplies for Revify and Greater Restoration.  When we return, we see the Sacred Crows being informed.  We get to the Arcane Waypoint and find that Cold Breath has killed the previous guards there.  We use the teleportation circle and appear in Iohir. It’s blizzarding, we can only see about 30 feet ahead of us. 
+We arrive at Iohir Monastery 
+We’re on a center island inside a crevice in the mountains, with bridges connecting to 6 other islands that go into the mountainside. Underneath the islands are moving chunks of ice. The Sacred Crows go through the teleportation circle as well.  
+Rhody casts Locate Object and focuses on the Rimestone.  He says we are basically standing over the rimestone.  We notice a snowflake indentation on the bell.
+We decide to go to one of the huts that the arcane waypoint guide said is likely a master.  We tell the Sacred Crows to head to the other hut to the left of that one.
+Albross goes invisible and scouts around.  Caelion moves over to an island off to the left of the area we were at.  Caelion sees a small statute on this island.  There was wording beneath the shrine that says “May luck be with you.”  There is a levitating man in a shrine type of setup.  As he studies it, he sees a small pool, with gold coins in it.  Caelion tosses a gold coin.  We believe there are people in the hut, but most of the party goes to the island and tosses coins for luck.
+We decide to go into the room.  Master Polar Snake invites Rhody in and tells us we are just in time for a lesson.  After a bit of observing, we notice he has an amulet that looks like a piece of the snowflake.  We try and leave, and they attack.
+INITIATIVE – Combat vs. Polar Snake & His Monks
+         * ROUND ONE:  The Polar Snake casts a Wall of Ice, hitting Caelion.  He then attacks Pagern with a Critical Hit.  Rhody hits him.  Albros hits with Guiding Bolt.  Lucerion swings four times and misses.  Pagern casts Fireball, hitting him.  Caelion heals himself and casts Inflict Wounds on one of the monks.
+         * ROUND TWO:  The Polar Snake points his staff for a Cone of Cold against Rhody.  He then heals himself and then swings at Rhody.  Rhody hit the Polar Snake.  Albross hits one of the monks with an Eldritch Blast, killing it.  Lucerion slashes at the Polar Snake, hitting 3 times.  Pagern kills the Polar Snake.  Caelion heals Pagern.  
+         * The monk misses.  Rhody kills it.
+We take the snowflake amulet pieces (2, 3, 4, 7).
+We decide to head towards the hut that the Sacred Crows were at to tell them what we found out.  We get pieces 8 and 6.  We still need 1 and 5.
+We head back to the building that was to the right of the building that had the Polar Snake.  We investigate the outside and find nothing, so we bust in the front door.
+INITIATIVE – Combat vs. Polar Snake Monks
+         * ROUND ONE:  One of the trainers leaps over us and dies as Rhody and Lucerion use Reaction Attacks to slice him down.  Two other trainers come up and attack, hitting Lucerion.  Lucerion swings, but only lands one attack.  Pagern casts a Fireball in the hut and kills most of the monks.  Albross misses with Eldritch Blast.  Rhody attacks and misses.
+         * ROUND TWO:  The monk trainers attack and hits Rhody.  Lucerion takes down the bloody one and hits the other.  Caelion heals Rhody and casts Vicious Mockery on the monk, who saves.  Pagern casts Firebolt and the monk uses Shield to block it.  Albross kills the last monk.
+We search around and find nothing.  So, we head back to the building and work our way back to the middle, and across the bridge to the other island.  There we find a large monk with a bell that knows we killed one of his monk brothers.
+INITIATIVE – Combat vs Hand of the Cold Breath and a summoned Translucent Brother.
+         * ROUND ONE:  He jumps towards Rhody and hits.  He moves around as Caelion attacks with Spirit Guardians.  Albross misses.  The translucent brother comes up and attacks Albross.  Lucerion attacks the translucent brother, which is resistant to piercing and slashing.  Pagern casts Fireball.  Rhody moves up and attacks the translucent brother.
+         * ROUND TWO:  He runs up and punches Caelion, hitting on the second attack.  He moves over to Rhody and misses.  Caelion casts Spirit Guardians again, with the Hand using his reaction to get away.  Albross casts Chill Touch to kill the Translucent brother.  Lucerion runs towards him and swings, hitting several times.  Pagern shoots a Firebolt and hits.  Rhody runs up and hits with Orcreaver.  
+         * ROUND THREE:  He advances towards Albross, and unloads, hitting, incapacitating and kicking him off the island into the water.  Caelion chases him around with his Spirit Guardians.  Lucerion kills the Hand.  Pagern comes over and levitates, grabbing my Albross’ and reaching up for Lucerion to grab him.  Rhody comes over to assist
+         * ROUND FOUR:  We move over, Lucerion uses Channel Divinity to increase his Athletics and pull Albross up.
+We take piece 1 of the snowflake amulet and attach it.  The Hand had a tome.  We went to the last building that the Icy Sow is in and we found the Sacred Crows had gotten there.
+– The Session Ends Here – 
+38 - Just the Tip
+Session Date:  June 22nd, 2026
+In-game Date:  22nd of Paramor, 1246
+Starting Location:  Iohir Monastery
+Iohir Monastery 
+We proceed to the building where we believe the Icy Sow to be in, and we hear the sound of fighting; we presume it's the Sacred Crows and the monks fighting.  Rhody kicks the door in.  We notice most of the Sacred Crows are covered in blood, with a pile of dead monks.  We enter at the last moment of the battle, with the Sacred Crows having won the fight.  We catch up with Sacred Crows and get the last piece of the necklace we need.  The room is full of weapons and sparring rings.  
+We find a magical scimitar (+2) that Lucerion takes.  We find out that Pagern’s staff is a Staff of Frost.
+Beneath the Monastery
+We put the necklace together, hit the bell and a 15 foot wide pit with stairs that spiral along the wall.  Albross turns invisible and scouts ahead.  The pit descends 100 feet.  The floor is ice.  There is a long dark hallway and a statue in a monk pose holding unlit lanterns in each hand.  We head down the stairs with care, as it’s getting slippery.  The hallway is 50 feet before we get to the monk. Lucerion and Rhody lead the way as we go down the hall. 
+We move down the hallway.  The walls are covered with about a foot of ice.  The floor has crushed ice where there are footprints.  As we get close to the lanterns, they light up with blue light.  We find the statue is standing at a fork, with a hallway going left and one going right.  The Sacred Crows go left and we go right.  As we pass the statue, the lanterns snuff out and a cold wind rushes through us.  The hallway behind us, up to the statue, is filled with ice.  We move forward.
+Room of Detachment
+Ahead, a room opens up to a 50 feet room and a large still pool, being fed by a waterfall on the other side of the room.  There is a tunnel off to the left, about 15 feet or 20 feet away from where we enter.  There is a flat stone rock near the center edge of the pool.  It appears to be a bundle of twigs with berries on it.  The pool is about 5 to 10 feet deep.  Caelion feels a sense of comfort, and he notices writing behind the fall that says “Detach yourself from attachments to be at peace”.  The stone is sacrificing for a boon.  Pagern gives and gets a short rest.  Caelion gives all his money (40p, 1369g, 2234s, 89c) and gets the benefits of a long rest.
+The Room of Bells
+The hallway leading out heads down a hallway to a large square room.  There is debris, stones, ice, dead snakes, etc.  There are bells in each corner. There is a large archway on the wall to the left.  Rhody checks for traps and things feel off.  Pagern floats up to the bell and notices runes that nobody can read.  Lucerion piles up the snakes in the far corner and heads to the archway.  Lucerion pushes his hand through and it closes with stone, blocking the path.  Stone also blocks the other path.  Things get tense and it’s Initiative.
+         * ROUND 1:  Caelion sprouts wings and flies up. We all take damage; different types.  Albross picks up a rock and takes damage.  Rhody runs to stand under a bell that is giving off greenish light.  Pagern shoots a firebolt at the bell that is glowing light blue.  Lucerion moves to the bell glowing slightly red.
+         * ROUND 2:  Caelion moves to the red bell too and tries to dong the bell.  We run around doing damage to the bells
+         * ROUND 3:  More of the same … need to hit the bells with the type of damage they do.  Albross gets the last one.
+The doors open.  Caelion heals us with Mass Healing Word.  We head down the hallway past the arch.  The hallway curves.  We see a shadowy mound sitting in the middle of the hallway.  Rhody notices the mound moving in a pulsing way.  We move up and see a large black fox with a saddle.  Rhody starts talking to the fox.  The fox reveals that he’s the mount of the Coldbreath.  The fox is named Dearth.  We attack the fox.
+         * ROUND 1:  The fox charges and hits Rhody and Lucerion, knocking us prone. Rhody attacks, hitting once.  Caelion heals Lucerion and attacks with necrotic damage.  Alboss hits with Edritch Blast, knocking him back.  Lucerion drinks his potion of Giant Strength and attacks, hitting three times.  Pagern hits with a Fire Bolt.
+         * ROUND 2:  The fox claws and bites Lucerion, double Critical Hitting, and dropping Lucerion to the ground (with zero hitpoints).  Rhody attacks and hits.  Caelion heals Lucerion and uses Sacred Flame to hit the fox.  Pagern drops the fox.
+The fox died in ichor. We proceed down the hall. We enter a room that I can’t hardly describe. The room is about 100 feet across, a natural circular room.  At the top is a statue of monk arms holding two large saucers held by chains from the arms. There is a wind bridge leading to the first saucer. We move to the first saucer.  Coldbreath is far across and makes some claim about taking over the world with cold.  We attacked him.
+         * ROUND 1:  He grabs the Rimestone and unfreezes the plates, making them seem like we are on scales.  He moves to the opposite plate.  Albross drinks a potion of flying, moves to the side and fumbles an Eldritch Blast.  The plate the party is on drops 30 feet down.  Pagern levitates and casts Wall of Fire around Coldbreath.  Lucerion and Rhody hold their attack.  Caelion casts Freedom of Movement and tries to climb the chain but falls.
+         * ROUND 2:  Huldi (Coldbreath) escapes the ring of fire. He hurls a blade of ice at Albross, hitting.  Albross shoots Eldritch Blasts, hitting.  The plates drop, dropping 30 feet and being colder.  Pagern casts Fireball.  Huldi throws an Ice Blade at Albross.  Lucerion casts Haste and climbs the chain.  Rhody uses a potion of Gaseous Form.
+         * ROUND 3:  Huldi uses the Rimestone to attack Albross, but misses.  Albross summons a Celestial defender next to Huldi.  The celestial attacks Huldi, who parries the blow.  Pagern levitates and casts Chromatic Orb and misses.  Huldi hits the Celestial, killing it.  Lucerion climbs up and moves across the arms towards the other platform.  Caelion climbs the chain he is on.  Huldi throws and ice blade at Albross and hits.  Albross moves and uses Eldritch Blast, and Huldi deflects.  Pagern shoots a Firebolt.  Lucerion climbs down a hits once.  Rhody moved.  Huldi hits Lucerion.  
+         * ROUND 4:  Huldi moves around and freezes Lucerion.  Albross misses with Eldritch Blast.  Huldi backhands Lucerion. The other plateau moves up.  Albross, who moved close to the walls, is affected by tendrils that emerge from the far wall as a floating mass of tendrils with eyes (similar to a Beholder without a central eye).  Pagern shoots Huldi with a Firebold.  Lucerion breaks free of the paralysis.  Rhody casts Hunters Mark on Huldi and attacks.  Caleion climbs on the arms holding the chain, heals Lucerion with Healing Word and hits Huldi with Sacred Flame.
+         * ROUND 5:  Cone of Cold was cast from Huldi’s Rimestone, damaging Pagern and Rhody.  The plateaus shift.  The Eldritch Horror  attacks.  Lucerion Crits and uses Divine Smite.  Huldi grabs Lucerion’s Vicious Shortsword, striking the blade.  Rhody hits.  Huldi goes after Lucerion’s blade and beats on it.  Caelion moves towards Pagern and heals him, but takes damage from the curse.  Huldi strikes the Vicious Blade and breaks it.  
+         * ROUND 6:  Huldi reaches out at Rhody and hits.  Albross Critical Fails.  The plateau drops.  The Eldritch Horror attacks, beams fly.  Pagern banishes the Eldritch Horror.  Lucerion hits a couple of times.  Huldi hits Rhody.  Rhody drops a Hunter’s Mark and then Critically Hits Huldi, and comes across with another hit.  Huldi hits Rhody, dropping Rhody.  Caelion heals himself.    He hits Lucerion.
+         * ROUND 7:  Huldi hits Lucerion again and again and again.  He punches Rhody while he’s down and hits.  He misses Lucerion while Lucerion.  Albross attacks and falls down to our plateau.  Pagern moves forward and kills Huldi.  Lucerion losses his turn being stunned
+         * ROUND 8: We move around. Albross and Rhody are down. The cold bites at the 3 on the lower platform as The Sacred Crows arrive through the other entrance. Lucerion finds out Rhody is dead and moves to give Albross 1 hit point. Caelion shouts down to the bottom, telling everyone to stay on the platform. 
+         * Round 9: The platform rises 45 feet. The Sacred Crows move to the edge of the platform ready to follow directions. Lucerion runs and grabs the Rimestone.                                        
+         * Round 10: the platform rises another 45 feet, leaving the cold wind. Caelion rushes to cast revivify on Rhody
 
 
 – The Session Ends Here – 
-
-
-🧑‍🤝‍🧑 Notable NPCs
-
-
-Name
-	Importance
-	Description
-	Notes
-	Alasfolen - The Slave Camp
-	Mylaerla (My-leer-la)
-	Slave Keeper
-	Female Elf
-	The Mistress
-	Sitmus Runegrip
-	Slave
-	Male Dwarf
-	Male Dwarf
-His tribe sent him to find help
-	Lagakh Morn
-	Slave
-	Female Orc
-	Worships The One-Eye
-Lucerion’s babe
-	Oskard
-	Slave
-	Male Bugbear
-	Loner / wood hermit
-	Azer Launce
-	Slave
-	Male Human
-	Guard in Gevakaln
-	Halynor Caifir
-	Slave
-	Female Half-elf
-	Noble’s daughter from Climbor
-	Lyeneru Olokas
-	Slave
-	Female Wood Elf
-	Speaks a language from a different land
-	Caifir Family of Climbor
-	Elderman Heilcaena Caifir
-	Climbor
-	Female Elf
-	Elderman
-Halynor’s mom
-	Inriel 
-	Climbor
-	Male
-	Trusted Ally
-Lurch, too tall to tell race
-The Caifir’s butler
-	Alavara
-	Climbor
-	Female Elf
-	Maid at the Caifir Estate
-Lucerion talked her up a bit
-	City of Climbor
-	Cud Thongen
-	The Hole in Climbor
-	Male Half-Orc
-	
-
-	Colet 
-	The Two Moons
-	Male Human
-	
-
-	Amelnia
-	The Two Moons
-	Female Human
-	Bar wench
-	Lady Roysia Coarsepetal
-	The Drunk Doves
-	Female Half Elf
-	Wannabe Adventurer and young Noble. Hired us to find a sword in the Hole of Climbor 
-	Rober Gerbold
-	P’n’S
-	Male Human
-	Owner of the P’n’S leathershop
-	Colbath’s Keep 
-	Noble family that has a keep outside of Climbor
-	Victor Colbath
-	Noble
-	Male Elf
-	Keep southeast near mountains
-Lost wife and sons to some disease
-	Eva Colbath
-	Noble’s daughter
-	Female Elf
-	Victor’s daughter and last remaining family member. Currently dying of an unknown disease.
-	Neha
-	Wizard
-	Female
-	Wizard keeping Eva Colbath alive by freezing her in ice (Cold Breath disciple probably). Fled into the mountains (east).
-	Vallen Greensill
-	Priest
-	Male Human
-
-
-	Priest for Lord Colbath
-loyal to the Lord and does not like the Cold Breath cult. Informed us about the Bone Marigold. 
-	Abdule
-	Colbath’s Keep
-	Male Human
-	He’s dead
-	Raymond Barta
-	Colbath’s Keep
-	Male
-	The “champion” bound to Eva
-	Paramond
-	Colbath’s Keep
-	Monk
-	Follower of the Cold Breath
-	Volmer Qiharice
-	
-
-	Elf
-	Flower Hunter (Dead)
-	The Winged One’s Group (Flower Cave) 
-	Sirn Zuss
-	
-
-	Kobold
-	Sent the other kobolds to scout around outside the cave. Which we killed most of. Is now dead.
-	Aishka The Brazen
-	Took treasure
-	Blue Halfdragon
-	Much tougher looking than our dragonborn. Lots of Breath weapon (NO REALLY … A LOT). 
-We weren’t able to kill him and let him go.
-	Cult of Verander 
-	Cult that tends to be underneath cities, worshipping an elf named Verander
-	Peargrain Crawbert
-	
-
-	Male Human
-	Cousin of the Daeloris. Scrawny
-Hiring muscle
-Met his end being thrown from the bridge
-	Lilian 
-	
-
-	Female
-	CV Hunter
-	Orc Fort
-	Chief Sharpmire
-	Orc Leader
-	
-
-	
-
-	Knight Ligart
-	
-
-	Male
-	Met on way to Witguard
-	Saildreith (Blair)
-	
-
-	Adult copper dragon
-	
-
-	Ana Belen Sandoval
-	
-
-	
-
-	Agent from Pelveron, the Dalasor Coast territory
-	Witguard
-	Ola Gretel
-	Witguard
-	Half Elf Female Guard
-	Charisma 19
-	Gregory Gregorson
-	
-
-	Little kid
-	He is taking us for a hike
-	Raul Nebe
-	
-
-	
-
-	Ola’s Boss
-	Vilihame Oddnel
-	Magistrate of Witguard
-	
-
-	
-
-	Sable Shadows
-	Jasper “Five-Fingers”
-	Hunting Lozire
-	Tiefling (rogue?) 
-	Mercenary hired to hunt down and collect from Lozire for her debts. His posse was killed and he escaped ‘promising’ to send the boss off our trail
-	Seventh Company of Paendley
-	Miss Ade
-	
-
-	
-
-	Member of the Paragon Tear
-	Ralajyre
-	
-
-	
-
-	Member of the Paragon Tear - Recruiter / Trainer
-Miss Ade’s tutor
-	Tralar
-	South of Witguard
-	
-
-	Went crazy and fled into the encampment’s cave
-	Captain Dorralei
-	->
-	Captain of the 7th
-	
-
-	Other … 
-	Masked Man
-	
-
-	
-
-	First met at cabin (Session 3)
-Encounter when looking for 7th Co. (Session 21)
-	Elzz Ebme
-	Magic item merchant
-	Little Wizard (Goblin)
-	Found on the way to find 7th Co.
-	Nomadic Tribes of Yag’vur
-	Hol’gardur
-	Crabuld & Ondus Runegrip
-	
-
-	Young cousins, dwarves
-	
-
-	Fomeck Runegrip
-	Elder of Hol’gardur
-	dwarf
-	
-
-	Presagiath
-	Predator of the Sierra
-	Adult(?)  White Dragon, female
-	
-
-	Monks of Iohir
-	
-
-	
-
-	
-
-	The Cold Breath (Huldi)
-	Leader of the Monks of Iohir
-	Human(?), male. 
-	Looking for the Rimestone shards to cause a new ice age.
-	The Sacred Crows
-	
-
-	
-
-	
-
-	Armaros Eligor
-	
-
-	Male High Elf Wizard
-
-
-	
-
-	Rina Sarthona
-	
-
-	Female Half-elf Rogue
-
-
-	
-
-	Hefeic Icehelm
-	
-
-	Male Mountain Dwarf Cleric
-
-
-	Chainmail - scarred, cracks; Tattoos on his bald head
-
-
-	Mhaenal “Maw” Cargwyn
-	
-
-	Female Tiefling Ranger
-	
-
-	Kotio Etric
-	
-
-	Male Copper Dragonborn Barbarian
-
-
-	
-
-	Khagdaruhl
-	
-
-	
-
-	
-
-	Ambassador Udohi Greythane
-	Sponsor of the Party
-	
-
-	Sent the Sacred Crows on the Blind Goat Quest
-	High Justice Flintfall
-	Jester/Announcer
-	
-
-	
-
-	Lord Emperor Thundermaw VI
-	Emperor of Khagdaruhl
-	
-
-	
-
-	Ambassador Nym Perxidor
-	Ambassador to Dalasar Coast
-	
-
-	Chatty one
-	Colorful Wizards
-	
-
-	
-
-	
-
-	The Celadon Wizard
-	Mentor
-	
-
-	Mentor to Pagern (Not nice) 
-	Zhis’ta The Purple
-	Ring of Respect Champion
-	
-
-	Half drow… half spider…
-	
-
-	
-
-	
-
-	
-
-	
-
-
-
-
-
-📍 Quests
-Primary Quests
+39 - Why'd You Want To Hit Me With A Slushball, Man?
+Session Date:  July 13th, 2026
+In-game Date:  22nd of Paramor, 1246
+Starting Location:  Iohir Monastery
+Iohir Monastery 
+Caelion asks the Crows if they can revive Rhody, but they decline. Caelion casts Revivify on Rhody, bringing Rhody back up. Rhody wakes up and sees Lucerion and Caelion. Caelion also casts Mass Healing Word, healing the party up. Pagern has his staff identified by Armaros the Wizard, revealing that it’s a Staff of Frost. His book is also identified as a Tome of Leadership and Influence. Lucerion attempts to break the Rimestone with his bare hands, but he’s unsuccessful. It’s freezing to the touch, so Lucerion puts it into his bag. The two parties leave via the route that the Sacred Crows took. It mirrors the route that Wyrm’s Bane took. There are freezing cold winds in one room, indentations of giants in the walls, and one room full of ice. They arrive at the main hall with the wall of ice gone. 
+Back in Khagdaruhl
+They make their way out towards Khagdaruhl via the teleportation circle. They enter the great hall and are escorted to the Lord Emperor’s throne room. The Rimestone is covering everything around them in frost. The Lord Emperor agrees to smash the Rimestone and place the pieces back. Lucerion is given a new sword from a guard. Purple blood and ichor cover the walls, Khagdaruhl has been under attack. A duergar knight volunteered to let his home be used by Wyrm’s Bane and the Sacred Crows, and they get a long rest. Pagern gives Albross the Tome of Leadership and Influence. 
+We are not summoned on the first day. Lucerion and Caelion go to the gem shop to buy diamonds, then visit the blacksmith to check on his armor (it’s a work in progress). Albross goes to the weaponsmith to see if Lucerion’s vicious weapon could be reforged. The Weaponsmith recommends going to the Great Forge. Pagern and Rhody visit the magic component shop. Rhody asks for a component for the Summon Fey spell, and pays for it in advance to get it the next day. Pagern orders some paper and ink for spell scribing. Albross goes to the Great Forge, where he sees a massive black anvil the size of his daddy’s covered wagon. He asks forge master Hultgrum to repair Lucerion’s sword as he’s currently working on an axe. He provides the weapon to him, and the forge master lets him know it would take time. He describes a magic sword that was destroyed and his goal of restoring it to its former glory, though he only has the hilt currently. The silver hilt is wrapped in red leather, with what remains of the blade being black. It’s the sword of the Orc Flayer who slayed Orcs which paired with Orc Reaver. Holtgrum says the name of the sword is Kretopulus. 
+It’s the 24th of Paramor
+Albross returns and lets the party know about what the Blacksmith said. They get the pieces and agree to take them to Hultgrum tomorrow. We get a long rest, and split up to get our things. Pagern and Rhody go to the magic shop to get their components, Caelion and Albross go to the great forge to show off the pieces of the sword. Caelion pulls the pieces out and Hultgrum immediately recognizes them as authentic, putting them together. Caelion asks about the sword, Hultgrum says it was the Flayer’s primary weapon that was used to slay thousands of orcs. Caelion asks to hold on to the pieces, Hultgrum offers that Caelion leave the pieces here so he can repair what he does have. Caelion agrees, leaving the shards with him and asking the forgemaster to spread word of this action. Hultgrum begins the work of repairing Kretopulus.
+Later that night, Armaros speaks with Pagern about the Rimestone. He lets Wyrm’s Bane know about the blizzard around the Foothills. Pagern goes to cast Identify. It is the strongest magical item he’s ever identified, with multiple schools of magic sensed. He also sensed that the attunement process is incredibly dangerous. Pagern casts Divination to see if attuning to it would be the correct move. He receives a vision of him standing with the Rimestone, and making a blizzard using it then removing it. Pagern hands Lucerion the Rimestone, and he begins attuning to it. His red hand starts turning pitch black like frostbite, but is able to successfully attune to it. Lucerion emits a cold aura that snuffs out flames. He performs a ritual with the Rimestone, as we all wait to see what happens. 
+We debate whether or not to get the Rimestone to the Lord Emperor. Pagern identifies the scroll case and sees there is intense abjuration magic defending. We realize there are invisible roots growing around everything. We bring the Rimestone to the great hall and show the captain of the guard the invisible roots. We enter the Throne Room and see the armorsmith Moltenfist with his completed Plate Armor, which he gives to him. The Lord Emperor explains that if the pedestal and the Rimestone is placed closer to Zyvic’Noc, it’ll help keep the eldritch threat contained. The throne is moved and we make our way down again.
+Lucerion pauses to perform another ritual with the Rimestone. Wyrm’s Bane sees Albross’s brother through the Rimestone, he seems to be in Gevakaln but he’s ok. We continue down, seeing all the golems that have broken out of the ice. Fortunately they were on standby mode and were not aggressive. We move past them, and go down to see the ancient dwarven city, revealed by the melted ice. We continue down the room to where the aberration was. We see that there are drag marks from where the pedestal once was, towards where the creature was. We see 3 dead dwarves. Every couple of feet as we continue forward we walk over dead dwarves,  noticing cuts and holes around their bodies, blood coming out of their bodies. Invisible roots continue to writhe around in the dead bodies. We hear creepy whispering. Albross goes invisible and sneaks ahead, with a flaming golem going up ahead with him. He feels an energy approaching, as suddenly the whispering becomes screaming in his head. Albross and Rhody feel brain splitting pain, Lucerion suddenly can’t see anyone else, Caelion’s perspective from his right eye becomes Rhody’s perspective. Lucerion goes charging down the hallway, running 600 feet. We notice a large 50 foot long stone bridge overlooking a stone chasm. On the other end of the bridge we see what looks like a large igloo. Down at the bottom of the pit are old skeletons  that seem like they were running from the igloo when they fell in. 
+Suddenly Lucerion starts casting spells (Detect Magic, Divine Favor and Cure Wounds), Rhody casts Cure Wounds, Cure Wounds, Hunter’s Mark, Charm Person, Cure Wounds, then Misty Step, which sends him off the edge into the spikes. Albross casts Cure Wounds on himself multiple times. Caelion casts Shield of Faith, Command, and Guiding Bolt. We move on to the other side of the bridge, Albross attempts to recover using magical cunning, though its difficult with Lucerion dragging him along. We walk forward slowly, passing by dwarven bodies. Everything around us is made of ice. A few hundred feet ahead of us we see a dome like area.
+ Inside we see a tipped over pedestal and a lot of dead dwarves. We see a large insectoid creature, about 12 ft tall, with branch-like features. It makes clicking noises while holding a body. Pagern goes to cast detect thoughts, but feels as if his thoughts are shielded until the creature looks at him and communicates with him mentally. He says we’ve been corrupted by his master and sees a flowerpot with a large eyeball, though the creature says he’s all around him with the roots. He introduces himself as Admiral Xezev from the Astral Plane. He’s curious how such a powerful creature was frozen, and says his master wants it free. 
+Lucerion sets the pedestal upright and Xezev tells him to place the Rimestone. Xezev goes to cast a spell on Lucerion and we roll initiative. 
+         * ROUND 1: Xezev attempts to modify Lucerion’s memory but fails. He swings at Lucerion and Rhody trying to grab them, and grabs Lucerion with a critical hit. Caelion casts Dust of Suleiman, Albross gets grappled and misses a chill touch. Rhody strikes with Orc Reaver, and Pagern attempts to cast Banishment but it fails. Lucerion uses the Rimestone to cast Wall of Ice, forcing the creature into the middle
+         * ROUND 2: Xezev attacks Albross and Lucerion, then hits Albross with a psychic branch attack. He then vanishes from their view. Caelion maintains concentration on his spell. Albross drinks a potion, Rhody summons a Fey Spirit that looks like a Fowl.
+         *  ROUND 3: Lucerion attacks Albross, possessed by the creature. Albross uses Hellish Rebuke, causing Lucerion to drop the Wall of Ice. Caelion casts Mass Healing Word, raising Albross. Albross casts darkness and runs out, claiming Lucerion is possessed. Rhody holds an attack for when things become clearer. Pagern holds his attack. Possessed Lucerion runs out and says we simply have to end the possession on Albross and fix the pedestal.
+         * ROUND 4: Caelion tries to figure out who’s possessed, but can’t tell.  Rhody approaches Albross, to grapple him, thinking he’s possessed.  Rhody got hurt by Albross’ armor.  Rhody then moves to Lucerion to grapple him to start tying him up.  Albross says “Read our thoughts to know who’s real”.  Albross then takes the Dodge action.  Pagern casts Detect Thoughts to sense the thoughts.  Lucerion is still possessed and holds his action for Cone of Cold
+         * ROUND 5:  Caelion takes the Dodge action.  Rhody moves Lucerion and the Cone of Cold goes off, hitting Caelion and Pagern.  Rhody’s fey creature hits Lucerion.  Albross moves into the sphere of darkness and casts Eldritch Blast, missing Lucerion.  Pagern casts Fireball, focusing on hitting Lucerion.  Lucerion Lays on Hands and then activates the Rimestone to Conjure Elemental
+         * ROUND 6:  Caelion casts Mass Healing Word to heal Pagern, Rhody and the fey creature.  Caelion then moves down the hall.  Albross moves to the wall to unfreeze the ice wall and fill his water elemental summoning.  Pagern casts Dispel Magic to disrupt the Conjure Elemental spell.  Lucerion moves up to Rhody and tries to hit with the Rimestone.
+         * ROUND 7:  Caelion asks Albross to drop the Darkness Sphere.  Albross casts firebolt to get water for his Conjure Water Elementals basin.  Rhody hits Lucerion as does his fey creature.  Pagern casts Fireball to hit Lucerion. Lucerion goes down and the Admiral reappears above his body.
+– The Session Ends Here – 
+9
+	Character level at end of the session
+	3
+	Sessions played at that level
+	40 - The Zeroes of Khagdaruhl
+Session Date:  July 20th, 2026
+In-game Date:  24th of Paramor, 1246
+Starting Location:  Khagdaruhl
+Beneath the Throneroom 
+Lucerion feels the power of Death Ward and pops up.
+Lucerion is in the Admiral’s body, surrounded by a blood red molasses type substance.  I feel the presence of Natafe. A hand pulls Lucerion out of the substance into open space, floating around. He sticks his head in and the walls start closing in. Black teeth form and go to bite down, but Lucerion snaps back to reality. 
+We pick up with the fight against Admiral Xezev.
+         * ROUND 7 (cont.):  Lucerion grabs his scimitar and stands up, casting Cure Wounds.
+         * ROUND 8:  Xezev reaches out and attacks Rhody.  Rhody is Grappled.  Caelion casts Guiding Bolt on Admiral Xezev.  Rhody hits Admiral Xezev with Orc-cleaver twice, Critically Hitting once.  Albross hits with an Eldritch Blast.  Pagern moves up, using Misty Step to get in range and fires Firebolt, hitting Admiral Xezev.  Lucerion stands up the pedestal.  
+         * ROUND 9:  Admiral Xezev pinches Rhody and follows up with an attack using his branch like mandibles.  Admiral Xezev follows up with another attack, dropping Rhody.  Admiral Xezev then moves towards Albross.  Caelion, half blinded, moves forward and casts Mass Healing Word on Rhody.  Caelion then casts Toll the Dead on Admiral Xezev, but it does not affect him.  Rhody stands up, casts Hunters Mark, and throws his pitch fork, hitting Admiral Xezev.  Albross uses Chill Touch to damage Admiral Xezev.  Pagern casts Fireball, sculpting it around the party.  A branch emerges from the wall when then hits Rhody, dropping Rhody.  Lucerion uses his action to put the Rimestone on the pedestal.  Blinding white light flashes across the room, knocking everyone unconscious.
+It’s the 27th of Paramor
+Pagern wakes up to see the mage from the Sacred Crows freeing the party from the ice. He looks around and finds the rest of the party is frozen in ice and unconscious. The Sacred Crows are chiseling the rest of the party out of the ice. Hours later the rest of the party is free and awoken. All except Rhody, who is now dead. The Crows say that the party has been missing for 3 days. Caelion casts Gentle Riposte on Rhody.  
+We make it out and to the throne room. The throne has been moved temporarily. The Lord Emperor is glad to see our return. Lucerion asks if it would be possible to have a cleric revive Rhody, and he agrees to summon the clerics from the clerical hall. 
+We go to get a long rest.  As the party prepares to revive Rhody, Lucerion questions if Rhody’s deal with Madam Mabel is still active.
+It’s the 28th of Paramor and Albross Contacts His Patron
+Albross prepares to contact his patron. Albross looks around as everyone but Rhody disappears, and then Rhody is replaced with the fey spirit he had summoned earlier, but winged. Question 1: Is Rhody still bound to his contract with Madam Mabel. One of the wings turns into a vine and stabs its own eye, the eye where Rhody usually wears his Monocle. Answer: Certain. Question 2: Does Rhody want to come back. Answer: uncertain. Question 3: How many days does my brother have? Answer: Stretch. Question 4: Has the Rimestone stopped Ziv’ik’nok from being a problem for now? Answer: Possibly. Question 5: Do the Sable Shadows know we’re coming? Answer: uncertain. The spell fades and Albross sees everyone again.  
+Pagern casts Divination. He asks if Rhody will still be bound to Mabel. His god says that the contract is a part of his soul. 
+Rhody in the Afterlife
+FLASHBACK - 4 DAYS AGO (when Rhody died):  Rhody opens his eyes in a field of grass, with many people walking around.  He sees the meadow he is in surrounded by a fence.  There is a pond there, with a lady he’s drawn to cleaning her feet in the pond.  They chat.  He finds out the woman is Madam Mabel.  She tells him that his soul is bound to the Feywild.  Time passes.  Later, he sees a unicorn on the other side of the fence.  Madam Mabel says she’s going to need something from Rhody soon.  Rhody gets on the unicorn.  The unicorn runs off … into the light, bringing Rhody back.
+The Celebration
+A guard comes to our door and invites us to the Lord Emperor’s Throne room, telling us to dress nice. We make our way to the Great Hall, where hundreds await our celebration. The Lord Emperor greets us and thanks us for our help. He lets us know Khagdaruhl will stay out of the war, that we’re welcome into Khagdaruhl at any time, and that his builders will help construct a tower anywhere in Orbansia. Finally, he gifts the party with the Legendary sword pieces, where it’s almost fully reforged except for the tip. He hands it to Lucerion, who feels that the sword is magically lighter than expected. Lucerion accepts Kretopolus.
+We celebrate.
+Where to Go Next & Contacting Allies
+After the party, we discuss what we want to be doing. Ambassador Graythane has offered to use a scroll of Teleport that he has been working on, although he is unsure of how effective it will be.  The party discusses if Saildreith the Copper Dragon (whom we rescued stretches ago) may be able to help. 
+Caelion casts Sending to Saildreith the Dragon:
+         * His message: “Great Saildreth, Orcs are invading. Request surveillance of Verallein, Nurador. Report back, we would owe you great favor”
+         * The dragon’s response: “Greetings. It's been a while. If you would like to redeem the horn for that blow, Witguard has gotten busy. It would be couple days”
+The next task is to try and warn the people of Nurador of the orc threat.  Lucerion describes Lady Phéhldra Lightgarde, the leader of Nurador, to Caelion in hopes that the Sending spell will reach her.
+Caelion casts Sending to Lady Phéhldra Lightgarde of Nurador:
+         * His message:  “This is Caelion,  Lucerion's friend. We have word that orc forces are on route to Nurador. Prepare your defenses, we are not able to aid.”
+         * The lady’s response:  “Very well. Orc forces are already on the horizon, we have already repelled attacks and taken refugees. Why would you send word if you are of no aid?”
+The party thinks it may be best to get the dragon to go to Nurador to help, so Caelion uses his Sending spell to reach out again.
+Caelion casts Sending to Saildreith the Dragon:
+         * His message: “Thank you will use horn, please aid Nurador. Signed deal with Lord Emperor to stay out of war. Lady Lightguard leads Nurador.”
+         * The dragon’s response: “Very well. You can blow the horn. As for the deal, the magistrate is needing signed proof. Have you met with the Sacred Crows? I await the horn.”
+Caelion casts Sending to Saildreith the Dragon:
+         * His message: “Will send document signed to Witguard, possibly crows, possibly messenger.”
+         * The dragon’s response: “Good. Witguard was planning an assault if needed into Sierra. The sooner the better.”
+With the new plan in place, Caelion reaches back out to the leader of Nurador.
+Caelion casts Sending to Lady Phéhldra Lightgarde of Nurador:
+         * His message:  “Your leadership is invaluable. We are calling in a favor. Saildreath the Copper will aid. May the gods have your back.”
+         * The lady’s response:  “I don't know who that is, I appreciate your assistance. When will he arrive? I know not how long we can hold out for.”
+Albross and Rhody go to get the Sacred Crows to discuss getting their assistance. We learn that the Crows were planning on heading to Witguard. When we tell the Crows we are going to Gevakaln, it seems to stress out Hefeic.  We learn that Armaros knows of a teleportation sigil  in Gevakaln, though it appears to be secret and through a painting in a thieves guild. 
+A Decision on How to Move Forward
+The consensus seems to be that the party heads to Gevakaln, though Lucerion wants to split and head to Nurador to protect his town. Caelion blows Saildreth’s horn and says “engage” as that echoes in the room. We get a long rest.
+The next morning, we leave our abode to find Ambassador Graythane. We find him eating a scone, and ask him about his scroll of Teleport, if he could send us to separate locations. He casts the spell, unfortunately not affecting the cleric and the rogue. The wizard now has the Witguard paperwork. The teleport has very unexpected results:
+         * Caelion, Albross, Rhody, Pagern, and Mawl arrive on an unrecognizable beach. 
+         * Lucerion, Armaros and Kotio arrive at a hill overlooking Nurador, with orc encampments to the side. 
+         * It is unclear where Ambassador Graythane ended up.
+– The Session Ends Here – 
+9
+	Character level at end of the session
+	4
+	Sessions played at that level
+	41 - The Mighty Jungle
+(🎶 A Weema Weh, A Weema Weh, In The Jungle, The Mighty Jungle, The Lion Sleeps Tonight…. 🎶)
+Session Date:  August 10th, 2026
+In-game Date:  29th of Paramor, 1246
+Starting Location:  Unknown
+Picking Up With the Teleported Crew on the Shore
+We’re on the shore, dark pillars of rock jutting out of the water. In the distance is a heavy fog and dark rain clouds. We are not in Gevakaln. Pagern doesn’t know of anywhere with a jungle by a beach. Caelion goes to heal us, but his healing spell feels slightly dampened. Albross feels the dark rocks are geometrically shaped but natural, like a cracked open geode. Caelion casts Sending to Ambassador Graythane:
+
+
+Message:  “We’re not in Gevakaln, you’re not here, we have Maw, What Happened?”
+Response:  “Oh no, the teleport failed, I wanted to stay in Khagdaruhl. Where-”
+We start walking along the side of the shore, going right. Rhody leads the way, looking for signs of life. As we’re travelling, a vine comes to life and grabs Pagern, throwing him into the ocean and we roll initiative. 
+         * ROUND 1: A large lizard with large flesh protrusions swims in the water, biting Pagern and pulling him unconscious into the water. Maw casts Hunter’s Mark on the Lizard and shoots it with an arrow. The vine attempts to grab Rhody, who dodges. Pagern is dying. Caelion sprouts his wings and begins to fly away, but the vine grabs him and throws him into the water. A Goblinoid sneaks up to the vine and stabs it. Rhody moves up to the tentacle and Crits it, killing it with his second attack.  Albross casts Healing Light on Pagern, then hit with Eldritch Blast.  
+         * Round 2: The Lizard releases a blast of acid, knocking down Pagern and Albross. Maw shoots again at the lizard. Pagern in dying. Caelion casts Mass Healing Word and Toll the Dead. The goblin steps out of the jungle and runs to the shore. Rhody teleports into the water and throws his pitchfork, which misses. Albross pulls out his Bowl of Commanding Water Elementals from his backpack and casts Armor of Agathys.
+         * Round 3: The lizard releases another blast of acid, knocking down Albross and Pagern again. Maw shoots, Pagern continues dying, Caelion casts Mass Healing Word and Toll the Dead again. The goblin runs to the beast. Rhody moves in on the giant lizard and stabs it with his pitch fork and slashes with Orcreaver, bloodying the creature. Albross casts a spell, but the lizard resists the effect. The lizard still swims away, ending the combat.
+We swim back to shore. Caelion heals Pagern and Albross. We tell the Gabuk what happened, he tells us we missed Gevakaln by a lot. He says we left by accident. The Gabuk introduces himself as Mr. Drimboort, his friends call him Kibbit. He lets us know we’re on the prisoner island just off of Gevakaln, known as Sciogost. Pagern knows that the island is uninhabitable except for the prison where powerful creatures like a Lich and a Pit Fiend reside. Maw lets us know Hefeic was here before becoming a cleric. Caelion asks Kibbit how long he’s been here, he says for about a stretch. Rhody asks Kibbit how he got here, he just said it involved swimming. Kibbit discusses plans to escape, including sneaking onto the ship the guards use. Pagern starts casting mending and prestidigitation, Kibbit strips. The Prison has 4 watchtowers, we discuss potential plans to escape potentially using things like Scroll of Polymorph or Summon Fey. Albross reaches out to his patron, who speaks through a crab. He asks if his brother is on the island, to which he hears no. He asks a clarifying question, he hears yes. He asks if there is another way off the island, it shines light into the jungle. We’re sceptical about going into the jungle, which Albross wants to do. 
+Rhody casts speak with plants, speaking to the trees by the shore. They are very animated and aggressive and Jamaican. The tree named Coco lets us know about the Lord of the Jungle and how he brought the trees to life. We argue between going into the jungle and into the prison. After a Short Rest, we decide to go into the Jungle. Rhody notices very large prints of wild cats. The plants are very large as well. We come across a stream, near a hunting ground for the animals. There are the same weird rocks by the stream. They’re gemlike. We ignore them for now and follow the stream. As we venture into the jungle, we get attacked by a giant snake. 
+         * ROUND 1: Rhody throws his pitchfork at the snake, critting and knocking it prone. It gets up and bites Rhody and attempts to poison Caelion. Kibbit hides and stabs the snake. Caelion attempts to cast Toll the Dead but fails. Maw crits in both ways. Albross casts Chill Touch, hitting. Pagern casts Misty Step.
+         * Round 2: Rhody slashes at the snake with Orcreaver. The snake breathes a poisonous spray on Caelion, Rhody and Albross, knocking out Caelion and blinding Rhody. Kibbit stabs the creature, killing it. Caelion wakes up with a nat 20. Combat ends
+Kibbit investigates the snake scales, which appear odd. He also takes a giant snake fang as a dagger. We continue by the stream, avoiding some plants fighting each other. We find a cave going down into the ground, with an orange-blueish bonsai tree above the tree. Albross looks out into the pit when a large vine with a flower blooming at the top that's the same color as the tree. 
+– The Session Ends Here – 
+9
+	Character level at end of the session
+	5
+	Sessions played at that level
+	42 - I Believe I Can Fly
+Session Date:  August 17th, 2026
+In-game Date:  29th of Paramor, 1246
+Starting Location:  Prison Island off the coast of Gavalkan
+We Are at a Pit in the Jungle
+A large flowering vine emerges from a pit that the group has come up on. 
+         * ROUND ONE:  Poisonous plants are around, poisoning the party. Pagern casts FIREBALL!  The flower grabs Rhody.  Albross hits the flowering vine.  It attacks Rhody, who gets gobbled up. Kibbit attempts to hide then throws his dagger. It attacks Albross but misses. Rhody melts (is damaged by acid) in the creatures.  Rhody casts Conjure Barrage.  The spores get denser, and Albross and Kibbit feel compelled to move closer towards the pit. Caelion casts Sacred Flame, then backs up and casts Healing Word.  Maw casts Hunter’s Mark and fires at it twice. The plant bites at Albross again, restraining him. 
+         * ROUND TWO: Albross casts Armor of Agathys and Eldritch Blast. The plant crits, swallowing him whole. Pagern casts Fireball, dealing massive damage. The plant bites at Kibbit, restraining him. Kibbit steadily aims and stabs the plant. It swallows Kibbit. Rhody attacks from the inside, hitting with Orcreaver.  Caelion casts Sacred Flame again. Maw shoots at it two more times, killing it.  The plant vine explodes.
+Rhody, Albross and Kibbit fall into the pit, catching themselves in various ways. We see a passageway that goes to the left and to the right. We see large scratch marks that could be made by a large cat, and the same weird geode-like rock. Kibbit goes to investigate the paths. Pagern, Caelion and Maw make their way down. Rhody starts cutting at the plant, looking to see if anyone else was swallowed.
+Kibbit sees 3 paths: one has walls that feel rock-like as expected with flora, while the other 2 (the ones going west) are made of a colder material. Kibbit investigates the material but is unsure what it is. Kibbit returns and lets the party know what he’s found. Albross looks and notices ore in the walls. Rhody investigates the plant and just finds skeletal remains of animals, including a large Rongri corpse. Pagern ritually casts Detect Magic. 
+Kibbit explores the northwest passage, finding 2 paths going north and south. He explores the southern path, seeing a giant spider in its web. There is more than 30 ft of webbing on the ceiling. He returns to the party. Pagern finishes his spell, noticing that the air glows with all 8 schools of magic. It intensifies slightly as he continues down the northern path. We prepare for a long rest as Pagern casts Alarm at the different entrances to the room. Kibbit and Caelion take the first watch, Kibbit asks what Caelion’s story is, and he explains the situation. Kibbit explains his backstory- he was going to take something back from a person who stole from his family, breaking into their house. Guards went into the house where he was hiding looking for him, and the guards mistook a child for Kibbit and killed him. He was sent here to serve for the death of the child. He stole a knife from the captain and has been stuck here ever since. 
+Maw and Rhody take the second watch. Maw spills the tea on the Sacred Crows: Kotio flirts with the women in the party all the time, Heffick keeps blabbering about the “better world” he wants to make, & the rogue has a smoking addiction. Maw says that she’s mostly in it for the money to fund her sister's tuition to a bard college. The sacred crows apparently always sleep in a magic hut conjured by Amaros.
+It’s the 30th of Paramor
+After the long rest, we notice that Maw is the only one that wasn’t able to get a rest.  Albross says that he doesn’t see any spiders and doesn’t know if they are there. Kibbit gets mad that Albross doesn’t believe him and tries to prove he’s correct. Rhody breaks up the argument and Kibbit goes to investigate the other path that is unnaturally warm.
+He walks into a large cavern and hears moving water to the north east down a branch in the cave, but it is too far for him to see. The cavern extends to the west beyond his cone of vision. After walking along the south of the cave, Kibbit sees another path extending to the south. There is a large “stoney mound” in the north west corner along the edge of an underground pond. The “stoney mound” is actually a large pile of coins and valuable gems. It is the most amount of money anyone in the party has ever seen. At that point, the gems in the pile start moving and form into a large dragon shape. It proclaims itself as Zeldrigos, the Indomitable Serpent. 
+Zeldrigos says that the island is its domain and no one is allowed to leave the island. It has made a deal with the people who run the prison to allow them to come and go. Albross is able to deduce that this is a dragon made of Jacinth, which is a reddish brown gem. Esadi the Herrying is someone that Zeldrigos made a deal with and he’s not happy about that. She’s been using the storm to cause shipwrecks, and he doesn’t want to talk to her in fear of losing his gem. We agree to go talk to her, and he gives us a bag of wind in order to get to her tower in the clouds.  He takes us out of his lair, keeping Maw as collateral. 
+To the Tower of Esadi the Herring
+We open the bag of wind and shoot into the air.  As we ascend, we notice a marble tower that we are heading to.  We float to the marble tower, landing on the platform top of the tower with a roof.  The platform is decorated with a chessboard floor, vines with grapes, incense, chairs, etc.  We land and the incense is too strong (giving us Disadvantage on Perception checks).  Kibbit grabs a bunch of grapes and pours some wine. Pagern ritually casts Detect Magic, Kibbit explores the outside of the tower but is having a tough time. The wine is enchanted, the censer has transmutation, enchantment and illusion, and there is illusion magic all around. We close the censer, and suddenly we’re magically transported to another plane of existence. 
+We feel like we step out of a painting of moving clouds, into a 30 x 40 room, where there is an iron statue of a man with a sword and shield. We see a painting on each of the four walls:  the one of moving clouds, one of a large pile of gold, one of a desert oasis, and a painting of a luxurious bed room.  Caelion touches the painting with the treasure and the statue man attacks … It's an Iron Golem.
+         * ROUND ONE:  Caelion casts a Dust of Suleiman, damaging the golem. Pagern casts Wall of Fire, which appears to heal the golem. It approaches Caelion and hits him twice, dealing massive damage. Kibbit hits it with his knife. Albross casts Chill Touch, keeping it from healing. The golem looks at each person that damaged it.
+         * ROUND TWO:  Caelion casts Cure Wounds on himself.  Pagern casts Cone of Cold on the Golem. The golem disappears and reappears behind us … the Treasure Room painting is now moving.
+Caelion touches the moving Treasure Room painting and disappears.  Everyone follows.  The party appears in a 30 x 30 room full of gold and magic items.  The gold is moving as if it’s a fountain of gold.  Pagern’s detect magic is still present and he notices that the weapons are magic and there is something of more powerful magic deep in the pile of gold.  He then begins to pick up the gold, scooping it into Caelion’s Bag of Holding.  Pagern then reaches for the magical weapons, which animates and attacks.
+         * ROUND ONE: Kibbit attempts to dig through the gold looking for the powerful magic Pagern sensed, diving into the fountain of gold (Scrooge McDuck), swimming in to grab at the magical item. It’s a small rectangular pouch. The weapons attack, hitting Caelion, Pagern and Albross.  Caelion casts Spirit Guardians, damaging the animated weapons.  Rhody moves and gets hit by one of the weapons that hits him, knocking him prone.  Rhody gets up and moves to an advantageous position, casting Conjure Barrage, killing all but 3 weapons.  Pagern shoots one with a Firebolt and kills it.  Albross kills another with Eldritch Blast.
+         * ROUND TWO:  Kibbit hands Pagern the pouch of and moves up to the last animated item and kills it.
+Pagern sees a deck of cards in the pouch and returns it to Kibbit.  Caelion touches the fountain spewing gold and is teleported back into the room with the Iron Golem.  With his Spirit Guardian up, the Iron Golem is hit and they fight!
+         * ROUND ONE:  The golem moves towards Caelion, hitting him once. Caelion recasts Spirit Guardians, damaging it. 
+         * ROUND TWO: The fog reappears and the golem teleports and becomes inert again.
+The fountain stops flowing, as the magic connecting us to the room of paintings is severed. Everyone appears to be blocked off from Caelion.  Pagern goes to grab the weapons again and they animate once more. 
+         * ROUND ONE:  Pagern casts Fireball, defeating all of the magical weapons.
+Caelion attacks the Iron Golem and a small fight starts for a round and then stops.  The paintings are frozen in place and so Caleion attacks again, hoping to reanimate the paintings, but the combat doesn’t work.
+We stop at this point, trying to figure out how to reunite the party.
+– The Session Ends Here – 
+9
+	Character level at end of the session
+	6
+	Sessions played at that level
+	43 - Kibbit Needs A Bath
+Session Date:  September 14th, 2026
+In-game Date:  30th of Paramor, 1246
+Starting Location:  Prison Island off the coast of Gavalkan
+In the Cloud Space
+Caelion casts Sending to Pagern …
+
+
+When fountain starts, all touch at same time. Don’t. Pick. up. Weapons. I’m working on it.
+Pagern receives the message and replies…
+
+
+Got it. When the fountain starts we will all touch it together.
+Caelion casts toll the dead on the golem, starting initiative:
+         * ROUND ONE:  The golem turns toward Caelion and spews poisonous gas from his mask, nearly knocking out Caelion. His Death Ward saves him. Caelion just stands there waiting for the golem to reform in the middle. Combat ends with the golem looking towards Caelion.
+The fountain reactivates and the rest of the party touches it, returning them back to the painting room with Caelion. We discuss the nature of the room. Rhody will stand by the bedroom painting and plans to attack it, drawing its attention.  Rhody throws his pitchfork, (rolling like shit) and it takes him 5 times to hit the golem…
+         * ROUND ONE:  The Iron Golem strikes towards Rhody but misses twice (also rolls like shit), and the rest of the party waits for the golem to freeze. Eventually it does and combat ends.
+Meeting Esadi
+The painting of the bedroom comes alive. On the left side of the painting is a massive bed with a canopy. On the right side is a bubbling bathtub. It’s looking lively. The party walks through the painting. It’s like opening a door, and we notice a door where the painting was when we enter the 40 x 40 room. The walls all have a scattering of paintings. Kibbit begins disrobing and heads toward the bubble bath when a bubble amalgamates. We ask if the amalgamation is Esadi, and the bubbles fall away to reveal the woman. She’s not wearing anything besides the jewelry. She magically commands wind to bring her a towel. Kibbit keeps asking if he can use the bath and she eventually says yes. Albross asks her about the storm around the island, asking her if she can stop the storm from bringing ships to the island. She tells us she really wants Zeldrigos’s gem. It's very powerful and she wants to study it. We tell her we want to make a deal to figure out a way to get off of the island. She summons a cloud of fog to give us a moment of privacy while we discuss our plan.
+We agree we shouldn’t give her the rimestone. We discuss our options: killing the dragon, convincing her to let one ship pass by, etc. The winds dissipate and Kibbit talks to her about spreading her name where we go and convincing others to worship her as the Goddess of the Sky Esadi. She seems to like this idea. Caelion brings up Maw and asks to ensure we make sure she gets off the island as well. She says she can also grant all of our wishes if we bring her the gem. 
+We have 3 options: 
+         * Option 1 is to go get her the gem now and she gives us a tower and keeps the prisoners locked up.
+         * Option 2 is she lets us out of the island in exchange for worshiping her and spreading her name as the goddess of the sky to every town. 
+         * Option 3 is entering a contract to be released from the prison now and returning within the year to kill the dragon and get her the gem. We’re leaning towards Option 2 or 3. 
+Meanwhile, Albross steps out of the bedroom and casts Contact Other Plane to his patron.  A six winged bird appears ... 
+         1. He asks if the storm has stopped more people than the gem has. 
+Answer: Unclear. 
+         2. He asks if Esadi is someone with a strong moral compass. 
+Answer: She is like a storm.
+         3. Has Esadi brought harm to this world unjustly?
+Answer: Partially Responsible.
+         4. If she had the gem, would she do more than just study it, like she claims?
+Answer: Yes.
+         5. Is Esadi a threat to the stability of the Rostiena Foothills?
+Answer:  No.
+The patron avatar disappears and Albross is standing with the golem.
+We all meet at the terrace discussing our options. We all decide on option 2 except for Albross, who is vehemently against worshipping Esadi. We decide we’ll each decide for ourselves and head back to Esadi, except for Albross who’s investigating the paintings in the golem room. 
+Pagern, Caelion and Kibbit take a bath.
+Everyone but Albross takes Option 2 … promoting Esadi as becoming a goddess.  We become, Wyrmbane, worshippers of Esadi.
+Rhody asks his monocle, speaking to Madam Mabel, asking if this will anger her. He casts See Invisibility, and sees her as he looks through the monocle. She’s there in the reflection, chuckling. Rhody also sees an invisible air elemental. We discuss the terms of the deal. All but Albross make the deal, and are all now worshippers of Esadi. She summons Albross with a tornado and asks him to make his choice. He casts banishment, and she disappears. We roll initiative. 
+            * ROUND ONE:  The Air Elemental hidden in the room attacks Albross, losing concentration on Banishment. Esadi returns in her truer form as a Djinn. Kibbit hides behind Pagern and takes the dodge action. Pagern casts Polymorph on Albross, but Albross resists the spell. Albross casts Guardian of Faith, targeting Esadi and anyone who damages him. Caelion . Rhody attempts to grapple Albross but fails. Esadi knocks down Albross, and the Air elemental sucks all the wind out of his lungs, killing him. Combat ends. 
+Esadi gives us a bag of wind to leave and return to her domain. She shunts us back to the terrace and we put Albross’s body into the bag of holding. We ask Esadi how Maw will get out safely, and the wind tells us we can tell the dragon that the strait is fixed. We are shunted off the terrace and are sent down towards the ground, saved by the bag. The dragon arrives with Maw to greet us. We tell him the strait is fixed. He tells us we are ok to leave the island. If we ever return, he’ll make a point to visit us. Kibbit asks for some gold or gems in recompense. Zeldrigos says no. We say our goodbyes and take Maw with us. We use the bag again and return to the terrace, Maw in tow. Esadi is at the top again, and she sends us away to Gevakaln. She casts Wind Walk on us and we head to Gevakaln. We land on the outside of the city, returning to our physical forms. We revive Albross with Revivfy. We decide we’ll head towards Gevakaln to help save Albross’s brother. 
+– The Session Ends Here – 
+9
+	Character level at end of the session
+	7
+	Sessions played at that level
+	44 - Count On Your Fingers
+Session Date:  October 12th, 2026
+In-game Date:  30th of Paramor, 1246
+Starting Location:  Near Gavalkan
+Outside of Gevakaln
+We are just outside of the east side of Gevakaln. We make our way towards the gate behind a wagon, which is let in by some guards. The guards stop and ask our business, and we say we are worshippers of Esadi. They ask who Esadi is, Rhody says “Have you ever felt a gentle breeze that makes a day worth enjoying? That’s Esadi”. They agree to let us in, wary of Rhody and Albross’s gaunt frames from recent death. They tell us no funny business and we’re allowed in. We see a higher terraced part of the town, called the Brydove Heights to our left, and a lower terraced part of the town to the right covered in fog called the Fogwalk Underbelly. The terrace we’re on now is called the Mittler Ward, the middle class part of Gevakaln. 
+Nature of Wyrmbane, worshippers of Esdadi with Albross
+We are marked by Esadi, with a blue lightning bolt tattoo.  Whenever we announce who we are, there is lightning that appears. Esadi is content with being a Lesser Deity, goddess of the West Wind.
+Moving about Gevakaln
+Kibbit asks the guards what inn to stay at, the guards recommend the Salty Cat on the middle terrace, or the Pushing Crook on the lower terrace. We make our way towards the Salty Cat. As we go, Kibbit bumps into some people who look well off and attempts to pickpocket them while trying to ask where the inn is.  He grabs their coin bag, getting 1 gp and 12 sp. We follow the directions to the inn, a brown bow shaped building with salty wood and a cat face on the sign. 
+We enter and are welcomed by the sound of sea shanties. A host approaches named Reive, asking if we need a table or a room. Kibbit insisted on hassling the poor server and interrupting Albross. We pay 2 gp to get 2 private rooms for the 5 of us. A waitress holding 5 mugs with salted rims approaches, mistaking our short party members for children. She later brings the meal, a roasted “parrot”. Our keys are given to us and we make our way to our rooms. There’s a double hammock room and a captain’s quarters room (Albross and Caelion go to the double hammock room, the rest go to the captain’s quarters room). 
+Albross and Caelion casts Sending:
+        
+With Albross. at Mittler Ward, Salty Cat. it's dangerous, are you safe? Come to us. Talk later. We will take down the Sable Shadows.
+
+Response: I messed up
+They receive no other message. Albross says they’ll need to find Jasper Five-Fingers. Caelion casts Sending again:
+        
+What happened? Where are you? Can you come or us to you?
+There is no response.
+Meanwhile, Kibbit is in a dressmaking shop. He picks a rudimentary lock and finds a small lockbox inside, with some funds. He finds funds that total 104 gp, taking 62 gp. While leaving, he sees a mugging occurring. He sneaks up from behind them and tries to listen in. The muggers are all wearing black, about Rhody sized, and are telling the guy to pay the Lieutenant what’s due. The victim says he doesn’t have the money yet. Eventually the sounds of guards can be heard, and the mugger slits his throat, and they flee. Kibbit follows after them sneakily, seeing them go to a manhole cover to escape. Kibbit throws a copper to attempt to distract the man and attempts to pick his pocket. Kibbit grabs one of the pouches that are on his person as he flees into the night.
+We take a long rest and level up. All of us have a peaceful sleep dreaming of clouds, except for Albross. He dreams of his past on the farm. He’s tending to the horses. It’s the end of Sultra, going into Garnest. He’s deep in his farmland with his horse Chestnut. He saw some wild animals in the distance, eventually getting to a bramble patch with some bunnies in the patch. One of the bunnies is stuck in the brambles. Albross gets off the horse and goes to help the bunny. Its body is shaped weirdly. Albross goes to gently remove the bunny from the thorns. As he does, he sees the rabbit has antlers, and as it escapes from his grasp it sprouts wings and bounds away. Albross feels sick, looking back at the farm and seeing a wagon pulling away. 
+It’s the 31st of Paramor
+We all wake up. Kibbit looks into the pouch he took, seeing 3 small balls. They appear to be mudlike and have poisonous properties. Rhody gives Kibbit the Clawed Glove. Caelion and Albross join the others in the Captain’s quarters and relay what they learned, and Kibbit relays what he learns. We leave the inn and make our way to the weapon’s smith, the Dragon Coal. There is a forge designed to be like a dragon breathing fire. A human about my size is at work. He does have crossbows in his shop, so Kibbit and Maw approach. Kibbit asks for one that can fit in his small and dainty hands. Kibbit wants Albross to help talk down the price for the 76 gold crossbow. We then remembered we took thousands of gold from Esadi.  We buy some bolts and make our way back to Pagern. 
+Kibbit asks if he should name his crossbow, Maw says yes. Her weapon is named Twinkie Death. Kibbit, Albross and Rhody make their way to the manhole cover, which is cordoned off by guards. There is still a body. There is no head on the body now. We talk to the guards at the crime scene, they don't know much going on. There’s evidence that his face was smashed into the wall. They don’t know who this person is, and can't talk.
+We see a cloaked individual wearing brown leathers and a red cloak. Kibbit breaks off and sneaks up behind him and Rhody and Albross also approach. He’s a member of the Cloak of Defiance, investigating the crime scene. He says the exploded head is a signature of the Sable Shadows. Albross reveals that Kibbit saw the crime, and the grunt says we should report it to the boss. He hands Caelion a special golden coin with an image on it of the Cloak of Defiance and says we should report at the Spiral, asking for Namys. We all head back to the Salty Cat. We start counting the gold. The other contents of the bag fall out as well, but the coins fall out and it’s all copper coins. It’s 23,350 copper pieces, 4670 each. We take it to Geva’s Trove, a vault to exchange coinage. Kibbit buys a disguise kit
+Pagern finishes inscribing Wall of Force into his Spellbook. Kibbit uses his disguise kit to disguise himself, and we head over to the Spiral. There are guards looking out over the terrace. We make the charisma checks to get through the checkpoint thanks to Albross and Rhody’s checks and Kibbit’s disguise. The spiral is a tall, 3 or 4 story tall building shaped like a lighthouse, with spirals of colored stone and turrets at the top. There is a finely dressed half-elven man at the door, opening the door for us as we enter. It’s an open room with a glittering chandelier lighting the establishment. It’s not too crowded currently. A female half-elf greets us inside, and when we show the coin we’re immediately pushed towards the corner. We see the same Cloak member. He points us to Namys, who’s sitting at a large table alone. He’s elvish, with slick long dark gold hair. His attire is all white, his face is well polished, and he has bright golden colored eyes. We approach, with Kibbit staying behind to ask the Cloak member if they’re recruiting. Namys stands and meets us. The table has been set with a lot of food catered to us: on one side there’s a fine meal, a simple and another fine meal, on the other side is meats and veg, an OCD meticulous plate, and 2 glasses of wine with the menu. 
+We get down to business with Namys. We tell him about Albross’s brother being mixed up with the Sable Shadows. Albross asks what the Cloak knows. Namys reports he’s seen him earlier this stretch. Gevakaln is a “cesspool of villany” according to Namys. The Cloak controls a good portion of the town, and the Sable Shadows have begun to grow in influence as of late. Kibbit asks if the mudballs had something to do with their heads exploding, and Namys assumes so after some inspection. We ask if there are any more leads on the Sable Shadows, and Namys says he’ll give us some information in exchange for gold or a favor.  The Sable Shadows have grown in the local drug trade, and he’d be happy to share information if the warehouse they work out of is destroyed. We agree to take out the warehouse and finish our meals. This will also be an initiation test for Kibbit to join the Cloak of Defiance. Rhody lets Namys know we’re capable, having escaped the island. This intrigues Namys, but we don’t reveal anything else. We head to the warehouse. 
+We head to the Mittler Ward and pass the Just Salt store by the Underbelly. A guard warns us that the area is dangerous, we assure we’re capable of handling ourselves. We enter the lower terrace. Rhody casts Pass Without Trace and we go to the Warehouse stealthily. It’s just off the main road with buildings on either side. We see 2 individuals who appear to be homeless wearing solid black clothes. There’s a second story built atop the warehouse. We sneak towards the back through a thin alley, with Maw on watch. Kibbit climbs up the side and sees a pale haired figure sitting in an office. Most of the building is wooden but this room is stone and the doors are metal. The windows are barred. He checks a window on the second floor, seeing what looks like a warehouse gutted of lumber supplies, there's a ladder inside going even further up to a third floor. The inside is lit by lanterns. Kibbit sees crates inside as well, with one individual not wearing black inspecting the contents of one of the crates. He opens up the window and sneaks inside. He’s counted roughly 6-7 people in the warehouse so far. Kibbit returns and reports what he’s seen. We tie a rope to the handles on the outside door and to another building to keep it taught. Kibbit returns to the window while the rest of the team heads to the other door. There are 2 guards, one smoking a weird pipe. Kibbit crosses to the other side of the warehouse and bumps into a small girl reading a book who was also hidden. As the party is about to jump the guards, the young girl screams. 
+Meanwhile… 3 days prior in Nurador
+Lucerion, Kotio and Armaros see orc encampments near the city. Armaros is confused as to why he was transported here. The orcs have set up a siege camp. Lucerion and the others of the Sacred Crows make their way to the town. A few hours pass, and as they get near the town a scouting group of orcs spots them. The town opens their gates for them as they’re being chased, and the orcs flee. They make their way into Nurador. 
+A day later, they’ve met with the leaders of Nurador, Lucerion explaining what he knows. Lucerion is told they’ve been besieged for a few days. He finds Lady Lightguard, who begrudgingly requests aid from Lucerion. They prepare defenses over the next few days, eventually hearing that a flying beast has been reported as heading to Nurador.
+– The Session Ends Here – 
+10
+	Character level at end of the session
+	1
+	Sessions played at that level
+	45 - Warehouse Clash
+Session Date:  November 2nd, 2026
+In-game Date:  31st of Paramor, 1246
+Starting Location:  Underbelly, Gevakaln (Gibblecon)
+In the building is one guy in leather and two in hoods (Ne’er do wells).  With the guards on alert after the little girl’s scream, we roll initiative:
+            * ROUND ONE: The girl (human, young adult, strawberry blonde hair)  shouts, “How did you find me?”, goes to grab Kibbit, and misses before climbing up the nearby ladder. (we all argue about ladder speed).  Kibbit looks down at the figures below looking at him, says, “I found my babysitter,” then climbs up the wall after the girl. He reaches for a hidden trapdoor and pushes the door open. He climbs through and turns around to reach a hand towards her. The one in leathers says “we’ve been compromised”, pulls out a dagger, and stabs the men next to him. He used their blood to create a blood golem, which appears behind the girl. Albross casts Eldritch Blast towards one of the guards by the door, hitting twice. Pagern casts Telekinesis, moving guard that was shot 30 ft into the air, restraining him. Caelion moves forward and casts Toll the Dead on the guard (who fails) restrained by Pagern’s spell; he then casts a spiritual weapon next to the same person 30 feet in the air, but it doesn’t seem to get past his thick armor. Rhody moves forward to the back door and casts hunter’s mark on the other guard. He attacks him with Orc Reaver, dealing lots of damage. One of the two outside uses his staff to make a string and attaches it to Albross, Caelion and Rhody, causing them to Slow.  The other drops his pipe and has a magical ability that causes exhaustion to Albross and Caelion.
+            * ROUND TWO: The girl comes onto the roof with Kibbit and pulls out a scroll and begins reading it. It burns up as she finishes reading it. Kibbit asks her “which way do we go?” and closes the trapdoor, standing on it and readying his action to shoot anything that comes through the trapdoor. She responds “I don’t even know who you are”.  The blood golem, now with more tan colored skin, climbs out of the trapdoor, which Kibbit shoots. It takes the hit, but reforms around the bolt. The creature suddenly looks exactly like Kibbit, pulling out a dagger and stabbing Kibbit once, and swapping places with him. Albross casts Eldritch Blast on the guy on the ground, hitting once. Pagern uses Telekinesis to attempt to pull the staff out of the air, but fails. The man falls. Caelion casts Dispel Magic on the rope effect, causing the string to burn away. Rhody goes to attack Braeden twice and gets the killing blow, slicing his arms off. The other brother, Ardeus, stands up and makes everyone (except Kibbit) roll a Constitution save. He then grabs his fallen brother’s staff and hits Rhody with it in a fit of vengeance. Isfrit, the other man, comes out the door dressed in all black armor with a glowing blue aura. He attacks Rhody with a dagger.
+            * ROUND THREE: The girl long jumps over the alleyway to the next building. Kibbit tells the girl to jump, and she does. Kibbit disengages and moves 5 feet, shoots the crossbow, then moves down the wall.  The doppleganger looking creature pulls ooze from his gut and slings it at Kibbit, hitting Kibbit and slowing Kibbit down. Albross casts Eldritch Blast on Ardeus again, almost killing him. Pagern telekinetically launches Isfrit into the air 30 ft. Caelion casts healing word on Rhody, healing for 22 hp. Rhody then kills Adreus, sending him to hell with his brother. He walks into the warehouse, looking at a covered wagon with crates inside. Isfrit, floating 30 feet in the air, throws a shard of glass at Pagern and Albross, blinding both of them and dealing radiant damage.
+            * ROUND FOUR: The girl jumps back across and stabs the not-Kibbit. Real Kibbit goes to shoot the not-Kibbit while yelling, “The other guy is coming,” to the girl. The shot connects, but the creature still clings to life. The creature then turns into a copy of the girl as it goes to attack her, slashing across her chest. Albross, blinded, stumbles about. He grips his eyes, “Noo!!!” He casts “Armor of Agathys” He dodges. Pagern casts Dispel Magic to remove his blindness, melting the ice on his eyes. He releases Isfrid, who drops to the ground. Caelion swings at him with his Spiritual Weapon but misses. Rhody throws his axe at Isfrit, then runs forward to pick it up and strike him again. Isfrit’s glowing armor flashes back at Rhody. He then attacks Rhody twice, critting once.  A dark colored figure appears around the corner with an arrow in his side. He pulls out a scroll, reading it and causing it to burn up; mirrors appear in front of Pager, Caelion and Albross, stunning Caelion and Albross. 
+            * ROUND FIVE: The girl misses her next stab at the monster, and she jumps away in response. Kibbit sees two civilians holding vials filled with fire, but they don’t have markings or symbols on them. He climbs up onto the roof, shooting at the copycat creature, killing it as it melts to the floor. Kibbit climbs around the building and finds the front door wide open with one of the guards slouched dead at their post. Kibbit climbs down and glances at a spell scroll clutched in the corpse’s hands before dashing just inside the front doors of the warehouse. It read “Reduce”. The strange man then starts turning Pagern into cubes with a wave of his hand. Albross is stunned and remains stunned. Pagern casts Wall of Ice on the man on the roof, putting him inside a small sphere of ice. He loses concentration on the spell afflicting Pagern. Caelion is stunned and remains stunned. Rhody misty steps away from Isfrit and towards Albross, finally drawing his pitchfork to go for a pair of ranged attacks on the enemy combatant. Orc Reaver gets stuck in Isfrit while the Pitchfork knocks him prone and returns to his hands. Rhody then drags Albross back to use him as a shield. Isfrit reads a spell, skating towards the group before turning around and dashing back to cover. 
+            * ROUND SIX: The injured guard shoots at Caelion, landing two hits. The girl runs to the end of the building on the main road. She says, “Salistay, Dortris, not yet!”. Kibbit then grabs the scroll and looks towards Maul. He tries to signal Maw to not kill the girl and her friends with the alchemist’s fire. Then he runs back to hide behind one of the many crates on the floor. The enemy on the roof is trapped in an ice orb. Albross is stunned and remains stunned. Pagern casts fireball down the alleyway and turns the remaining guard to ash, ending the mirror spells on Caelion and Albross. Caelion moves back to the party and casts Mass Cure Wounds on Pagern, Rhody, Albross, and himself, giving everyone 33 hp. Rhody, newly refreshed, charges back towards the back entrance to get Isfrit. He throws his pitchfork at him twice at an odd angle, granting the foe partial cover. The pitchfork connects with its target twice. Rhody then tactically misty steps yet again. Isfrit skates back out in pursuit and strikes Rhody again. 
+            * ROUND SEVEN: The girl has left combat at this point. Looking around for foes, Kibbit shoots and misses the guy that ran after the group. Albross hits him with two Eldritch blasts, pushing him back. A white haired figure steps out of the room inside which had the rope locking the other door, summoning a metal guardian. It attacks Kibbit after yelling “Attack my metal guardian!” Pagern casts Fireball on Isfrid, who’s still standing. Caelion casts Dispel Magic on the Steel Guardian, who isn’t affected. Rhody finally finishes off Isfrit with a strike from the pitchfork right between his eyes. Orc Reaver is not still lodged in his body. Using his other attack, Rhody moves forward and hits the giant metal man in the loading area. 
+            * ROUND EIGHT: Kibbit climbs up the wall towards the ceiling, telling everyone the man in the office has come out to join the fight. He attacks the construct, but misses.. Albross shifts his hex to the summoned monster and hits him once with an Eldritch blast. The construct shoves the cart to the side with one of its attacks, and uses its other attack to strike Rhody, knocking him unconscious with a heavy blow. The drow that summoned the creature runs forward, exacerbated, summons a dagger, and throws it at Albross, but it does not connect. He then stabs Rhody with his other attack, giving him 2 failed death saves. Pagern casts Fireball on the golem and the drow. Caelion heals Rhody from afar with his Channel Divinity, saving him from death. He then casts Healing Word on Kibbit.  Rhody stands, pulling up the pitchfork, hitting twice and knocking him down. 
+            * ROUND NINE:  Kibbit runs into a corner and hides, applying his mudball poison. Albross disengages and runs back towards Caelion. He uses his healing light to heal Rhody. The Metal Guardian casts dimension door on itself and the drow, who stabs Rhody and knocks him down again. Pagern casts fireball.  Caelion uses Healing Word on Rhody, then he casts Toll the Dead on the drow.  Rhody disengages and misty steps down a narrow alleyway to get away from the drow and the big construct.
+            * ROUND TEN: Kibbit shoots at the drow above, but his bolt is stopped by the metal guardian. Albross uses Eldritch blast to knock the guardian into the wall. The drow throws his magic knife at Pagern, hitting him and forcing him to drop the Wall of Ice.  The golem comes at Albross and hits. Albross armor of Agathys and Hellish Rebuke kills the golem.  The drow runs down an alley.  Pagern steps up and casts Wall of Force to stop the drow.  Caelion runs up and casts Toll the Dead on the drow. He then uses his Channel Divinity to invoke duplicity. 
+            * ROUND ELEVEN:  Kibbit runs up close and holds his action to shoot the drow if it gets closer. The man previously trapped in Ice runs into the warehouse and we lose line of sight. Albross runs toward the drow, shooting the wall of force with Eldritch Blast. The drow attempts to leave and runs into the wall of force. Caelion casts Toll the Dead on the drow. (We discuss the wording and subsequent consequences of Wall of Force) Rhody dashes towards the cart.
+            * ROUND TWELVE:  Kibbit dashes to the building.  Albross casts Sacred Flame on the drow trapped in the sphere that’s a Wall of Force.  Pagern puts out fire on a nearby building.  Caelion uses Toll the Dead on the drow.  Rhody goes to pick up his axe.
+            * ROUND THIRTEEN: Kibbit runs into the warehouse and loads his crossbow with his poisonous bolt. The Sable Shadow member runs towards Kibbit. Albross casts Eldritch Blast on the guy. Pagern just points at the man trapped in the wall. Caelion uses his Invoke Duplicity again to create a copy of himself in the force sphere. Rhody dashes towards the man and gets right up on him. 
+            * ROUND FOURTEEN: Kibbit shoots the man with his crossbow. The man attempts to stab Rhody but misses three times. Albross finishes him off with Eldritch Blast. Pagern tries to talk with the drow again. Caelion casts Spirit Guardians through the Duplicate, but it appears the man is not actually in the Wall of Force. Rhody loots a rapier off the man and runs to help move the drug wagon out of the building.
+            * Kibbit looks around the warehouse for things to steal from the warehouse, like a ledger. Albross goes to help Rhody move the wagon. The man in the Wall of Force waves farewell to Pagern and vanishes. Combat Ends
+The girl walks into the warehouse and we begin talking her. She’s with a half orc man and a weefolk man. They say they’re with Dissent Ablation, not the Cloak of Defiance. Albross opens up a crate within the cart and sees jars filled with a clear liquid. We decide to leave the cart inside and we put the vials into the bag of holding. The girl asks us if we have lodging here, we tell her no. She invites us to the inn she’s staying at and introduces herself as Adelaide Teufel. 
+We take 12 jars of clear liquid from the 2 crates in the cart. We let the Dissent burn the rest of them with the building.
+The poison the Sable Shadows use seems to explode the victims’ heads 1 minute after they perish. 
+– The Session Ends Here – 
+10
+	Character level at end of the session
+	2
+	Sessions played at that level
+	46 - We Definitely Both Have 15 Intelligence & We Assassinate a Count
+Session Date:  November 9th, 2026
+In-game Date:  31st of Paramor, 1246
+Starting Location:  Underbelly, Gevakaln (Gibblecon(?))
+We’re led to a tavern closer to the edge of the city, the Pushing Crook. It’s the worst establishment we’ve been in since we came to Gevakaln, with vagabonds and homeless around. We’re traveling with the weefolk and the half-orc from the Dissent, led into the basement. We’re greeted by a human, 2 half-elves, and another half-orc. On the far wall is a tapestry of Gevakaln and another door on the opposite wall. They look unusually optimistic and jovial.
+The human asks the half-orc we came in with, “Gunurk, who are these people?” We introduce ourselves to the group and we evangelize Esadi. We learn about Dissent Ablation, who want wealth distribution around the world. We let him know that we’re looking for Albross’s Brother. He introduces us to the members of the Dissent:  JB (The leader), Danfinas Palen, Vinynore (Viny), Jniddwun Dortris , Gnurk Salistay, Paabris Salistay, as well as Adelaide Teufel who we already met. We give the Dissent credit for destroying the warehouse, and explain the situation we’re in. Pagern attempts to sus him out, he seems truthful. Adelaide’s dad runs the Sable Shadows. They have a lot of connections to the sewers, kidnapping people and bringing them there. The guards have been occupying the area, guarding the entrances to the Sewers and in the sewers themselves.
+We ask for information on the Sable Shadows. They keep their prisoners in the Sewers, which are connected to The Villa of Passion, Adelaide’s dad’s villa. Count Tetravin Teufel is his name. We discuss our plan to find Albross’s brother, who we assume is in the tunnels. JB lets us know that the fire at the warehouse will likely prevent us from leaving (unless we work for him) We take a long rest here
+We meet the blue sea-elf bartender, he’s unbearably depressed and tired of life. He’s also good at killing people. We leave at the ramp, paying the guards way too much (2 platinum each) to get out. Kibbit offers potatoes to the guard, who declines. We make our way to the upper district. The guard goes with Kibbit, who's in disguise, to deliver the potatoes to “her nephew”. She leads him on a wild goose chase for a while. Kibbit drops the potatoes, and sneaks away while the guard is picking them up. We make our way over to the Spiral in the meantime.  We speak with Namys about what happened. He gives us the information he knows. The prisoners and fight clubs of the Sable Shadows are underneath the Villa of Passion. The brother was researching about Gods and angels in the library when he was taken. 
+We make the deal to kill the count for the Cloak. Namys will get us to the villa at night. Kibbit is pulled aside and welcomed into the Cloak. He’s given the red cloak as well as a magical silver hand crossbow called The Never Missa. It keeps humming. Pagern recognizes the silver of the weapon is good against shapeshifter-like creatures. We wait until later, and a cloak member takes us to the Passionate Villa. 
+There are 2 sets of guards patrolling the main area, as well as guards outside to the eastern and southern entrance to the land. We try going from the southern side first, but the horses in a stable spooks Rhody. We make our way to the Northern side instead. We get over the wall so we get into the main area right behind the guards. Kibbit investigates the doors we see and goes to pick the lock. His lock picking kit breaks but the door opens. We enter the room, where there's a 20x20 staircase with lanterns lighting the area, with a door across the way and one upstairs. We go through the 1st floor door, dimly lit with candles. There's a door at the far end of the hallway, one that goes to the 2 story structure, and one that goes to the courtyard. We also see a dumbwaiter, and we investigate it. We make sure a bell doesn't ring as we open it. There's a deep pit going down, Kibbit and Pagern go down. Kibbit finds a crude kitchen, a fight ring, and a hallway. One of the guards is awoken, but an invisible Albross knocks him out. Rhody tucks him into bed and gives him a kiss. 
+Meanwhile Kibbit and Pagern explore the basement, which is revealed to be an underground colosseum. They keep searching for a stairway back up but keep running into more and more doors and rooms. It’s a real House of Leaves scenario. 
+Kibbit comes across a small spiral staircase and walks up it with Pagern. They find a door at the top. He opens the door to see an individual reading a book. He’s dressed as a noble, with dark gray hair. KIBBIT SNEAKS INSIDE THE ROOM AND LOOKS AT WHAT HE'S READING AND STARTS PICKPOCKETING HIM. He reaches into the right pocket and pulls out a key. He sneaks out successfully
+After 15 minutes, Caelion casts Sending
+You Ok?
+Response: We’re ok, found the count’s right hand man, stairwell behind the lift.
+Kibbit continues upward and finds a door. He hears the large crackle of fire and wind. They go back down to the basement fighting ring. They go through the back right door, hearing talking through one of 4 doors, private meeting rooms. They go back to the fighting ring room and go through the back left door. It's a set of stairs going down. They find a room where someone can talk to a fighter safely. Pagern goes back to meet with the group. Kibbit steals an Apron from the kitchen to disguise himself as a cook and attempts to sneak past the sleeping guard. It’s just a sleeping quarters, so he leaves him alone. Kibbit goes to floor 2 and looks for a hidden door. He finds where he’s level with the rest of the party. He makes his way to the meeting rooms and investigates the first door where he hears noises, he opens the door and sees stairs going up and down. 
+Kibbit goes up the stairs, leading to a well lit double door. He attempts to pick the lock but fails, instead using the key he stole from the man. It opens. There's a well lit area with chairs and tables, a stairwell going up, and a door across the way. There are 6 guards in the room. He manages to sneak past and make his way to the rest of the group. Kibbit explores further above where we originally entered, hearing rain through a door. He opens it, and finds a lounge area with an open courtyard getting rained on. There's a door 
+Rhody cast barkskin on Albross. Kibbit disguises himself as a messenger and forges a letter to get Albross’s brother out. Rhody knocks on the door acting as a guard, we’re welcomed in. Lightning strikes as the door opens.
+– The Session Ends Here – 
+10
+	Character level at end of the session
+	3
+	Sessions played at that level
+	Primary Quests
 
 
 	Quest
 	Notes
-	         * 	Rescue Princess
+	            * 	Rescue Princess
 	Obtained 100gp each
-	         * 	Checking in on Establishment
+	            * 	Checking in on Establishment
 	Warehouse in the hole
 Profits
 Cud Thongen
 Bring his headband
 Obtained 100gp each
-	         * 	Kill a monster that killed a bear
+	            * 	Kill a monster that killed a bear
 	Scipio would like to find and take care of a monster that had killed a bear.
-	         * 	Investigate the tablet
+	            * 	Investigate the tablet
 	Tablet from Kana to Ravi, in a druidic slang …
 The funds from Colbath have been drying up.
 I will send Ravi to gather more shortly. 
 May the cold breath freeze all
-	         * 	Find a bone marigold flower 
+	            * 	Find a bone marigold flower 
 	The flower is to cure Eva
 A champion searched in the nearby woods to the SW
-	         * 	Get Bakah some armor
+	            * 	Get Bakah some armor
 	
 
-	         * 	Stop the Cold Breath
+	            * 	Stop the Cold Breath
 	Cold Breath wants to freeze the earth to save the people somehow. But many people and much nature will perish. This plan is unacceptable. While some say there are too many people, there is not too many nature.
-	         * 	Help the Cold Breath
+	            * 	Help the Cold Breath
 	Counterpoint: There are too many people
-	         * 	Vengeance on the Slavers
+	            * 	Vengeance on the Slavers
 	
 
-	         * 	Job for Caifirs
+	            * 	Job for Caifirs
 	Caifir wants this
 Find out what the House of Daeloris is up to.
 They are hiring mercenaries
 50 gp for info / 200 gp for each person
 Paragain Crawbert is cousin to the family, seen hiring … scrawny, 
-	         * 	Kill Paragain Crawbert
+	            * 	Kill Paragain Crawbert
 	He shall be punished for his treachery
-	         * 	Save Spiked Throats
+	            * 	Save Spiked Throats
 Failed (Most likely)
 	Safe House 4
 Arm Shyeris
-	         * 	Hunt Jasper 5 fingers
+	            * 	Hunt Jasper 5 fingers
 	He stole our manacles
-	         * 	Find new friend
+	            * 	Find new friend
 	We need to “hatch a new egg”
-	         * 	Find another friend
+	            * 	Find another friend
 	We need another Goblin
-	         * 	Stop the war between the Rostina Foothills and the Dalasor Coast
+	            * 	Stop the war between the Rostina Foothills and the Dalasor Coast
 	
 
-	         * 	Go to Yag’vur Sierra to recruit the nomads and the dwarves on the Magistrate of Witguard’s behalf
+	            * 	Go to Yag’vur Sierra to recruit the nomads and the dwarves on the Magistrate of Witguard’s behalf
 	We need to figure out where the dwarves live
 	
 
@@ -2552,15 +2890,15 @@ Side Quests
 
 	Quest
 	Notes
-	         * 	Meet up with the Sacred Crows
+	            * 	Meet up with the Sacred Crows
 	They are working towards the same goal with the Magistrate
-	         * 	Give Widow Tabard from dead knight
+	            * 	Give Widow Tabard from dead knight
 	
 
-	         * 	Help Lady Roysia Coarsepetal find her sword
+	            * 	Help Lady Roysia Coarsepetal find her sword
 	
 
-	         * 	Stranger Danger - Who was the cabin murderer
+	            * 	Stranger Danger - Who was the cabin murderer
 	Figure out what that guy standing in the woods by the murder house was doing
 Lucerion saw the guy, but we don’t know much about it.
 
@@ -2575,25 +2913,24 @@ Dumb Quests
 
 	Quest
 	Notes
-	         * 	Pretty Elf
+	            * 	Pretty Elf
 	Alavara - elven maid at the Caifir Estate. Not too fond of Lucerion.
 
 
 *but you are saying there is a chance?
-	         * 	Take over the Grain Operation
+	            * 	Take over the Grain Operation
 	Stake out the re-established grain operation
 After a couple stretches, stake out the warehouse to see if the smuggling operation has restarted. Decide to shut it down again or maybe start taking some “protection money.”
-	         * 	Free the Gabüks!
+	            * 	Free the Gabüks!
 	They seem to be treated very poorly
-	         * 	Kill Neha
+	            * 	Kill Neha
 	Could be fun * was not fun, Lucy did…. “things”
-	         * 	Kill Aishka the Braizen
+	            * 	Kill Aishka the Braizen
 	Found him in Witguard wrestling knights. He got away but we retrieved the pilfered Tabard
-	         * 	Avenge the Spider Monkey’s Troop
+	            * 	Avenge the Spider Monkey’s Troop
 	The Orcs must pay
 	
 
-💀 Characters - Live or Dead
 
 
 Character
@@ -2673,38 +3010,37 @@ Character
 	0
 	
 
-	         * Alive
-	         * Alive
-	         * Alive
-	         * Alive
-	         * Alive
-	         * Alive
+	            * Alive
+	            * Alive
+	            * Alive
+	            * Alive
+	            * Alive
+	            * Alive
 	
 
 
 
-📑 Old Name Table
 Important Names
-         * Caifir Family
+            * Caifir Family
 Trustworthy family in the city of Climbor
-         * Inriel the Butler
+            * Inriel the Butler
 Trusted alley of the Caifir Family
-         * Cold Breath Cult
+            * Cold Breath Cult
 Cult that was aiding the Colbath family
 Fled east after we returned to help the Colbath family
-         * Colbath Family
+            * Colbath Family
 Noble family that has a keep outside of Climbor
-         * Cult of Verander
+            * Cult of Verander
 Cult that tends to be underneath cities, worshipping an elf named Verander
-         * Aiska the Half Dragon
+            * Aiska the Half Dragon
 Met in the cavern, almost killed us before getting away
-         * Lilian
+            * Lilian
 Woman hunting the Cult of Vernader
-         * Saildreith, the Copper
+            * Saildreith, the Copper
 Bronze dragon that we saved in the orc fort
-         * Ana Belen Sandoval
+            * Ana Belen Sandoval
 Agent or spy from Pelveron, in the Dalasor Coast territory
-         * Chief Sharpmire
+            * Chief Sharpmire
 Leader of the Orcs
 
 
@@ -2902,7 +3238,6 @@ She was in the company
 
 
 
-🎓 Lessons Learned (2)
 Total Lessons Learned: 4
 
 
@@ -2950,25 +3285,24 @@ Lesson 3: Don’t make deals with fey or hags
 Lesson 4: How oil lanterns work:
   
 
-            * If you see a statue behind a sarcophagus, assume you have to deal with the statue.
+               * If you see a statue behind a sarcophagus, assume you have to deal with the statue.
 
 
 Look Up!
-Group Name
 Party Name Suggestions:
-            * High Society (Hi!)
-            * Wyrm Bane ™
-            * Wyrm Friends
-            * Rage Against The Dragine
+               * High Society (Hi!)
+               * Wyrm Bane ™
+               * Wyrm Friends
+               * Rage Against The Dragine
 Killing in the Name of…
-            * Mountain Smashers
-            * Pagern and the heartbreakers
-            * Summer Breeze
-            * Spring Cleaning
-            * The Goat Herders!
-            * Winds of Summer 
-            * 6 – no, 5 – Guys
-            * Wait, Wait, don’t kill me
-            * Goat Toaster 2026
-            * “The Hard Way”
-            * Dragon Slaves
+               * Mountain Smashers
+               * Pagern and the heartbreakers
+               * Summer Breeze
+               * Spring Cleaning
+               * The Goat Herders!
+               * Winds of Summer 
+               * 6 – no, 5 – Guys
+               * Wait, Wait, don’t kill me
+               * Goat Toaster 2026
+               * “The Hard Way”
+               * Dragon Slaves

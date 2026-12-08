@@ -2,11 +2,12 @@
 
 import Image from "next/image";
 import { Map } from "lucide-react";
-import { useActionState, useId, useState } from "react";
+import { useActionState, useEffect, useId, useState } from "react";
 import { warcraftDungeons, warcraftTerritoryByLocation } from "@/lib/warcraftDungeons";
 import { warcraftDungeonMap } from "@/lib/warcraftDungeonMaps";
 import { warcraftDungeonQuests } from "@/lib/warcraftDungeonQuests";
 import { groupWarcraftActivitiesByZone } from "@/lib/warcraftZones";
+import type { WarcraftDungeonQuestProgress } from "@/lib/warcraftQuestProgress";
 import { updateWarcraftDungeon, type CharacterSaveState } from "./actions";
 import { WarcraftActivityHeader } from "./WarcraftActivityHeader";
 import styles from "./warcraft.module.css";
@@ -66,11 +67,12 @@ function LocationPreview({ location }: { location: keyof typeof warcraftTerritor
 
 export type DungeonCharacter = { groupId: string; player: string; character: string; completed: string[]; canEdit: boolean };
 export type DungeonPlayer = { name: string; characters: DungeonCharacter[] };
+type QuestCharacter = Pick<DungeonCharacter, "groupId" | "player" | "character">;
 
 type Dungeon = (typeof warcraftDungeons)[number];
 const activityZones = groupWarcraftActivitiesByZone(warcraftDungeons, dungeon => dungeon.location);
 
-function characterKey(character: DungeonCharacter) {
+function characterKey(character: QuestCharacter) {
   return JSON.stringify([character.groupId, character.player, character.character]);
 }
 
@@ -81,9 +83,38 @@ function DungeonIdentity({ character, owner, isAlt }: { character: DungeonCharac
   </span>;
 }
 
-export function DungeonProgress({ players }: { players: DungeonPlayer[] }) {
+export function DungeonProgress({ players, additionalQuestCharacters = [] }: {
+  players: DungeonPlayer[]; additionalQuestCharacters?: QuestCharacter[];
+}) {
   const characters = players.flatMap(player => player.characters.map((character, index) => ({ character, owner: player.name, isAlt: index > 0 })));
   const editable = characters.filter(({ character }) => character.canEdit);
+  const options = [...characters.map(entry => entry.character), ...additionalQuestCharacters].filter(entry => entry.character.trim());
+  const [selected, setSelected] = useState("");
+  const [retry, setRetry] = useState(0);
+  const [result, setResult] = useState<{ key: string; progress?: WarcraftDungeonQuestProgress; error?: string }>();
+  const selectedCharacter = options.find(character => characterKey(character) === selected);
+  const groupId = selectedCharacter?.groupId;
+  const playerName = selectedCharacter?.player;
+  useEffect(() => {
+    if (!groupId || !playerName) return;
+    const controller = new AbortController();
+    const params = new URLSearchParams({ group: groupId, player: playerName, view: "dungeons" });
+    void (async () => {
+      try {
+        const response = await fetch(`/api/wow-forever/quest-progress?${params}`, { signal: controller.signal, cache: "no-store" });
+        const body = await response.json();
+        if (!response.ok) throw new Error(body.error || "Quest log is unavailable.");
+        if (!controller.signal.aborted) setResult({ key: selected, progress: body });
+      } catch {
+        if (!controller.signal.aborted) setResult({ key: selected, error: "Quest log is unavailable." });
+      }
+    })();
+    return () => controller.abort();
+  }, [groupId, playerName, selected, retry]);
+  const current = result?.key === selected ? result : undefined;
+  const questLog = current?.progress;
+  const activeQuests = new Set(questLog?.active);
+  const completedQuests = new Set(questLog?.completed);
   const renderDungeon = (dungeon: Dungeon) => {
     const cleared = characters.filter(({ character }) => character.completed.includes(dungeon.id));
     const unrecorded = characters.filter(({ character }) => !character.completed.includes(dungeon.id));
@@ -132,13 +163,21 @@ export function DungeonProgress({ players }: { players: DungeonPlayer[] }) {
       <details className={styles.dungeonQuests}>
         <summary className={styles.activitySubhead}>Dungeon quests <span className={styles.dungeonQuestCount}>{quests.length}</span></summary>
         <ul aria-label={`Quests for ${dungeon.name}`}>
-          {quests.map(([id, name, faction, pickup]) => <li key={id}>
-            <div className={styles.dungeonQuestTitle}>
-              <a href={`https://foreverchanges.pro/quest/${id}`} target="_blank" rel="noopener noreferrer">{name}</a>
-              {faction && <span data-faction={faction}>{faction}</span>}
-            </div>
-            {pickup && <small>Pickup · {pickup}</small>}
-          </li>)}
+          {quests.map(([id, name, faction, pickup]) => {
+            const otherFaction = Boolean(faction && questLog?.faction && questLog.faction !== faction);
+            const status = !questLog ? undefined : activeQuests.has(id) ? "In quest log" :
+              completedQuests.has(id) ? "Completed" : otherFaction ? "Other faction" : "Not in quest log";
+            const earlier = status === "Not in quest log" ? questLog?.earlierSteps[id] : undefined;
+            return <li key={id}>
+              <div className={styles.dungeonQuestTitle}>
+                <a href={`https://foreverchanges.pro/quest/${id}`} target="_blank" rel="noopener noreferrer">{name}</a>
+                {faction && <span data-faction={faction}>{faction}</span>}
+                {status && <span className={styles.questStatus} data-completed={status === "Completed" || status === "In quest log"}>{status}</span>}
+              </div>
+              {earlier && <small>Earlier quest-line step · <a href={`https://foreverchanges.pro/quest/${earlier.id}`} target="_blank" rel="noopener noreferrer">{earlier.name}</a></small>}
+              {pickup && <small>Pickup · {pickup}</small>}
+            </li>;
+          })}
         </ul>
       </details>
       {editable.length > 0 && <details className={styles.dungeonEdit}>
@@ -154,6 +193,26 @@ export function DungeonProgress({ players }: { players: DungeonPlayer[] }) {
   };
 
   return <div className={styles.activityJournal}>
+    {options.length > 0 && <div className={styles.questDetails}>
+      <label>Check dungeon quests for
+        <select value={selected} onChange={event => {
+          setResult(undefined);
+          setSelected(event.target.value);
+        }}>
+          <option value="">Choose a character</option>
+          {options.map(character => <option key={characterKey(character)} value={characterKey(character)}>{character.character}</option>)}
+        </select>
+      </label>
+      {selectedCharacter && !current && <p role="status">Checking dungeon quests…</p>}
+      {current?.error && <>
+        <p role="alert">{current.error}</p>
+        <button type="button" onClick={() => {
+          setResult(undefined);
+          setRetry(value => value + 1);
+        }}>Retry</button>
+      </>}
+      {questLog && <p role="status">Dungeon quest status for {selectedCharacter?.character}. Open Dungeon quests on any card.</p>}
+    </div>}
     {activityZones.map(([zone, dungeons]) => <section key={zone} className={styles.activityZone} aria-label={zone}>
       <h3 className={styles.activityZoneHeading}>{zone}</h3>
       {dungeons.map(renderDungeon)}

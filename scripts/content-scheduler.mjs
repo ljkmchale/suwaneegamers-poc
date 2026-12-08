@@ -278,6 +278,15 @@ const jobs = [
       "/territories",
     ],
   },
+  {
+    id: "wow-quest-catalog",
+    label: "WoW Forever quest catalog review",
+    schedule: { kind: "weekly", day: 1, time: "09:30" },
+    command: [node, ["apps/web/scripts/update-warcraft-quest-catalog.mjs", "--check"]],
+    timeoutMs: 3 * 60_000,
+    revalidatePaths: [],
+    stdoutSummary: true,
+  },
 ];
 
 function iso(date = new Date()) {
@@ -581,7 +590,9 @@ function runProcess(job) {
         status: timedOut || exitCode !== 0 ? "failed" : "succeeded",
         exitCode,
         durationMs: Date.now() - started,
-        message: timedOut ? `Timed out after ${job.timeoutMs}ms.` : `Exited ${exitCode}.`,
+        message: timedOut ? `Timed out after ${job.timeoutMs}ms.`
+          : exitCode === 0 && job.stdoutSummary && stdout.trim() ? stdout.trim().split(/\r?\n/, 1)[0]
+          : `Exited ${exitCode}.`,
         stdout,
         stderr,
       });

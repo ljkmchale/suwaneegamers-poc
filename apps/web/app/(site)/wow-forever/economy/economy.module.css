@@ -31,9 +31,88 @@
 .preview { display: inline-block; border: 1px solid #b9986380; background: #1c1321; padding: .35rem .65rem; }
 .banner .scanFreshness, .embeddedHeader .scanFreshness { margin: 0; color: #f0ce96; font-size: .95rem; }
 
-.embeddedHeader { display: flex; flex-wrap: wrap; align-items: baseline; gap: .45rem 1.25rem; margin-bottom: 1rem; }
-.embedded .embeddedHeader h2 { margin: 0; }
-.embedded .market { width: 100%; margin-top: 0; }
+.embedded[id="economy"] {
+  --masthead-tear: url('/media/images/wow-forever/auction-house-header-tear-v1.png');
+  --market-frame: url('/media/images/wow-forever/auction-house-continuous-frame-v1.webp');
+  --frame-width: 1672;
+  --frame-height: 941;
+  --frame-join: 348;
+  max-width: none;
+  padding-inline: 0;
+}
+.embeddedHeader {
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  min-height: clamp(8rem, 19vw, 16rem);
+  padding: 1.15rem 15%;
+  text-align: center;
+}
+.embeddedHeader::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--market-frame) center top / max(100%, 40rem) auto no-repeat;
+  mask: var(--masthead-tear) center / 100% 100% no-repeat alpha;
+  pointer-events: none;
+  content: "";
+}
+.embedded .embeddedHeader h2 {
+  margin: 0;
+  color: #ffe5ac;
+  font: 700 clamp(1.2rem, 3.1vw, 2.8rem)/1.13 var(--font-heading), Georgia, serif;
+  text-shadow: 0 2px 3px #0f0808, 0 0 22px #0f0808;
+  text-wrap: balance;
+}
+.embeddedHeader .preview {
+  border-color: #b998635c;
+  border-radius: 3px;
+  padding: .2rem .45rem;
+  font-size: .65rem;
+}
+.embeddedHeader .scanFreshness { text-shadow: 0 1px 4px #090506; }
+.embedded .market { width: 100%; margin-top: -.55rem; }
+.embedded .workspace {
+  --market-panel: linear-gradient(150deg, #251b2880, #18122055 58%);
+  position: relative;
+  isolation: isolate;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.embedded .workspace::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--market-panel);
+  mask: linear-gradient(#000 calc(100% - 2rem), transparent calc(100% - 2rem)),
+    var(--masthead-tear) center bottom / 100% 9rem no-repeat alpha;
+  pointer-events: none;
+  content: "";
+}
+.embedded .workspaceHeader {
+  padding-block-start: .55rem;
+  background: linear-gradient(180deg, #403026, #271b1d 56%, #22161b);
+  border-bottom-color: #a9814e;
+  box-shadow: inset 0 1px #e5b47355, inset 0 -3px #b08a4a26;
+}
+.embedded .tabs button[aria-selected='true'] {
+  background: linear-gradient(180deg, #bb83402b, #bb834008);
+}
+@media (max-width: 600px) {
+  .embeddedHeader {
+    min-height: 0;
+    aspect-ratio: 2.8;
+    padding: .75rem 15%;
+  }
+  .embeddedHeader .scanFreshness { font-size: .78rem; }
+}
 
 .market { position: relative; margin-top: -2rem; display: grid; gap: 1.35rem; }
 .market :is(.panelHeader, .tickerHeader) h2, .market .chartHeader h3 { margin: 0; color: #ffe8b5; line-height: 1.25; }
@@ -111,6 +190,38 @@
 .tabs button[aria-selected='true'] { border-color: #edc77e; color: #ffe8b5; background: #edc77e12; }
 .tabs button:focus-visible { outline-offset: -4px; }
 .history, .catalog { padding: clamp(.9rem, 2.3vw, 1.45rem); }
+.embedded .history {
+  background:
+    linear-gradient(180deg, #b1824c78, transparent 72%) left top / 2px 100% no-repeat,
+    linear-gradient(180deg, #b1824c78, transparent 72%) right top / 2px 100% no-repeat,
+    radial-gradient(ellipse at 50% 0%, #5c35272e, transparent 68%);
+}
+@media (min-width: 1024px) {
+  .embeddedHeader {
+    aspect-ratio: var(--frame-width) / var(--frame-join);
+    min-height: 0;
+    padding-block: 5.5vw 0;
+  }
+  .embeddedHeader::before {
+    /* Paint both regions from the same artwork, meeting at the same scan line. */
+    background: var(--market-frame) center top / 100% calc(100% * var(--frame-height) / var(--frame-join)) no-repeat;
+    /* Fill below the top tear so the artwork stays opaque at its join. */
+    mask: linear-gradient(transparent 16%, #000 16%),
+      var(--masthead-tear) center / 100% 100% no-repeat alpha;
+  }
+  .embedded .market { margin-top: 0; }
+  .embedded .workspace {
+    min-height: calc(100vw * (var(--frame-height) - var(--frame-join)) / var(--frame-width));
+    padding-inline: 12%;
+  }
+  .embedded .workspace::before {
+    background: var(--market-frame) center bottom /
+      100% calc(100% * var(--frame-height) / (var(--frame-height) - var(--frame-join))) no-repeat,
+      var(--market-panel) center / 77% 100% no-repeat;
+  }
+  .embedded .workspaceHeader, .embedded :is(.history, .catalog) { position: relative; }
+  .embedded .history { background: radial-gradient(ellipse at 50% 0%, #5c35272e, transparent 68%); }
+}
 .panelHeader, .chartHeader { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .7rem; }
 .kicker { margin: 0 0 .3rem; }
 .watchButton, .views button {
@@ -167,6 +278,12 @@
   box-shadow: inset 0 1px #efc77e20, inset 0 -24px 60px #04030850;
 }
 .scanChart { --axis-width: clamp(5.6rem, 8vw, 7rem); }
+.embedded .history .chart {
+  border-color: #ad814d91;
+  background:
+    radial-gradient(ellipse at 65% 0%, #62422a42, transparent 70%),
+    linear-gradient(165deg, #1b121a, #0e0b13 78%);
+}
 .chartControls { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
 .averageToggle > span { width: .9rem; height: 2px; background: var(--trace-color); border-radius: 2px; }
 .views .averageToggle[aria-pressed='false'] > span { opacity: .35; }
