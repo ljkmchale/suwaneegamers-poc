@@ -287,8 +287,10 @@ and chapter actions target a group; character edits recheck membership on
 the server. The daily WoW Armory automation updates character details and service
 status in this document. The seed script preserves it. A player with hidden:
 true remains stored with membership intact but is excluded from the displayed
-roster and crew count. Clearing the flag restores their entry; roster hiding does
-not change access.
+roster and crew count. Group B owners and admins can hide a named alt from its
+character editor and restore it from Hidden alts in the roster's Alts panel.
+The action rechecks ownership and writes the existing flag through
+`saveWarcraftHub()`, preserving membership and character history.
 Website code requires a production build and slot activation.
 
 Members assigned to multiple WoW parties receive a party-name switcher on the
@@ -427,6 +429,12 @@ copies calendar dates into `wow-forever.json`; legacy `schedule` and `nextNight`
 fields are not rendered or edited. Feed failure shows an explicit calendar link,
 never stale manual plans. Party-specific goals use groups[].objective with the shared objective as fallback; realm and faction remain shared and DB-first. The game-night plans form saves the goal only to its selected group through writeContent.
 
+The WoW hub renders `Professions.tsx` between Economy and Dungeons. It uses
+the existing native disclosure and shared section banner styles, starting with
+an Alchemy recipes reference that opens in a new tab. This section is code-owned;
+no content document or scheduled writer owns it. Changes require a site build
+and slot activation.
+
 The daily WoW Armory automation writes `serviceStatus` to DB-first
 `wow-forever.json` through `writeContent()`. `maintenance` contains an
 official Blizzard source URL, an Eastern calendar date, and ISO timestamps
@@ -434,7 +442,7 @@ for the start and end when Blizzard confirms the hours. The WoW page shows
 the notice beside Next game night and expires it at the end of the published
 window or date. Official server status and maintenance links stay available.
 `armory` tracks the latest check, the last complete verification and the
-number of pending profiles. A failed lookup keeps the saved character data
+number of pending profiles for internal tracking. A failed lookup keeps the saved character data
 and is retried on the next run. A game maintenance notice does not change
 Armory verification status.
 

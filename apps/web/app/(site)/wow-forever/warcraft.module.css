@@ -739,6 +739,10 @@ summary.activitySubhead:hover { color: #ffe7ba; }
   box-shadow: 0 12px 32px #0009;
 }
 .rosterAddAltPanel .roster { grid-template-columns: minmax(0, 1fr); margin-top: 1rem; }
+.altVisibility { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: .5rem; }
+.altVisibility button { min-height: 2rem; color: #f1ce89; text-decoration: underline; cursor: pointer; }
+.altVisibility button:disabled { opacity: .6; cursor: wait; }
+.altVisibility [role="alert"] { width: 100%; color: #fca5a5; }
 @media (min-width: 1024px) {
   .section.adventurersHall {
     --guild-hall-scenery: url('/media/images/wow-forever/party-guild-hall-v1.webp');
@@ -810,6 +814,26 @@ summary.activitySubhead:hover { color: #ffe7ba; }
 @media (1024px <= width < 1200px) {
   .adventurersHall .rosterMainProfile { flex-direction: column; align-items: flex-start; }
 }
+.sectionBanner[data-theme="professions"] {
+  --banner-tear: url('/media/images/wow-forever/guild-header-tear-v1.png');
+  --banner-ground: linear-gradient(110deg, #1d3734, #343c29);
+}
+.professionsSection .sectionBody { --section-fill: #233c335c; }
+.professionReference {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: clamp(1rem, 2vw, 1.6rem);
+  border-block-end: 1px solid #c4a16a55;
+}
+.professionReference > div { min-width: 0; }
+.professionIcon { flex-shrink: 0; color: #d6b77c; margin-top: .35rem; }
+.page .professionReference h3 { margin: 0 0 .5rem; font-size: clamp(1.15rem, 2vw, 1.5rem); }
+.professionReference p { margin: 0 0 1rem; line-height: 1.6; }
+.professionReference a { display: inline-block; color: #f2d096; text-underline-offset: .25em; }
+.professionReference a:hover { color: #fff0c9; }
+.professionReference a:focus-visible { outline: 2px solid #f2d096; outline-offset: 5px; }
+.professionReference .professionSource { margin: .75rem 0 0; color: #b9b5a5; font-size: .8rem; }
 .sectionBanner[data-theme="dungeons"] {
   --banner-art: url('/media/images/wow-forever/dungeons-banner-v1.webp');
   --banner-tear: url('/media/images/wow-forever/dungeons-header-tear-v1.png');

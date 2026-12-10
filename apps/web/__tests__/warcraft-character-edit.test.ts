@@ -18,7 +18,7 @@ vi.mock("node:fs/promises", async (importOriginal) => {
   const actual = await importOriginal<typeof import("node:fs/promises")>();
   return { ...actual, default: actual, mkdir: vi.fn(), writeFile: mocks.write };
 });
-import { addWarcraftCharacter, updateWarcraftDungeon, updateWarcraftCharacter, addWarcraftNight, deleteWarcraftNight } from "@/app/(site)/wow-forever/actions";
+import { addWarcraftCharacter, updateWarcraftDungeon, updateWarcraftCharacter, addWarcraftNight, deleteWarcraftNight, setWarcraftAltHidden } from "@/app/(site)/wow-forever/actions";
 
 function form(player: string) { const data = new FormData(); data.set("ownerName", player); data.set("player", player); data.set("character", "Arcane friend"); data.set("className", "Mage"); data.set("level", "12"); return data; }
 beforeEach(() => {
@@ -70,6 +70,51 @@ describe("Warcraft character ownership", () => {
 });
 
 describe("Warcraft group writes", () => {
+  it("lets owners hide and restore their Group B alt without changing membership or dungeon clears", async () => {
+    const alt = { name: "Alt entry", character: "Arcane friend", className: "Mage", level: "12", ownerProfileId: "member-id" };
+    const group = { id: "group-b", members: {}, players: [alt], nights: [], dungeonCompletions: { deadmines: ["character:arcane friend"] } };
+    mocks.hub.groups = [
+      { id: "group-a", members: { "member-id": "Larry" }, players: structuredClone(mocks.hub.players), nights: [] },
+      group,
+    ];
+    const data = form(alt.name);
+    data.set("hidden", "true");
+    expect(await setWarcraftAltHidden({}, data)).toEqual({ success: "Arcane friend is hidden." });
+    const saved = mocks.save.mock.calls[0][0];
+    expect(saved.groups[1]).toMatchObject({ ...group, players: [{ ...alt, hidden: true }] });
+    mocks.hub = saved;
+    await setWarcraftAltHidden({}, data);
+    expect(mocks.save).toHaveBeenCalledTimes(1);
+    data.set("hidden", "false");
+    expect(await setWarcraftAltHidden({}, data)).toEqual({ success: "Arcane friend is back on the roster." });
+    expect(mocks.save.mock.calls[1][0].groups[1].players).toEqual([alt]);
+  });
+
+  it("rejects hiding another owner's alt, a stale name, a main, and a blocked owner", async () => {
+    mocks.hub.groups = [
+      { id: "group-a", members: { "member-id": "Larry" }, players: structuredClone(mocks.hub.players), nights: [] },
+      { id: "group-b", members: {}, nights: [], players: [
+        { name: "Other alt", character: "Arcane friend", ownerProfileId: "other-member" },
+        { name: "Own alt", character: "Arcane friend", ownerProfileId: "member-id" },
+      ] },
+    ];
+    const data = form("Other alt");
+    data.set("hidden", "true");
+    expect((await setWarcraftAltHidden({}, data)).error).toBeTruthy();
+    data.set("player", "Larry");
+    data.set("character", "Old name");
+    expect((await setWarcraftAltHidden({}, data)).error).toBeTruthy();
+    data.set("player", "Own alt");
+    expect((await setWarcraftAltHidden({}, data)).error).toBeTruthy();
+    data.set("character", "Arcane friend");
+    mocks.blocked = true;
+    expect((await setWarcraftAltHidden({}, data)).error).toBeTruthy();
+    expect(mocks.save).not.toHaveBeenCalled();
+    mocks.admin = true;
+    data.set("player", "Other alt");
+    expect((await setWarcraftAltHidden({}, data)).success).toBeTruthy();
+  });
+
   it("rejects members outside the main and alt groups even if they submit their own group ID", async () => {
     mocks.hub.groups = [
       { id: "group-a", name: "Group A", members: {}, players: structuredClone(mocks.hub.players), nights: [] },

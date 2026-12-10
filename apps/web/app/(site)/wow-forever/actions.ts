@@ -20,6 +20,34 @@ function field(data: FormData, key: string, max = 300) {
 export type CharacterSaveState = { error?: string; success?: string };
 export type CharacterAddState = CharacterSaveState & { groupId?: string };
 
+export async function setWarcraftAltHidden(_previous: CharacterSaveState, data: FormData): Promise<CharacterSaveState> {
+  const [admin, user] = await Promise.all([getAdminSession(), getUserSession()]);
+  const name = field(data, "player", 80);
+  const character = field(data, "character", 80);
+  const visibility = data.get("hidden");
+  if (visibility !== "true" && visibility !== "false") return { error: "Choose whether to hide or restore the alt." };
+
+  const hub = getWarcraftHub();
+  hub.groups = warcraftGroups(hub);
+  const altGroup = hub.groups.find(group => group.id === warcraftAltGroupId);
+  const mainGroup = hub.groups.find(group => group.id === "group-a");
+  const alt = character ? altGroup?.players.find(player => player.name === name && player.character === character) : undefined;
+  const profileId = getWarcraftProfileId(user.email);
+  if (!altGroup || !alt || (!admin.isAdmin &&
+      (!user.email || isMemberBlocked(user.email) || !ownsWarcraftPlayer(altGroup, alt, profileId, mainGroup)))) {
+    return { error: "You can only hide or restore an alt you manage." };
+  }
+
+  const hidden = visibility === "true";
+  if (!!alt.hidden !== hidden) {
+    if (hidden) alt.hidden = true;
+    else delete alt.hidden;
+    saveWarcraftHub(hub);
+    revalidatePath("/wow-forever");
+  }
+  return { success: hidden ? `${character} is hidden.` : `${character} is back on the roster.` };
+}
+
 export async function addWarcraftCharacter(_previous: CharacterAddState, data: FormData): Promise<CharacterAddState> {
   const admin = (await getAdminSession()).isAdmin === true;
   const user = await getUserSession();

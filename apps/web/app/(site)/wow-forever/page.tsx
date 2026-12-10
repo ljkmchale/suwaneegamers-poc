@@ -12,11 +12,13 @@ import { Battlegrounds } from "./Battlegrounds";
 import { ClassLevelStrike, type LevelStrikeClass } from "./ClassLevelStrike";
 import { ShamanLevelStrike } from "./ShamanLevelStrike";
 import { DungeonProgress } from "./DungeonProgress";
+import { Professions } from "./Professions";
 import { completedWarcraftDungeons } from "@/lib/warcraftDungeonProgress";
 import { QuestDetails } from "./QuestDetails";
 import { GearChallenge } from "./GearChallenge";
 import { CharacterEditor } from "./CharacterEditor";
 import { AddCharacter } from "./AddCharacter";
+import { AltVisibility } from "./AltVisibility";
 import { GuildVoting } from "./GuildVoting";
 import { EconomyLoading, EconomySection } from "./economy/EconomySection";
 import { RosterTurns } from "./RosterTurns";
@@ -142,7 +144,6 @@ export default async function WarcraftPage({ searchParams }: { searchParams: Pro
   });
   const nextNight = upcoming[0];
   const maintenance = warcraftMaintenanceNotice(stored.serviceStatus?.maintenance);
-  const armory = stored.serviceStatus?.armory;
   const canManageOwn = !!email && !isMemberBlocked(email);
   const ownsCharacter = (source: WarcraftGroup, player: WarcraftPlayer) => canManageOwn && ownsWarcraftPlayer(source, player, profileId, mainGroup);
   const ownPlayers = hub.players.filter(player => canManageOwn && ownsWarcraftPlayer(group, player, profileId)).map(player => player.name);
@@ -150,6 +151,10 @@ export default async function WarcraftPage({ searchParams }: { searchParams: Pro
   const { cards: rosterCards, unassigned } = warcraftRoster(group, altGroup);
   const ownerOptions = admin && mainGroup ? Object.entries(mainGroup.members) : undefined;
   const canAddAlt = !!altGroup && (admin || (canManageOwn && !!profileId && !!(mainGroup?.members[profileId] || altGroup.members[profileId])));
+  const hiddenAlts = altGroup?.players.filter(player =>
+    player.hidden && player.character.trim() && (admin || ownsCharacter(altGroup, player)),
+  ) ?? [];
+  const altPanelLabel = hiddenAlts.length ? "Manage alternate characters" : canAddAlt ? "Add Alternate Characters" : "Other alts";
   const renderGearChallenge = (source: WarcraftGroup, player: WarcraftPlayer) =>
     <GearChallenge key={`gear-${player.character}`} groupId={source.id} player={player.name} />;
   const renderAlt = ({ player: alt, group: source }: { player: WarcraftPlayer; group: WarcraftGroup }, inLayer = false) => {
@@ -172,7 +177,9 @@ export default async function WarcraftPage({ searchParams }: { searchParams: Pro
       </details> : facts}
       {alt.character.trim() &&
         <><QuestDetails key={alt.character} groupId={source.id} player={alt.name} />{renderGearChallenge(source, alt)}</>}
-      {(admin || own) && <CharacterEditor player={alt} groupId={source.id} altOwnerId={altOwnerId} ownerOptions={source.id === warcraftAltGroupId ? ownerOptions : undefined} />}
+      {(admin || own) && <CharacterEditor player={alt} groupId={source.id} altOwnerId={altOwnerId}
+        ownerOptions={source.id === warcraftAltGroupId ? ownerOptions : undefined}
+        canHideAlt={source.id === warcraftAltGroupId && !!alt.character.trim()} />}
     </div>;
   };
   const roster = <div className={styles.roster}>{rosterCards.map(({ player, alternates }, index) => <RosterCard
@@ -246,13 +253,17 @@ export default async function WarcraftPage({ searchParams }: { searchParams: Pro
           <h2 id="party-heading">{partyLabel(group, groups.indexOf(group))}</h2>
           {!viewingAlts && <p className={styles.sectionBannerText}>The crew taking on Azeroth, one game night at a time.</p>}
         </div>
-        {(canAddAlt || unassigned.length > 0) && <details id="alts" className={styles.rosterAddAlt}>
-          <summary aria-label={canAddAlt ? "Add Alternate Characters" : "Other alts"} title={canAddAlt ? "Add Alternate Characters" : "Other alts"}>
+        {(canAddAlt || unassigned.length > 0 || hiddenAlts.length > 0) && <details id="alts" className={styles.rosterAddAlt}>
+          <summary aria-label={altPanelLabel} title={altPanelLabel}>
             <span className={styles.rosterFlagLabel} aria-hidden="true">Alt's</span>
             <BannerFoldIcon kind="scroll" />
           </summary>
           <div className={styles.rosterAddAltPanel}>
             {canAddAlt && <AddCharacter ownerName={profileId ? mainGroup?.members[profileId] || altGroup?.members[profileId] || "" : ""} />}
+            {hiddenAlts.length > 0 && <details className={styles.adventureFold}>
+              <summary>Hidden alts ({hiddenAlts.length})</summary>
+              {hiddenAlts.map(alt => <AltVisibility key={alt.name} player={alt} restore />)}
+            </details>}
             {unassigned.length > 0 && <details className={styles.adventureFold}>
               <summary>Other alts ({unassigned.length})</summary>
               <div className={styles.roster}>{unassigned.map(alt => renderAlt(alt))}</div>
@@ -261,9 +272,6 @@ export default async function WarcraftPage({ searchParams }: { searchParams: Pro
         </details>}
       </header>
       <div className={styles.sectionBody}>
-        {!!armory?.profilesPending && <p className={styles.small}>
-          {armory.profilesPending === 1 ? "One Armory profile is" : `${armory.profilesPending} Armory profiles are`} pending verification. The roster shows the last saved details for those characters.
-        </p>}
         {viewingAlts
           ? <div className={styles.roster}>{hub.players.filter(player => player.character.trim()).map(player => renderAlt({ player, group }))}</div>
           : group.id === "group-a" ? <RosterTurns>{roster}</RosterTurns> : roster}
@@ -273,6 +281,8 @@ export default async function WarcraftPage({ searchParams }: { searchParams: Pro
     <Suspense fallback={<EconomyLoading />}>
       <EconomySection realm={hub.realm} faction={hub.faction} profileId={profileId} />
     </Suspense>
+
+    <Professions />
 
     <section id="dungeons" className={`${styles.section} ${styles.dungeonSection}`} data-activity="dungeons" aria-labelledby="dungeon-heading">
       <details className={styles.adventureFold}>
