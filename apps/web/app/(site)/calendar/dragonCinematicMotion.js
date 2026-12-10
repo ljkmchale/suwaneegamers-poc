@@ -241,6 +241,32 @@ function drawBorderLightning(fx, border, landing, age, seed) {
   strokeLightning(fx, path, alpha);
 }
 
+function drawTinselImpact(fx, strip, target, age, seed) {
+  if (age < 0 || age >= .76) return;
+  const burst = envelope(0, .025, .10, .61, age);
+  const reach = mix(16, 126, ease(0, .52, age));
+  fx.save();
+  fx.beginPath();
+  fx.rect(strip.left, strip.top, strip.width, strip.height);
+  fx.clip();
+  glow(fx, target.x, target.y, 26, strip.height * .72, "rgba(214,231,255,1)", burst * .82);
+  glow(fx, target.x, target.y + 2, reach, strip.height * .4, "rgba(112,165,255,1)", burst * .62);
+
+  const rng = random(seed * 67);
+  for (let i = 0; i < 34; i++) {
+    const distance = (rng() - .5) * 230;
+    const y = strip.top + strip.height * (.1 + rng() * .8);
+    const delay = Math.abs(distance) / 365 + rng() * .075;
+    const brightness = envelope(delay, delay + .021, delay + .035, delay + .19, age);
+    if (brightness <= .003) continue;
+    const x = target.x + distance;
+    const tint = i % 5 ? "#e5f3ff" : "#ffe2ab";
+    glow(fx, x, y, 3.6, 2.4, "rgba(152,195,255,1)", brightness * .85);
+    stroke(fx, [{ x, y }, { x: x + 2.1, y: y + 1 }], 1.2, tint, brightness);
+  }
+  fx.restore();
+}
+
 function drawWake(wake, layout, t, arrival, pose) {
   const { x, y, w, h } = layout.crest;
   const strength = envelope(.72, 1.38, 1.8, 2.85, t) * .81 + envelope(6.77, 7.38, 7.55, 8.26, t) * .59;
@@ -441,15 +467,23 @@ export async function loadDragonCinematic(hatUrl = "") {
       const age = time - strike.time;
       if (age < -.36 || age > BORDER_FLASH_SECONDS + .085) continue;
       const rect = panel.getBoundingClientRect();
+      const tinsel = panel.querySelector("[data-home-tinsel]")?.getBoundingClientRect();
+      const strip = tinsel?.height && tinsel.width ? tinsel : null;
       const border = cardBorder(rect);
       const landing = border.topDistance(strike.x);
-      const target = border.pointAt(landing);
+      const target = strip
+        ? { x: strip.left + strip.width * strike.x, y: strip.top + strip.height * .31 }
+        : border.pointAt(landing);
       const charge = envelope(-.36, -.047, -.034, .14, age) * .61;
       const energy = envelope(0, .078, .155, strike.seconds, age);
       glow(fx, origin.x, origin.y, 32, 26, "rgba(124,165,255,1)", charge * .65);
       glow(fx, origin.x, origin.y, 9, 7, "rgba(206,227,255,1)", charge * .87);
       if (energy > 0) leader(fx, origin, target, strike, age, energy);
       const impactAge = age - .085;
+      if (strip) {
+        drawTinselImpact(fx, strip, target, impactAge, strike.seed);
+        continue;
+      }
       if (impactAge > 0 && impactAge < .85) {
         const contact = envelope(0, .028, .22, .64, impactAge) * Math.exp(-impactAge * 6.4);
         const afterglow = envelope(0, .08, .18, .83, impactAge);

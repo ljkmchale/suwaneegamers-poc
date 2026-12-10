@@ -71,6 +71,7 @@ export function AdventureFoldCard({
     >
       <span
         aria-hidden="true"
+        data-home-tinsel
         className={christmas.tinsel}
         style={{ backgroundImage: "url('/media/images/home-dragon-cinematic/christmas-foil-tinsel-v2.webp')" }}
       />

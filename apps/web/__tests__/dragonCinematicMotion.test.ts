@@ -9,7 +9,7 @@ afterEach(() => {
 });
 
 describe("30-second homepage dragon choreography", () => {
-  it("lights the full outline on the impact frame of all three strikes", async () => {
+  it("routes all three impacts to the visible tinsel or regular panel outline", async () => {
     vi.spyOn(document.documentElement, "clientWidth", "get").mockReturnValue(1440);
     vi.stubGlobal("Image", class {
       decode = async () => {};
@@ -37,17 +37,23 @@ describe("30-second homepage dragon choreography", () => {
     let core: Point[] | undefined;
     let border: Point[] | undefined;
     let branches: Point[] = [];
+    let clips: number[][] = [];
+    let panelGlows = 0;
+    let tinselSparks: Point[] = [];
     const noop = () => {};
     const canvas = {
       canvas: { width: 0, height: 0 },
       setTransform: noop, clearRect: noop, save: noop, restore: noop, translate: noop,
-      scale: noop, fillRect: noop, rect: noop, roundRect: noop, clip: noop, drawImage: noop,
+      scale: noop, fillRect: noop, clip: noop, drawImage: noop,
+      rect: (...rect: number[]) => { clips.push(rect); },
+      roundRect: () => { panelGlows++; },
       createRadialGradient: () => ({ addColorStop: noop }),
       beginPath: () => { path = []; },
       moveTo: (x: number, y: number) => { path.push([x, y]); },
       lineTo: (x: number, y: number) => { path.push([x, y]); },
       strokeStyle: "",
       stroke() {
+        if (this.strokeStyle === "#e5f3ff" || this.strokeStyle === "#ffe2ab") tinselSparks.push(path[0]);
         if (this.strokeStyle === "#c2d4ff") branches.push(path[0]);
         if (this.strokeStyle !== "#edf8ff") return;
         const [firstX, firstY] = path[0];
@@ -109,5 +115,30 @@ describe("30-second homepage dragon choreography", () => {
     expect(shots.every(({ target }) => target[1] === 797)).toBe(true);
     await drawAt(cinematicDuration / 1000);
     expect(logo.style.opacity).toBe("1");
+
+    const tinsel = document.createElement("span");
+    tinsel.dataset.homeTinsel = "";
+    panel.append(tinsel);
+    const rect = vi.spyOn(tinsel, "getBoundingClientRect");
+    for (const start of [8, 15.5, 23]) {
+      const top = 797 - scrollOffset;
+      rect.mockReturnValue(new DOMRect(25, top, 1384, 17));
+      clips = [];
+      panelGlows = 0;
+      border = undefined;
+      tinselSparks = [];
+      await drawAt(start + .19);
+      expect(core!.at(-1)![1]).toBeCloseTo(top + 17 * .31);
+      expect(clips).toEqual([[25, top, 1384, 17]]);
+      expect(border).toBeUndefined();
+      expect(panelGlows).toBe(0);
+      expect(tinselSparks.length).toBeGreaterThan(0);
+      expect(tinselSparks.every(([, y]) => y >= top && y <= top + 17)).toBe(true);
+
+      clips = [];
+      await drawAt(start + .9);
+      expect(clips).toEqual([]);
+      expect(border).toBeUndefined();
+    }
   });
 });
