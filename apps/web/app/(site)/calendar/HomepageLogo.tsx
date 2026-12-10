@@ -5,9 +5,11 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, type ComponentProps } from "react";
 import { LogoLightning } from "./LogoLightning";
 import { findNextGamePanel } from "./cardLightning";
+import christmas from "./homeChristmas.module.css";
 
 const FIRST_PLAY_MS = 2500;
 export const HOMEPAGE_DRAGON_INTERVAL_MS = 180_000;
+const SANTA_HAT = "/media/images/home-dragon-cinematic/christmas-hat.webp";
 
 export function HomepageLogo(props: ComponentProps<typeof LogoLightning>) {
   const isHomepage = usePathname() === "/";
@@ -19,6 +21,9 @@ export function HomepageLogo(props: ComponentProps<typeof LogoLightning>) {
     const image = wrapper.querySelector("img");
     if (!image) return;
     const logo = image;
+    const santaHat = wrapper.closest("[data-home-christmas]")
+      ? wrapper.querySelector<HTMLElement>("[data-home-santa-hat]")
+      : null;
 
     const desktop = window.matchMedia("(min-width: 900px) and (hover: hover) and (pointer: fine)");
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -32,7 +37,7 @@ export function HomepageLogo(props: ComponentProps<typeof LogoLightning>) {
 
     async function createPlayer() {
       const { loadDragonCinematic, cinematicDuration } = await import("./dragonCinematicMotion");
-      return { draw: await loadDragonCinematic(), duration: cinematicDuration };
+      return { draw: await loadDragonCinematic(santaHat ? SANTA_HAT : undefined), duration: cinematicDuration };
     }
 
     function getTarget() {
@@ -57,6 +62,7 @@ export function HomepageLogo(props: ComponentProps<typeof LogoLightning>) {
       overlay?.remove();
       overlay = undefined;
       logo.style.removeProperty("opacity");
+      santaHat?.style.removeProperty("opacity");
     }
 
     function schedule() {
@@ -99,6 +105,7 @@ export function HomepageLogo(props: ComponentProps<typeof LogoLightning>) {
           try {
             const next = Math.min(elapsed + (now - previous), player.duration);
             if (player.draw(ctx, logo, target, next)) elapsed = next;
+            if (santaHat) santaHat.style.opacity = logo.style.opacity;
             previous = now;
             frame = requestAnimationFrame(tick);
           } catch {
@@ -159,6 +166,12 @@ export function HomepageLogo(props: ComponentProps<typeof LogoLightning>) {
   return (
     <div ref={container} className={`relative ${className ?? ""}`} style={{ width, height }}>
       <Image src={src} alt={alt} width={width} height={height} priority={priority} />
+      <span
+        aria-hidden="true"
+        className={christmas.crestHat}
+        data-home-santa-hat
+        style={{ backgroundImage: `url(${SANTA_HAT})` }}
+      />
     </div>
   );
 }

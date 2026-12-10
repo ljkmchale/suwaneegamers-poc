@@ -287,13 +287,34 @@ async function loadImage(url) {
   return image;
 }
 
-export async function loadDragonCinematic() {
+async function loadFlightHat(frameCount) {
+  const folder = root + "/christmas-flight-v2";
+  const response = await fetch(folder + "/frames.json");
+  if (!response.ok) throw new Error("Unable to load the fitted hat manifest");
+  // Origins are in original flight pixels. Each tile uses the matching Blender skull pose.
+  const { tile, columns, origins } = await response.json();
+  if (origins.length !== frameCount) throw new Error("Hat frames do not match the flight");
+  const capacity = columns ** 2;
+  const atlases = await Promise.all(Array.from({ length: Math.ceil(frameCount / capacity) },
+    (_, index) => loadImage(folder + "/" + index + ".webp")));
+  return (ctx, index, x, y, scale) => {
+    const offset = index % capacity;
+    const [left, top] = origins[index];
+    ctx.drawImage(atlases[Math.floor(index / capacity)],
+      offset % columns * tile, Math.floor(offset / columns) * tile, tile, tile,
+      x + left * scale, y + top * scale, tile * scale, tile * scale);
+  };
+}
+
+export async function loadDragonCinematic(hatUrl = "") {
   const response = await fetch(flightRoot + "/frames.json");
   if (!response.ok) throw new Error("Unable to load the dragon flight manifest");
   const {size, tile, columns, capacity, first, fps, mouth, bounds, timeline, heave} = await response.json();
-  const [shield, illustration] = await Promise.all([
+  const [shield, illustration, hat, drawFlightHat] = await Promise.all([
     loadImage(root + "/shield.webp"),
     loadImage(root + "/illustration.webp"),
+    hatUrl ? loadImage(hatUrl).catch(() => null) : null,
+    hatUrl ? loadFlightHat(mouth.length).catch(() => null) : null,
   ]);
   const atlasCount = Math.ceil(mouth.length / capacity);
   const atlases = new Map();
@@ -386,6 +407,13 @@ export async function loadDragonCinematic() {
       fx.globalAlpha = split;
       fx.filter = "brightness(" + (1 + arrival * .72) + ")";
       fx.drawImage(illustration, artX, artY, w * artScale, h * artScale);
+      if (hat) {
+        const hatWidth = w * artScale * .125;
+        const hatHeight = h * artScale * .083;
+        fx.translate(artX + w * artScale * .577, artY + h * artScale * .345);
+        fx.rotate(-31 * Math.PI / 180);
+        fx.drawImage(hat, -hatWidth * .6, -hatHeight * .92, hatWidth, hatHeight);
+      }
       fx.restore();
     }
     if (reveal > 0 && plate) {
@@ -398,6 +426,7 @@ export async function loadDragonCinematic() {
       const offset = index % capacity;
       fx.drawImage(plate, offset % columns * tile + 1,
         Math.floor(offset / columns) * tile + 1, size, size, flyX, flyY, flySize, flySize);
+      drawFlightHat?.(fx, index, flyX, flyY, flySize / size);
       fx.restore();
     }
 

@@ -21,6 +21,7 @@ import { getWarcraftHub, warcraftGroups } from "@/lib/wowForever";
 import { AdventureFoldCard } from "./AdventureFoldCard";
 import { HomepageLogo } from "./HomepageLogo";
 import { RunicBackground } from "./RunicBackground";
+import christmas from "./homeChristmas.module.css";
 
 export const metadata: Metadata = {
   title: "Events",
@@ -250,7 +251,12 @@ export default async function CalendarPage() {
             className="mb-6 drop-shadow-[0_0_32px_rgba(139,92,246,0.35)]"
             priority
           />
-          <h1 className="font-cinzel mb-4 text-5xl uppercase tracking-widest shimmer-text">
+          <h1 className={`font-cinzel mb-4 text-5xl uppercase tracking-widest shimmer-text ${christmas.title}`}>
+            <span
+              aria-hidden="true"
+              className={christmas.lights}
+              style={{ backgroundImage: "url('/media/images/home-dragon-cinematic/christmas-glass-lights-v2.webp')" }}
+            />
             Suwanee Gamers
           </h1>
           <p

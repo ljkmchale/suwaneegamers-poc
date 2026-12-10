@@ -1,0 +1,49 @@
+.crestHat,
+.lights,
+.tinsel {
+  display: none;
+}
+
+[data-home-christmas] .crestHat {
+  display: block;
+  position: absolute;
+  pointer-events: none;
+  left: 50.2%;
+  top: 25.5%;
+  width: 12.5%;
+  height: 8.3%;
+  transform: rotate(-31deg);
+  transform-origin: 60% 92%;
+  background-position: center;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+
+[data-home-christmas] .title {
+  position: relative;
+  margin-top: 7px;
+}
+
+[data-home-christmas] .lights {
+  display: block;
+  position: absolute;
+  pointer-events: none;
+  inset: auto 1% calc(100% - 3px);
+  height: clamp(30px, 8vw, 46px);
+  background-position: center;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  filter: brightness(1.13) drop-shadow(0 0 3px #ffc56a33);
+}
+
+[data-home-christmas] .tinsel {
+  display: block;
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 2;
+  pointer-events: none;
+  height: 17px;
+  background-repeat: repeat-x;
+  background-size: auto 100%;
+  filter: drop-shadow(0 2px 1px #080512bb);
+}
