@@ -5,11 +5,11 @@ visibility: players
 tags: [source, google-doc, player-notes]
 source_raw: "raw/might-of-dragons-player-notes.md"
 source_url: "https://docs.google.com/document/d/1SnaAoT3QroSE480rDqjxJKr5yqdJoo_fJwS9hKN1-LU/edit"
-source_hash: "07c2910f5e5650cfdb93a896285157045a87371102f759fb3a110ed638c37bf3"
+source_hash: "263753609e0b3d4922eee800b604b7d0960e1bbe592d98b0050e7294893d925c"
 source_status: processed
 raw_status_before_import: "stale"
-imported_at: "2026-12-03T15:46:00.815Z"
-pulled_at: "2026-12-03T15:46:00.741Z"
+imported_at: "2026-12-10T15:46:34.577Z"
+pulled_at: "2026-12-10T15:46:34.507Z"
 ---
 
 # MoD - Campaign Player Notes
@@ -17,15 +17,15 @@ pulled_at: "2026-12-03T15:46:00.741Z"
 Campaign: Might of Dragons
 Source: [Google Doc](https://docs.google.com/document/d/1SnaAoT3QroSE480rDqjxJKr5yqdJoo_fJwS9hKN1-LU/edit)
 Raw source: [[raw/might-of-dragons-player-notes.md]]
-Raw hash: `07c2910f5e5650cfdb93a896285157045a87371102f759fb3a110ed638c37bf3`
-Imported: 2026-12-03T15:46:00.815Z
+Raw hash: `263753609e0b3d4922eee800b604b7d0960e1bbe592d98b0050e7294893d925c`
+Imported: 2026-12-10T15:46:34.577Z
 
 ## Imported Notes
 
 # MoD - Campaign Player Notes
 
 Source: [Google Doc](https://docs.google.com/document/d/1SnaAoT3QroSE480rDqjxJKr5yqdJoo_fJwS9hKN1-LU/edit)
-Pulled: 2026-12-03T15:46:00.741Z
+Pulled: 2026-12-10T15:46:34.507Z
 
 Players
 
@@ -301,6 +301,23 @@ The lacey leg (the front) was a disguise for Daimon’s mentor’s home, he talk
 4
 	Character level at end of the session
 	4
+	Sessions played at that level
+	11 – Beating up and Beating off
+Session Date:  12/09/ 2026 
+In-game Date:  29th of Nessare 1246
+Session Starting Location: Hidden tower in Bonegate
+Getting the Job
+The group ‘Wing Stop’ meet up with Celibin armlet, he tells us The cult passed through, led by a female half dragon in a dark cloak. Celibin armlet told us about some trader caravans that will be passing through South Shore, suggesting we infiltrate them in pairs. Annabella, O-nog and Daimon were hired to escort an elf in 3 stretches. Lyrcus and Glain got hired by a dwarf selling the manliest perfume.
+Side quests
+We hiked up a mountain, getting separated but meeting up again at the top (Heroic Inspiration earned). Glain and Lyrcus got gifted a drawing from a halfling kid whose family was hiking the same mountain.
+O-nog was tasked by his ‘God’ to retrieve an amulet. We got to go to the pinky church!
+Arriving at the church, Annabella takes the front guards to the bar to talk poems while the rest enter the church, they were protecting a young noble man (Goldwood?). He was extorting an acolyte for money, and she was badly beaten. The priest allows Goldwood to beat his acolytes for pleasure. The priest told them to take the body into the catacombs below the church. They open a sarcophagus with an armored corpse bearing the amulet, once taken, a ghost rose. O-nog prayed and the amulet popped away. Ghost great grandpa is gonna punish little brat boy.
+
+
+ – The End of the Session – 
+5
+	Character level at end of the session
+	1
 	Sessions played at that level
 	Reputation:
 Friendly, Neutral, Hostile, Unknown

@@ -988,3 +988,7 @@ Chronological record of ingests, queries, lint passes, and major wiki changes.
 ## [2026-12-03] synthesis | Quick Reference auto-curation
 
 - Refreshed [[quick/Might of Dragons Quick Reference]] from current Might of Dragons notes (claude-sonnet-5).
+
+## [2026-12-10] synthesis | Quick Reference auto-curation
+
+- Refreshed [[quick/Might of Dragons Quick Reference]] from current Might of Dragons notes (claude-sonnet-5).
