@@ -19,6 +19,7 @@ import { getUserSession, isSignedIn } from "@/lib/userSession";
 import { getUserProfileContext } from "@/lib/userProfiles";
 import { getWarcraftHub, warcraftGroups } from "@/lib/wowForever";
 import { AdventureFoldCard } from "./AdventureFoldCard";
+import { ChristmasTitleDecoration } from "./ChristmasTitleDecoration";
 import { HomepageLogo } from "./HomepageLogo";
 import { RunicBackground } from "./RunicBackground";
 import christmas from "./homeChristmas.module.css";
@@ -252,11 +253,7 @@ export default async function CalendarPage() {
             priority
           />
           <h1 className={`font-cinzel mb-4 text-5xl uppercase tracking-widest ${christmas.title}`}>
-            <span
-              aria-hidden="true"
-              className={christmas.titleGarland}
-              style={{ backgroundImage: "url('/media/images/home-dragon-cinematic/christmas-title-garland-v4.webp')" }}
-            />
+            <ChristmasTitleDecoration />
             <span className={`shimmer-text ${christmas.titleText}`}>Suwanee Gamers</span>
           </h1>
           <p

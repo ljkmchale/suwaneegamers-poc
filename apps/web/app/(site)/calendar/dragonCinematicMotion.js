@@ -1,4 +1,5 @@
 import { cardBorder } from "./cardLightning";
+import { tinselGlintSites, tinselTileHeight, tinselTileWidth } from "./christmasTinsel";
 
 // The 3D plates, jaw marks and effects are from the standalone Dragon Lightning study.
 const root = "/media/images/home-dragon-cinematic";
@@ -243,44 +244,38 @@ function drawBorderLightning(fx, border, landing, age, seed) {
 
 function drawTinselImpact(fx, strip, target, age, seed) {
   if (age < 0 || age >= BORDER_FLASH_SECONDS) return;
-  const depth = strip.height + 26;
   const reach = Math.max(target.x - strip.left, strip.right - target.x);
   fx.save();
   fx.beginPath();
-  fx.rect(strip.left, strip.top, strip.width, depth);
+  fx.rect(strip.left, strip.top, strip.width, strip.height);
   fx.clip();
 
-  glow(fx, target.x, target.y, 22, 12, "rgba(215,232,255,1)", envelope(0, .025, .08, .27, age));
+  glow(fx, target.x, target.y, 16, 7, "rgba(215,232,255,1)", envelope(0, .025, .07, .23, age));
   const rng = random(seed * 67);
-  const count = Math.max(8, Math.ceil(strip.width / 14));
-  for (let i = 0; i < count; i++) {
-    const x = strip.left + (i + .14 + rng() * .72) * strip.width / count;
-    const y = strip.top + 2 + rng() * 7;
-    const length = 13 + rng() * 28;
-    const drift = (rng() - .5) * 4;
-    const delay = Math.abs(x - target.x) / reach * .22 + rng() * .06;
-    const phase = rng();
-    const intensity = envelope(delay, delay + .07, delay + .30, BORDER_FLASH_SECONDS, age);
-    if (intensity <= .003) continue;
+  // Align with the centered, horizontally repeated background on the tinsel element.
+  const firstTile = strip.left + ((strip.width - tinselTileWidth) / 2 % tinselTileWidth) - tinselTileWidth;
+  for (let tileLeft = firstTile; tileLeft < strip.right; tileLeft += tinselTileWidth) {
+    for (const [tx, ty] of tinselGlintSites) {
+      const x = tileLeft + tx + .5;
+      const y = strip.top + (ty + .5) * strip.height / tinselTileHeight;
+      const delay = Math.abs(x - target.x) / reach * .28 + rng() * .12;
+      const phase = rng();
+      const size = .6 + rng() * 1.9;
+      const wave = envelope(delay, delay + .045, delay + .15, BORDER_FLASH_SECONDS, age);
+      const pulse = (.5 + .5 * Math.cos((age * (1.9 + phase) + phase) * Math.PI * 2)) ** 2;
+      const brightness = wave * pulse;
+      if (x < strip.left || x >= strip.right || brightness < .18) continue;
 
-    const tip = { x: x + drift, y: y + length * ease(delay, delay + .17, age) };
-    const path = [{ x, y }, tip];
-    const gradient = fx.createLinearGradient(x, y, tip.x, tip.y);
-    gradient.addColorStop(0, "rgba(161,185,255,.10)");
-    gradient.addColorStop(.19, "rgba(185,207,255,.72)");
-    gradient.addColorStop(.68, "rgba(140,173,255,.42)");
-    gradient.addColorStop(1, "rgba(111,134,255,.05)");
-    stroke(fx, path, 4, "#718bff", intensity * .12);
-    stroke(fx, path, 1, gradient, intensity);
-    glow(fx, x, y, 5, 4, "rgba(149,177,255,1)", intensity * .51);
-
-    const travel = ((age - delay) * 1.85 + phase) % 1;
-    const pearlX = mix(x, tip.x, travel);
-    const pearlY = mix(y, tip.y, travel);
-    const twinkle = intensity * (.45 + .55 * Math.sin(Math.PI * travel));
-    glow(fx, pearlX, pearlY, 4.6, 5.6, "rgba(153,191,255,1)", twinkle);
-    stroke(fx, [{ x: pearlX, y: pearlY }, { x: pearlX, y: pearlY + .8 }],
-      1.7 + phase * 1.4, "#e5f3ff", twinkle);
+      glow(fx, x, y, 2.7 + size * 1.7, 3.1 + size * 1.6,
+        "rgba(151,199,255,1)", brightness * .79);
+      fx.globalAlpha = brightness;
+      fx.fillStyle = "#f1f7ff";
+      fx.fillRect(x - size / 2, y - size / 2, size, size);
+      if (size > 1.8 && brightness > .58) {
+        stroke(fx, [{ x: x - 2.5, y }, { x: x + 2.5, y }], .7, "#e3efff", brightness);
+        stroke(fx, [{ x, y: y - 3.7 }, { x, y: y + 3.7 }], .8, "#e3efff", brightness);
+      }
+    }
   }
   fx.restore();
 }

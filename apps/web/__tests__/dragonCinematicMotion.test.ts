@@ -40,24 +40,25 @@ describe("30-second homepage dragon choreography", () => {
     let clips: number[][] = [];
     let panelGlows = 0;
     let tinselSparks: Point[] = [];
-    let tinselTrails: Point[][] = [];
+    let tinselFlares: Point[][] = [];
     const noop = () => {};
-    const trailGradient = { addColorStop: noop };
     const canvas = {
       canvas: { width: 0, height: 0 },
       setTransform: noop, clearRect: noop, save: noop, restore: noop, translate: noop,
-      scale: noop, fillRect: noop, clip: noop, drawImage: noop,
+      scale: noop, clip: noop, drawImage: noop,
+      fillStyle: "" as string | object,
+      fillRect(x: number, y: number, width: number, height: number) {
+        if (this.fillStyle === "#f1f7ff") tinselSparks.push([x + width / 2, y + height / 2]);
+      },
       rect: (...rect: number[]) => { clips.push(rect); },
       roundRect: () => { panelGlows++; },
       createRadialGradient: () => ({ addColorStop: noop }),
-      createLinearGradient: () => trailGradient,
       beginPath: () => { path = []; },
       moveTo: (x: number, y: number) => { path.push([x, y]); },
       lineTo: (x: number, y: number) => { path.push([x, y]); },
-      strokeStyle: "" as string | typeof trailGradient,
+      strokeStyle: "",
       stroke() {
-        if (this.strokeStyle === "#e5f3ff" || this.strokeStyle === "#ffe2ab") tinselSparks.push(path[0]);
-        if (this.strokeStyle === trailGradient) tinselTrails.push(path);
+        if (this.strokeStyle === "#e3efff") tinselFlares.push(path);
         if (this.strokeStyle === "#c2d4ff") branches.push(path[0]);
         if (this.strokeStyle !== "#edf8ff") return;
         const [firstX, firstY] = path[0];
@@ -126,35 +127,35 @@ describe("30-second homepage dragon choreography", () => {
     const rect = vi.spyOn(tinsel, "getBoundingClientRect");
     for (const start of [8, 15.5, 23]) {
       const top = 797 - scrollOffset;
-      rect.mockReturnValue(new DOMRect(25, top, 1384, 17));
+      rect.mockReturnValue(new DOMRect(25, top, 1384, 30));
       clips = [];
       panelGlows = 0;
       border = undefined;
       tinselSparks = [];
-      tinselTrails = [];
+      tinselFlares = [];
       await drawAt(start + .19);
-      expect(core!.at(-1)![1]).toBeCloseTo(top + 17 * .31);
-      expect(clips).toEqual([[25, top, 1384, 43]]);
+      expect(core!.at(-1)![1]).toBeCloseTo(top + 30 * .31);
+      expect(clips).toEqual([[25, top, 1384, 30]]);
       expect(border).toBeUndefined();
       expect(panelGlows).toBe(0);
       expect(tinselSparks.length).toBeGreaterThan(0);
-      expect(tinselSparks.every(([, y]) => y >= top && y <= top + 43)).toBe(true);
-      const initialCount = tinselTrails.length;
+      expect(tinselSparks.every(([, y]) => y >= top && y <= top + 30)).toBe(true);
+      const initialReach = Math.max(...tinselSparks.map(([x]) => x)) - Math.min(...tinselSparks.map(([x]) => x));
 
-      tinselTrails = [];
-      await drawAt(start + .9);
-      expect(tinselTrails.length).toBeGreaterThan(initialCount);
-      expect(tinselTrails[0][0][0]).toBeLessThan(40);
-      expect(tinselTrails.at(-1)![0][0]).toBeGreaterThan(1394);
-      expect(tinselTrails.every(([[x1, y1], [x2, y2]]) => Math.abs(x1 - x2) <= 2 && y2 > y1)).toBe(true);
-      expect(tinselTrails.some(([, [, y]]) => y > top + 31)).toBe(true);
+      tinselSparks = [];
+      await drawAt(start + .58);
+      const chargedReach = Math.max(...tinselSparks.map(([x]) => x)) - Math.min(...tinselSparks.map(([x]) => x));
+      expect(chargedReach).toBeGreaterThan(initialReach);
+      expect(chargedReach).toBeGreaterThan(1300);
+      expect(tinselFlares.length).toBeGreaterThan(0);
+      expect(tinselFlares.every(([[x1, y1], [x2, y2]]) => Math.hypot(x2 - x1, y2 - y1) <= 7.5)).toBe(true);
       expect(border).toBeUndefined();
 
       clips = [];
-      tinselTrails = [];
+      tinselSparks = [];
       await drawAt(start + 1.4);
       expect(clips).toEqual([]);
-      expect(tinselTrails).toEqual([]);
+      expect(tinselSparks).toEqual([]);
       expect(border).toBeUndefined();
     }
   });

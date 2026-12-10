@@ -10,6 +10,7 @@ import type { LatestPlayerSession } from "@/lib/latestCampaignSession";
 import { SessionRecordingPlayer } from "./SessionRecordingPlayer";
 import { recordUsageEvent } from "@/components/analytics/AnalyticsTracker";
 import christmas from "./homeChristmas.module.css";
+import { christmasTinselUrl, tinselTileHeight, tinselTileWidth } from "./christmasTinsel";
 
 export interface AdventureFoldCardProps {
   campaignId: string;
@@ -73,7 +74,11 @@ export function AdventureFoldCard({
         aria-hidden="true"
         data-home-tinsel
         className={christmas.tinsel}
-        style={{ backgroundImage: "url('/media/images/home-dragon-cinematic/christmas-foil-tinsel-v2.webp')" }}
+        style={{
+          height: tinselTileHeight,
+          backgroundImage: `url(${christmasTinselUrl})`,
+          backgroundSize: `${tinselTileWidth}px 100%`,
+        }}
       />
       <div className={headerImage ? "grid sm:grid-cols-[13rem_1fr]" : undefined}>
         {headerImage && (

@@ -1,5 +1,6 @@
 .crestHat,
-.titleGarland,
+.titleFrame,
+.titleSparkles,
 .tinsel {
   display: none;
 }
@@ -22,40 +23,88 @@
 [data-home-christmas] .title {
   position: relative;
   isolation: isolate;
-  margin-top: 7px;
+  display: grid;
+  place-items: center;
+  width: min(46rem, 100%);
+  min-height: 147px;
+  margin-block: -4px 16px;
+  text-align: center;
 }
 
 [data-home-christmas] .titleText {
   position: relative;
-  z-index: 1;
+  z-index: 2;
+  max-width: 80%;
+  line-height: 1.05;
+  animation: none;
+  filter: drop-shadow(0 2px 8px #241838);
 }
 
-[data-home-christmas] .titleGarland {
+[data-home-christmas] .titleFrame,
+[data-home-christmas] .titleSparkles {
   display: block;
   position: absolute;
   pointer-events: none;
-  inset: auto -1% calc(100% - 13px);
-  height: clamp(19px, 5vw, 31px);
+  inset: -20px 0 -22px;
+}
+
+.titleFrame {
+  z-index: 0;
   background-position: center;
   background-size: 100% 100%;
   background-repeat: no-repeat;
 }
 
-[data-home-christmas] .titleGarland::after {
+.titleSparkles {
+  z-index: 1;
+}
+
+.titleSparkles i {
+  position: absolute;
+  width: var(--diameter);
+  height: var(--diameter);
+  border-radius: 50%;
+  background: #ffeab6;
+  box-shadow: 0 0 4px #ffb84e, 0 0 9px #f9aa4555;
+  animation: titleTwinkle var(--time) var(--phase) infinite ease-in-out;
+}
+
+.titleSparkles .star {
+  background: radial-gradient(circle, #fff8d8 0 8%, #ffca6bba 19%, #f5a33c3a 42%, transparent 72%);
+  box-shadow: none;
+}
+
+.star::after {
   content: "";
   position: absolute;
-  inset: 0;
-  z-index: 2;
-  background: inherit;
-  /* The strand rests above the letter faces; only the loose tips cross the cap line. */
-  mask-image: linear-gradient(transparent 0 73%, #000 92%);
-  filter: drop-shadow(0 2px 1px #150f05aa);
+  inset: 12%;
+  background: #fff1c4;
+  clip-path: polygon(50% 0, 58% 39%, 100% 50%, 58% 59%, 50% 100%, 42% 59%, 0 50%, 42% 39%);
+}
+
+@keyframes titleTwinkle {
+  0%, 100% { opacity: .22; transform: translate(-50%, -50%) scale(.62); }
+  42% { opacity: .94; transform: translate(-50%, -50%) scale(1.14); }
+  64% { opacity: .42; transform: translate(-50%, -50%) scale(.86); }
 }
 
 @media (max-width: 34.5rem) {
-  [data-home-christmas] .titleGarland {
-    inset-inline: max(0px, calc((100% - 17rem) / 2));
-    bottom: calc(100% - 11px);
+  [data-home-christmas] .title { min-height: 121px; }
+  [data-home-christmas] .titleFrame,
+  [data-home-christmas] .titleSparkles { inset: -15px -3px -16px; }
+  [data-home-christmas] .titleText {
+    max-width: 76%;
+    font-size: 32px;
+    line-height: 1.1;
+  }
+  .titleSparkles .dust:nth-child(2n) { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .titleSparkles i {
+    animation: none;
+    opacity: .7;
+    transform: translate(-50%, -50%);
   }
 }
 
@@ -65,8 +114,8 @@
   inset: 0 0 auto;
   z-index: 2;
   pointer-events: none;
-  height: 17px;
+  background-position: center top;
   background-repeat: repeat-x;
-  background-size: auto 100%;
-  filter: drop-shadow(0 2px 1px #080512bb);
+  filter: grayscale(1) brightness(1.5) contrast(1.18);
+  mix-blend-mode: screen;
 }
