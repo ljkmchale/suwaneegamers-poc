@@ -40,6 +40,7 @@ describe("30-second homepage dragon choreography", () => {
     let clips: number[][] = [];
     let panelGlows = 0;
     let tinselSparks: Point[] = [];
+    let tinselChannel: Point[] = [];
     const noop = () => {};
     const canvas = {
       canvas: { width: 0, height: 0 },
@@ -54,6 +55,7 @@ describe("30-second homepage dragon choreography", () => {
       strokeStyle: "",
       stroke() {
         if (this.strokeStyle === "#e5f3ff" || this.strokeStyle === "#ffe2ab") tinselSparks.push(path[0]);
+        if (this.strokeStyle === "#f5fdff") tinselChannel = path;
         if (this.strokeStyle === "#c2d4ff") branches.push(path[0]);
         if (this.strokeStyle !== "#edf8ff") return;
         const [firstX, firstY] = path[0];
@@ -127,6 +129,7 @@ describe("30-second homepage dragon choreography", () => {
       panelGlows = 0;
       border = undefined;
       tinselSparks = [];
+      tinselChannel = [];
       await drawAt(start + .19);
       expect(core!.at(-1)![1]).toBeCloseTo(top + 17 * .31);
       expect(clips).toEqual([[25, top, 1384, 17]]);
@@ -134,10 +137,18 @@ describe("30-second homepage dragon choreography", () => {
       expect(panelGlows).toBe(0);
       expect(tinselSparks.length).toBeGreaterThan(0);
       expect(tinselSparks.every(([, y]) => y >= top && y <= top + 17)).toBe(true);
+      expect(tinselChannel.at(-1)![0] - tinselChannel[0][0]).toBeLessThan(1384);
+
+      await drawAt(start + .9);
+      expect(tinselChannel[0][0]).toBe(25);
+      expect(tinselChannel.at(-1)![0]).toBe(1409);
+      expect(border).toBeUndefined();
 
       clips = [];
-      await drawAt(start + .9);
+      tinselChannel = [];
+      await drawAt(start + 1.4);
       expect(clips).toEqual([]);
+      expect(tinselChannel).toEqual([]);
       expect(border).toBeUndefined();
     }
   });
