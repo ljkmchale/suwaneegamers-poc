@@ -40,8 +40,9 @@ describe("30-second homepage dragon choreography", () => {
     let clips: number[][] = [];
     let panelGlows = 0;
     let tinselSparks: Point[] = [];
-    let tinselChannel: Point[] = [];
+    let tinselTrails: Point[][] = [];
     const noop = () => {};
+    const trailGradient = { addColorStop: noop };
     const canvas = {
       canvas: { width: 0, height: 0 },
       setTransform: noop, clearRect: noop, save: noop, restore: noop, translate: noop,
@@ -49,13 +50,14 @@ describe("30-second homepage dragon choreography", () => {
       rect: (...rect: number[]) => { clips.push(rect); },
       roundRect: () => { panelGlows++; },
       createRadialGradient: () => ({ addColorStop: noop }),
+      createLinearGradient: () => trailGradient,
       beginPath: () => { path = []; },
       moveTo: (x: number, y: number) => { path.push([x, y]); },
       lineTo: (x: number, y: number) => { path.push([x, y]); },
-      strokeStyle: "",
+      strokeStyle: "" as string | typeof trailGradient,
       stroke() {
         if (this.strokeStyle === "#e5f3ff" || this.strokeStyle === "#ffe2ab") tinselSparks.push(path[0]);
-        if (this.strokeStyle === "#f5fdff") tinselChannel = path;
+        if (this.strokeStyle === trailGradient) tinselTrails.push(path);
         if (this.strokeStyle === "#c2d4ff") branches.push(path[0]);
         if (this.strokeStyle !== "#edf8ff") return;
         const [firstX, firstY] = path[0];
@@ -129,26 +131,30 @@ describe("30-second homepage dragon choreography", () => {
       panelGlows = 0;
       border = undefined;
       tinselSparks = [];
-      tinselChannel = [];
+      tinselTrails = [];
       await drawAt(start + .19);
       expect(core!.at(-1)![1]).toBeCloseTo(top + 17 * .31);
-      expect(clips).toEqual([[25, top, 1384, 17]]);
+      expect(clips).toEqual([[25, top, 1384, 43]]);
       expect(border).toBeUndefined();
       expect(panelGlows).toBe(0);
       expect(tinselSparks.length).toBeGreaterThan(0);
-      expect(tinselSparks.every(([, y]) => y >= top && y <= top + 17)).toBe(true);
-      expect(tinselChannel.at(-1)![0] - tinselChannel[0][0]).toBeLessThan(1384);
+      expect(tinselSparks.every(([, y]) => y >= top && y <= top + 43)).toBe(true);
+      const initialCount = tinselTrails.length;
 
+      tinselTrails = [];
       await drawAt(start + .9);
-      expect(tinselChannel[0][0]).toBe(25);
-      expect(tinselChannel.at(-1)![0]).toBe(1409);
+      expect(tinselTrails.length).toBeGreaterThan(initialCount);
+      expect(tinselTrails[0][0][0]).toBeLessThan(40);
+      expect(tinselTrails.at(-1)![0][0]).toBeGreaterThan(1394);
+      expect(tinselTrails.every(([[x1, y1], [x2, y2]]) => Math.abs(x1 - x2) <= 2 && y2 > y1)).toBe(true);
+      expect(tinselTrails.some(([, [, y]]) => y > top + 31)).toBe(true);
       expect(border).toBeUndefined();
 
       clips = [];
-      tinselChannel = [];
+      tinselTrails = [];
       await drawAt(start + 1.4);
       expect(clips).toEqual([]);
-      expect(tinselChannel).toEqual([]);
+      expect(tinselTrails).toEqual([]);
       expect(border).toBeUndefined();
     }
   });

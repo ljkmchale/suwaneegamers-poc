@@ -254,8 +254,8 @@ export default async function CalendarPage() {
           <h1 className={`font-cinzel mb-4 text-5xl uppercase tracking-widest shimmer-text ${christmas.title}`}>
             <span
               aria-hidden="true"
-              className={christmas.lights}
-              style={{ backgroundImage: "url('/media/images/home-dragon-cinematic/christmas-glass-lights-v2.webp')" }}
+              className={christmas.titleGarland}
+              style={{ backgroundImage: "url('/media/images/home-dragon-cinematic/christmas-title-garland-v3.webp')" }}
             />
             Suwanee Gamers
           </h1>

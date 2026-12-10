@@ -1,5 +1,5 @@
 .crestHat,
-.lights,
+.titleGarland,
 .tinsel {
   display: none;
 }
@@ -24,16 +24,16 @@
   margin-top: 7px;
 }
 
-[data-home-christmas] .lights {
+[data-home-christmas] .titleGarland {
   display: block;
   position: absolute;
   pointer-events: none;
-  inset: auto 1% calc(100% - 3px);
-  height: clamp(30px, 8vw, 46px);
+  inset: auto -1.5% calc(100% - 15px);
+  height: clamp(34px, 8vw, 50px);
   background-position: center;
   background-size: 100% 100%;
   background-repeat: no-repeat;
-  filter: brightness(1.13) drop-shadow(0 0 3px #ffc56a33);
+  filter: drop-shadow(0 2px 3px #150f05aa);
 }
 
 [data-home-christmas] .tinsel {

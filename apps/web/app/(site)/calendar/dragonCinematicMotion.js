@@ -243,45 +243,44 @@ function drawBorderLightning(fx, border, landing, age, seed) {
 
 function drawTinselImpact(fx, strip, target, age, seed) {
   if (age < 0 || age >= BORDER_FLASH_SECONDS) return;
-  const intensity = 1 - ease(.36, BORDER_FLASH_SECONDS, age);
-  const spread = ease(0, .22, age);
-  const reach = Math.max(target.x - strip.left, strip.right - target.x) * spread;
-  const left = Math.max(strip.left, target.x - reach);
-  const right = Math.min(strip.right, target.x + reach);
-  if (right <= left) return;
-
+  const depth = strip.height + 26;
+  const reach = Math.max(target.x - strip.left, strip.right - target.x);
   fx.save();
   fx.beginPath();
-  fx.rect(strip.left, strip.top, strip.width, strip.height);
+  fx.rect(strip.left, strip.top, strip.width, depth);
   fx.clip();
 
-  // Saturate the silver foil as the two fronts travel out from the contact.
-  fx.globalAlpha = intensity * .47;
-  fx.fillStyle = "#386dff";
-  fx.fillRect(left, strip.top, right - left, strip.height);
-  glow(fx, target.x, target.y, 42, strip.height, "rgba(207,231,255,1)",
-    (1 - ease(.06, .5, age)) * .86);
+  glow(fx, target.x, target.y, 22, 12, "rgba(215,232,255,1)", envelope(0, .025, .08, .27, age));
+  const rng = random(seed * 67);
+  const count = Math.max(8, Math.ceil(strip.width / 14));
+  for (let i = 0; i < count; i++) {
+    const x = strip.left + (i + .14 + rng() * .72) * strip.width / count;
+    const y = strip.top + 2 + rng() * 7;
+    const length = 13 + rng() * 28;
+    const drift = (rng() - .5) * 4;
+    const delay = Math.abs(x - target.x) / reach * .22 + rng() * .06;
+    const phase = rng();
+    const intensity = envelope(delay, delay + .07, delay + .30, BORDER_FLASH_SECONDS, age);
+    if (intensity <= .003) continue;
 
-  const rng = random(seed + Math.floor(age / .065) * 43);
-  const points = Math.max(2, Math.ceil((right - left) / 10));
-  const channel = Array.from({ length: points + 1 }, (_, index) => ({
-    x: mix(left, right, index / points),
-    y: strip.top + strip.height * (.26 + rng() * .46),
-  }));
-  stroke(fx, channel, 12, "#5272ff", intensity * .44);
-  stroke(fx, channel, 5, "#76bbff", intensity * .76);
-  stroke(fx, channel, 1.75, "#f5fdff", intensity);
+    const tip = { x: x + drift, y: y + length * ease(delay, delay + .17, age) };
+    const path = [{ x, y }, tip];
+    const gradient = fx.createLinearGradient(x, y, tip.x, tip.y);
+    gradient.addColorStop(0, "rgba(161,185,255,.10)");
+    gradient.addColorStop(.19, "rgba(185,207,255,.72)");
+    gradient.addColorStop(.68, "rgba(140,173,255,.42)");
+    gradient.addColorStop(1, "rgba(111,134,255,.05)");
+    stroke(fx, path, 4, "#718bff", intensity * .12);
+    stroke(fx, path, 1, gradient, intensity);
+    glow(fx, x, y, 5, 4, "rgba(149,177,255,1)", intensity * .51);
 
-  for (let i = 1; i < channel.length - 1; i++) {
-    if (rng() > .28) continue;
-    const spark = channel[i];
-    const tip = {
-      x: spark.x + (rng() - .5) * 14,
-      y: strip.top + strip.height * (rng() > .45 ? .94 : .06),
-    };
-    const color = i % 5 ? "#e5f3ff" : "#ffe2ab";
-    glow(fx, tip.x, tip.y, 6, 5, "rgba(146,196,255,1)", intensity * .72);
-    stroke(fx, [spark, tip], 1.5, color, intensity);
+    const travel = ((age - delay) * 1.85 + phase) % 1;
+    const pearlX = mix(x, tip.x, travel);
+    const pearlY = mix(y, tip.y, travel);
+    const twinkle = intensity * (.45 + .55 * Math.sin(Math.PI * travel));
+    glow(fx, pearlX, pearlY, 4.6, 5.6, "rgba(153,191,255,1)", twinkle);
+    stroke(fx, [{ x: pearlX, y: pearlY }, { x: pearlX, y: pearlY + .8 }],
+      1.7 + phase * 1.4, "#e5f3ff", twinkle);
   }
   fx.restore();
 }
