@@ -22,7 +22,7 @@ export function readPlanUsage(now = Date.now()): PlanUsageReading {
   const rows = getDb()
     .prepare(
       `SELECT model, value_ms, created_at FROM voice_metrics
-       WHERE kind = 'plan_usage' ORDER BY created_at DESC LIMIT 40`,
+       WHERE kind = 'plan_usage' ORDER BY created_at DESC, rowid DESC LIMIT 40`,
     )
     .all() as Row[];
   const latest = new Map<string, Row>();
