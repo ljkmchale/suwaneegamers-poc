@@ -241,7 +241,7 @@ migrate("campaigns + session_summaries", () => {
         title: s.title,
         summary: s.summary,
         audio_links: j(s.audioLinks),
-        auto: bool(s.auto),
+        auto: s.auto ? 1 : 0, // absent means a DM wrote it
         session_date: s.sessionDate ?? null,
         sort_order: i,
       });
