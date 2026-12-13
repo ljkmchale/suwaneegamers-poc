@@ -112,5 +112,51 @@ export function auctionPriceHistory(realm: string, faction: string, days = 7, no
     item.observedAt = row.scannedAt * 1000;
     items.set(row.itemId, item);
   }
-  return { days: dayKeys, items: [...items.values()].sort((a, b) => a.name.localeCompare(b.name)) };
+  return { days: dayKeys, items: [...items.values()].sort((a, b) => a.name.localeCompare(b.name) || a.itemId - b.itemId) };
+}
+
+/** Every hourly pull is kept this long; older days keep only what the daily chart reads. */
+const FULL_DETAIL_DAYS = 14;
+// Days further back than this were thinned by earlier runs.
+const THIN_LOOKBACK_DAYS = 30;
+
+/**
+ * Removes price rows that auctionPriceHistory can never show: for a completed
+ * Eastern day older than FULL_DETAIL_DAYS, a row is dropped when a later scan of
+ * the same day, market and uploader lists the same item. Scan records stay, so a
+ * re-upload is still recognized. Returns the number of rows removed.
+ */
+export function thinAuctionPrices(nowMs = Date.now()): number {
+  const conn = db();
+  const cutoffDay = easternDay.format(nowMs - FULL_DETAIL_DAYS * dayMs);
+  const scans = conn.prepare(
+    `SELECT id, realm, faction, uploaded_by AS uploadedBy, scanned_at AS scannedAt
+       FROM wow_auction_scans WHERE scanned_at >= ? AND scanned_at < ?
+      ORDER BY scanned_at DESC, id DESC`,
+  ).all(
+    Math.floor((nowMs - (FULL_DETAIL_DAYS + THIN_LOOKBACK_DAYS) * dayMs) / 1000),
+    Math.floor((nowMs - FULL_DETAIL_DAYS * dayMs) / 1000) + 86_400,
+  ) as { id: number; realm: string; faction: string; uploadedBy: string; scannedAt: number }[];
+
+  const remove = conn.prepare(
+    `DELETE FROM wow_auction_prices WHERE scan_id = ? AND item_id IN
+       (SELECT item_id FROM wow_auction_prices WHERE scan_id IN (SELECT value FROM json_each(?)))`,
+  );
+  return conn.transaction(() => {
+    const later = new Map<string, number[]>();
+    let removed = 0;
+    for (const scan of scans) { // newest first
+      const day = easternDay.format(scan.scannedAt * 1000);
+      if (day >= cutoffDay) continue;
+      const key = JSON.stringify([scan.realm.toLowerCase(), scan.faction.toLowerCase(), scan.uploadedBy, day]);
+      const newer = later.get(key);
+      if (newer) {
+        removed += remove.run(scan.id, JSON.stringify(newer)).changes;
+        newer.push(scan.id);
+      } else {
+        later.set(key, [scan.id]);
+      }
+    }
+    return removed;
+  })();
 }

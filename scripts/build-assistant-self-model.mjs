@@ -36,7 +36,10 @@ function readJsonIfPresent(name, fallback) {
 
 function gitCommit() {
   try {
-    return execFileSync("git", ["rev-parse", "--short", "HEAD"], { cwd: root })
+    // The web service runs as SYSTEM against a repo owned by a user, which git
+    // refuses unless this one directory is declared safe for the call.
+    const safe = `safe.directory=${root.replaceAll("\\", "/")}`;
+    return execFileSync("git", ["-c", safe, "rev-parse", "--short", "HEAD"], { cwd: root })
       .toString()
       .trim();
   } catch {

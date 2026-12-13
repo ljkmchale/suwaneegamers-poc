@@ -6,7 +6,7 @@
 //
 // Run manually:  cd apps/web && npx tsx scripts/refresh-wow-auctions.ts
 import { blizzardAuctionSource, blizzardForeverMarket, refreshBlizzardAuctions } from "@/lib/blizzardAuctionMarket";
-import { latestAuctionScan } from "@/lib/auctionScanStore";
+import { latestAuctionScan, thinAuctionPrices } from "@/lib/auctionScanStore";
 import { getWarcraftHub } from "@/lib/wowForever";
 
 async function main() {
@@ -24,6 +24,9 @@ async function main() {
     console.log(`[${new Date().toISOString()}] ${market.realm} ${market.faction}: ${latest ? `latest snapshot ${age} min old` : "no snapshot saved"}`);
     if (age === undefined || age > 90) process.exitCode = 1;
   }
+
+  const removed = thinAuctionPrices();
+  if (removed) console.log(`Thinned ${removed} superseded hourly price rows.`);
 }
 
 main().catch(error => { console.error(error); process.exit(1); });
