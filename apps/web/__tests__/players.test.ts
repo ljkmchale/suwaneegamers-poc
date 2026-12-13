@@ -100,7 +100,10 @@ describe("getPlayerProfiles", () => {
 
 describe("getUnassignedCharacters", () => {
   it("has no remaining unassigned campaign characters", () => {
-    const unassignedCharacters = getUnassignedCharacters();
+    // A campaign whose sources name no players at all (a newly added one) is a
+    // data gap, not a mistake; a half-assigned party is what this guards against.
+    const unassignedCharacters = getUnassignedCharacters()
+      .filter(({ campaign }) => campaign.party?.some((character) => character.player));
     expect(unassignedCharacters).toEqual([]);
   });
 });

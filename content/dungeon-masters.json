@@ -60,7 +60,8 @@
     "portrait": "/media/images/generated/sean-poole-card.webp",
     "activeCampaignIds": [
       "bloody-endeavor",
-      "souls-of-destiny"
+      "souls-of-destiny",
+      "might-of-dragons"
     ],
     "previousCampaigns": [
       {
@@ -120,6 +121,10 @@
       "the-silent-vanguard"
     ],
     "previousCampaigns": [
+      {
+        "name": "Mad Mage",
+        "status": "On Hiatus"
+      },
       {
         "name": "Middle Earth",
         "status": "On Hiatus"

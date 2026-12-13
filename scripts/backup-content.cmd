@@ -7,4 +7,6 @@ cd /d "%~dp0.."
 if not exist "logs" mkdir "logs"
 echo [%date% %time%] content backup starting >> "logs\backup-content.log"
 node scripts\backup-content.mjs >> "logs\backup-content.log" 2>&1
-echo [%date% %time%] content backup finished (exit %errorlevel%) >> "logs\backup-content.log"
+set "backup_exit=%errorlevel%"
+echo [%date% %time%] content backup finished (exit %backup_exit%) >> "logs\backup-content.log"
+exit /b %backup_exit%

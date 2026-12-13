@@ -10,7 +10,7 @@
     "start:prod": "node scripts/start-prod.js",
     "lint": "eslint app components lib __tests__",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run",
+    "test": "vitest run && node --test brain-tools/tests/*.test.mjs",
     "sync-notes": "tsx scripts/sync-session-notes.ts",
     "check-wiki": "tsx scripts/check-wiki.ts",
     "test:watch": "vitest"

@@ -586,13 +586,16 @@ function runProcess(job) {
     child.on("close", (code) => {
       clearTimeout(timer);
       const exitCode = timedOut ? -1 : (code ?? 0);
+      // Some syncs exit 0 after skipping items; surface that in the run message.
+      const failedItems = Number(stdout.match(/\bfailed ([1-9]\d*)\b/i)?.[1] ?? 0);
+      const partial = exitCode === 0 && failedItems ? ` Partial: ${failedItems} item(s) failed.` : "";
       resolve({
         status: timedOut || exitCode !== 0 ? "failed" : "succeeded",
         exitCode,
         durationMs: Date.now() - started,
         message: timedOut ? `Timed out after ${job.timeoutMs}ms.`
           : exitCode === 0 && job.stdoutSummary && stdout.trim() ? stdout.trim().split(/\r?\n/, 1)[0]
-          : `Exited ${exitCode}.`,
+          : `Exited ${exitCode}.${partial}`,
         stdout,
         stderr,
       });
@@ -665,6 +668,8 @@ async function runJob(db, job) {
 
   console.log(`[${finishedAt}] Content sync ${result.status}: ${job.label}`);
   if (result.status === "succeeded") await revalidate(job.revalidatePaths);
+  // A one-shot run (the safety-net task) reports failure to Task Scheduler.
+  else if (once) process.exitCode = 1;
 }
 
 // Run history carries stdout_tail/stderr_tail, so rows are ~1.2KB each and the

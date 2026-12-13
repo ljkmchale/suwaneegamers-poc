@@ -158,6 +158,19 @@ Claude Code CLI through the Agent SDK, using the owner's subscription.
 - A session has a remote Drive link in `audio_links`. Run the session-notes →
   session-audio → cards sync and revalidate; `pnpm audio:audit-local` shows which.
 
+### A scheduled job "succeeded" but something did not update
+- Read the run message on `/admin/source-managed`: "Partial: N item(s) failed"
+  means the script exited 0 after skipping items; `stdout_tail` in
+  `content_sync_runs` names them. A 401/410 is a source document that is no
+  longer publicly readable and has to be re-shared.
+- `.cmd` wrappers for scheduled tasks must end with `exit /b %saved_errorlevel%`;
+  ending on `echo` reports success to Task Scheduler.
+
+### Tests and live content
+- `apps/web/vitest.global-setup.ts` copies `content/` to a temp folder for each
+  run. A test that needs content must go through `contentPath()`/`readContent()`,
+  never a hard-coded repo path, or it will touch the live files.
+
 ## Chronicle art (Codex drafts)
 
 ### A new session got no draft

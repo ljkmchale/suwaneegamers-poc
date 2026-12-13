@@ -255,7 +255,7 @@ export default async function WarcraftPage({ searchParams }: { searchParams: Pro
         </div>
         {(canAddAlt || unassigned.length > 0 || hiddenAlts.length > 0) && <details id="alts" className={styles.rosterAddAlt}>
           <summary aria-label={altPanelLabel} title={altPanelLabel}>
-            <span className={styles.rosterFlagLabel} aria-hidden="true">Alt's</span>
+            <span className={styles.rosterFlagLabel} aria-hidden="true">Alt&apos;s</span>
             <BannerFoldIcon kind="scroll" />
           </summary>
           <div className={styles.rosterAddAltPanel}>

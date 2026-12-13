@@ -10,4 +10,6 @@ cd /d "%~dp0.."
 if not exist "logs" mkdir "logs"
 echo [%date% %time%] content-sync safety net starting >> "logs\content-sync.log"
 node scripts\content-scheduler.mjs --once >> "logs\content-sync.log" 2>&1
-echo [%date% %time%] content-sync safety net finished (exit %errorlevel%) >> "logs\content-sync.log"
+set "sync_exit=%errorlevel%"
+echo [%date% %time%] content-sync safety net finished (exit %sync_exit%) >> "logs\content-sync.log"
+exit /b %sync_exit%

@@ -23,7 +23,10 @@ async function check() {
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const result = await response.json();
     if (depth === "full") lastFullAt = now;
-    console.log(JSON.stringify({ event: "myra_health_monitor", depth, ...result }));
+    // The full result is large and repeats every minute; keep it only when something is wrong.
+    console.log(JSON.stringify(result.overallStatus === "healthy"
+      ? { event: "myra_health_monitor", depth, overallStatus: result.overallStatus, checkedAt: result.checkedAt }
+      : { event: "myra_health_monitor", depth, ...result }));
   } catch (error) {
     console.error(JSON.stringify({ event: "myra_health_monitor_error", depth, errorCode: error instanceof Error ? error.name : "UNKNOWN" }));
   } finally {

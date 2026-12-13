@@ -44,8 +44,9 @@ describe("Might of Dragons setup", () => {
       && item.props.status === "On Hiatus")).toBe(true);
     expect(getPageLayout(`/campaigns/${campaign.id}`).some(item =>
       item.kind === "block" && item.type === "campaign-hero")).toBe(true);
-    expect(campaign.sessionSummaries?.[0].title).toContain("Session 7");
-    expect(campaign.sessionSummaries?.[0].summary).toBe("The group adventures into the hatchery caves.");
+    // Newer sessions sync in above this one, so look it up by number.
+    const sessionSeven = campaign.sessionSummaries?.find((session) => session.title.startsWith("Session 7 "));
+    expect(sessionSeven?.summary).toBe("The group adventures into the hatchery caves.");
     for (const session of campaign.sessionSummaries ?? []) {
       expect(session.auto).toBeFalsy();
       expect(session.summary).not.toMatch(/Session Date:|In-game Date:|TBD|The End of the Session/);

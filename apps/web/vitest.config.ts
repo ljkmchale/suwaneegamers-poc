@@ -1,4 +1,4 @@
-import { defineConfig } from "vitest/config";
+import { configDefaults, defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react";
 import { resolve } from "path";
 
@@ -7,6 +7,9 @@ export default defineConfig({
   test: {
     environment: "jsdom",
     globals: true,
+    globalSetup: ["./vitest.global-setup.ts"],
+    // brain-tools tests use node:test and run through `node --test` (see package.json).
+    exclude: [...configDefaults.exclude, "brain-tools/**"],
     setupFiles: ["./vitest.setup.ts"],
   },
   resolve: {

@@ -11,6 +11,7 @@ import {
   removeManagedSource,
 } from "@/lib/autoManagedPagesData";
 import { refreshManagedPage, refreshJobById } from "@/lib/managedPageRefresh";
+import { requireAdmin } from "@/lib/adminAuth";
 import { getDb } from "@/lib/db";
 import { type ScheduleSpec, computeNextRun, formatScheduleSpec } from "@/lib/scheduleSpec";
 
@@ -20,18 +21,21 @@ function refreshMessageFromError(error: unknown) {
 }
 
 export async function lockPageAction(path: string, label: string) {
+  await requireAdmin();
   lockPage(path, label);
   revalidatePath(path);
   revalidatePath("/admin/source-managed");
 }
 
 export async function unlockPageAction(path: string) {
+  await requireAdmin();
   unlockPage(path);
   revalidatePath(path);
   revalidatePath("/admin/source-managed");
 }
 
 export async function setSourceUrlAction(formData: FormData) {
+  await requireAdmin();
   const path = formData.get("path") as string;
   const url = (formData.get("url") as string).trim();
   setPageSourceUrl(path, url);
@@ -40,6 +44,7 @@ export async function setSourceUrlAction(formData: FormData) {
 }
 
 export async function setManagedSourceUrlAction(formData: FormData) {
+  await requireAdmin();
   const path = formData.get("path") as string;
   const sourceKey = formData.get("sourceKey") as string;
   const url = (formData.get("url") as string).trim();
@@ -71,6 +76,7 @@ function parseScheduleSpec(formData: FormData): ScheduleSpec {
 }
 
 export async function updateJobScheduleAction(formData: FormData) {
+  await requireAdmin();
   const jobId = formData.get("jobId") as string;
   const spec = parseScheduleSpec(formData);
   const nextRunAt = computeNextRun(spec, new Date()).toISOString();
@@ -81,6 +87,7 @@ export async function updateJobScheduleAction(formData: FormData) {
 }
 
 export async function addManagedSourceAction(formData: FormData) {
+  await requireAdmin();
   const path = formData.get("path") as string;
   const label = (formData.get("label") as string).trim();
   const url = (formData.get("url") as string).trim();
@@ -92,6 +99,7 @@ export async function addManagedSourceAction(formData: FormData) {
 }
 
 export async function removeManagedSourceAction(formData: FormData) {
+  await requireAdmin();
   const path = formData.get("path") as string;
   const sourceKey = formData.get("sourceKey") as string;
   const match = /^managedSources\.(\d+)$/.exec(sourceKey);
@@ -102,6 +110,7 @@ export async function removeManagedSourceAction(formData: FormData) {
 }
 
 export async function addPageScheduleAction(formData: FormData) {
+  await requireAdmin();
   const pagePath = formData.get("pagePath") as string;
   const pageLabel = formData.get("pageLabel") as string;
   const customLabel = (formData.get("label") as string | null)?.trim();
@@ -146,6 +155,7 @@ export async function addPageScheduleAction(formData: FormData) {
 }
 
 export async function removePageScheduleAction(jobId: string) {
+  await requireAdmin();
   getDb()
     .prepare(`DELETE FROM content_sync_jobs WHERE id = ? AND revalidate_paths_json IS NOT NULL`)
     .run(jobId);
@@ -156,6 +166,7 @@ export async function refreshJobAction(
   _prev: { ok: boolean; message: string } | null,
   formData: FormData,
 ): Promise<{ ok: boolean; message: string }> {
+  await requireAdmin();
   const jobId = formData.get("jobId") as string;
   try {
     const result = await refreshJobById(jobId);
@@ -168,6 +179,7 @@ export async function refreshJobAction(
 }
 
 export async function refreshPageAction(path: string) {
+  await requireAdmin();
   let status = "refreshed";
   let message = "Refreshed the page cache.";
 

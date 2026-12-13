@@ -126,6 +126,9 @@ describe("getDungeonMasters — cross-reference integrity", () => {
       fs.readFileSync(contentPath("page-layouts/dungeon-masters.json"), "utf-8"),
     ).filter((block: { type?: string }) => block.type === "profile-card");
     const campaignsById = new Map(getActiveCampaigns().map((campaign) => [campaign.id, campaign]));
+    const archivedIds = new Set<string>(JSON.parse(
+      fs.readFileSync(contentPath("page-layouts/previous-campaigns.json"), "utf-8"),
+    ).map((block: { props?: { id?: string } }) => block.props?.id));
 
     for (const dm of getDungeonMasters()) {
       const card = layoutBlocks.find((block: { props: { items: string } }) =>
@@ -145,7 +148,10 @@ describe("getDungeonMasters — cross-reference integrity", () => {
       const renderedTitles = activeList
         ? JSON.parse(activeList.props.entries).map((entry: { title: string }) => entry.title)
         : [];
-      const expectedTitles = dm.activeCampaignIds.map((id) => campaignsById.get(id)?.name);
+      // A campaign with an archived card is on hiatus or done, even if its DM assignment remains.
+      const expectedTitles = dm.activeCampaignIds
+        .filter((id) => !archivedIds.has(id))
+        .map((id) => campaignsById.get(id)?.name);
 
       expect(renderedTitles, `${dm.name} saved layout active campaigns are incomplete`).toEqual(
         expectedTitles,

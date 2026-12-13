@@ -51,7 +51,7 @@ function timingLine(kind: "Buy" | "Sell", side: TimingSide | undefined) {
 function Timing({ timing }: { timing: PriceTiming }) {
   if (!timing.buy && !timing.sell) {
     return <div className={styles.timing} aria-label="Buy and sell timing">
-      <span className={styles.timingNote}>No reliable best time to buy or sell — this price doesn't follow a steady daily pattern in the last {timing.spanDays} days.</span>
+      <span className={styles.timingNote}>No reliable best time to buy or sell — this price doesn&apos;t follow a steady daily pattern in the last {timing.spanDays} days.</span>
     </div>;
   }
   return <div className={styles.timing} aria-label="Buy and sell timing">

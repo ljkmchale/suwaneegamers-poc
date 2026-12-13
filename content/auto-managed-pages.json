@@ -634,10 +634,19 @@
         "syncJobId": "chronicles-sources"
       },
       {
-        "label": "Campaign Header",
-        "url": "https://drive.google.com/drive/folders/1CO41lbUbsmym2-Q8IVaDxGlorODyUGar",
-        "role": "supporting",
-        "syncJobId": "campaign-headers"
+        "label": "Campaign Tracking Google Doc",
+        "url": "https://docs.google.com/document/d/1OCKi_nV-Qv1Zqg7koEbEX8yaURrV2DgieohO2RgNyGo",
+        "role": "supporting"
+      },
+      {
+        "label": "Session Summaries Google Doc",
+        "url": "https://docs.google.com/document/d/1D7HTn5ZXjLGApClfwIyhT37hYfJCO_JvoBIqS4e_jfQ",
+        "role": "supporting"
+      },
+      {
+        "label": "Campaign Headers Google Drive Folder",
+        "url": "https://drive.google.com/drive/folders/1DOw_M3cldvFOS8E-e0A-ba0TvMm3PCjy?usp=sharing",
+        "role": "supporting"
       }
     ],
     "refreshLabel": "Player notes and Chronicles refresh from the campaign Google Doc.",
