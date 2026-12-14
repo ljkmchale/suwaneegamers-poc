@@ -1,5 +1,5 @@
-claude-agent-sdk>=0.2.100
-livekit-agents[anthropic,elevenlabs,lemonslice,openai,silero]>=1.6.1
+claude-agent-sdk>=0.2.193
+livekit-agents[anthropic,elevenlabs,lemonslice,openai,silero]>=1.9.2
 python-dotenv
 
 [:platform_system == "Windows"]

@@ -4781,6 +4781,18 @@ async def schedule_agent(ctx: JobContext):
         vad=myra_vad,
         turn_handling=TurnHandlingOptions(
             turn_detection="vad",
+            # Endpointing bounds work with the VAD to decide when the visitor is
+            # done. These must live here: AgentSession silently ignores the old
+            # top-level arguments whenever turn_handling is passed.
+            endpointing={
+                "min_delay": tuning_float(
+                    tuning, "minEndpointingDelay", "MIN_ENDPOINTING_DELAY", 0.4
+                ),
+                "max_delay": tuning_float(
+                    tuning, "maxEndpointingDelay", "MAX_ENDPOINTING_DELAY", 5.0
+                ),
+            },
+            preemptive_generation={"enabled": True},
             # Guard against background noise barging in while Myra is speaking.
             # A brief sound or a cough no longer cuts her off; an intentional
             # interruption (a spoken word or two) still does.
@@ -4799,10 +4811,6 @@ async def schedule_agent(ctx: JobContext):
                 "discard_audio_if_uninterruptible": True,
             },
         ),
-        # Endpointing bounds work with the VAD to decide when the visitor is done.
-        min_endpointing_delay=tuning_float(tuning, "minEndpointingDelay", "MIN_ENDPOINTING_DELAY", 0.4),
-        max_endpointing_delay=tuning_float(tuning, "maxEndpointingDelay", "MAX_ENDPOINTING_DELAY", 5.0),
-        preemptive_generation=True,
         # Markdown and emoji first (LiveKit's defaults), then the spoken-delivery
         # net: URLs, file paths, IDs and stage directions are never read aloud.
         tts_text_transforms=["filter_markdown", "filter_emoji", spoken_cleanup],
