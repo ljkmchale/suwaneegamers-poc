@@ -171,8 +171,6 @@ const campaignRosters: Record<string, CampaignRoster> = {
     members: [
       { character: "Cletus", player: "Brian", species: "Human", className: "Cleric" },
       { character: "Lensworth", player: "Tom", species: "Human", className: "Barbarian" },
-      { character: "Jett Blackwood", player: "Larry McHale", species: "Human", className: "Fighter" },
-      { character: "Axel Blackwood", player: "Larry McHale", species: "Unknown", className: "Unknown" },
     ],
   },
   WB: {

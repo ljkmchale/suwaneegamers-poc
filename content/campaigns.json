@@ -2357,10 +2357,6 @@
     ],
     "party": [
       {
-        "name": "Jett Blackwood",
-        "player": "Larry McHale"
-      },
-      {
         "name": "Bedet'Tul",
         "player": "Brian"
       },
@@ -2375,10 +2371,6 @@
       {
         "name": "Fosslenob Gripefoot",
         "player": "Michael Hewson"
-      },
-      {
-        "name": "Axel Blackwood",
-        "player": "Larry McHale"
       },
       {
         "name": "Cletus Rashgut",
