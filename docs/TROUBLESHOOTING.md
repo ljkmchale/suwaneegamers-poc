@@ -122,6 +122,18 @@ Claude Code CLI through the Agent SDK, using the owner's subscription.
 - The thinking sound is a second audio track from the agent and is **opt-in**
   (`MYRA_THINKING_SOUND=on`). Leave it off unless the orb is verified.
 
+### `Claude Code not found` although `claude.exe` is there
+- **Symptom:** `agent.log` shows `subscription warm-up failed: Claude Code not
+  found at: ...\_bundled\claude.exe`, and every turn is served by the API key.
+  The health page only shows plan usage as `unknown`.
+- **Cause (seen 2026-12-14):** the command line passed Windows' 32,767-character
+  limit (`WinError 206`), which the Agent SDK reports as a missing CLI. The
+  system prompt had been passed as an argument and outgrew it.
+- **Fix:** `claude_subscription.py` writes the prompt to a short-lived file and
+  passes `{"type": "file", "path": ...}`. Never pass large text to the CLI as an
+  argument.
+- **Check:** `agent.log` shows `Claude subscription warm-up primed the process`.
+
 ## Website and content
 
 ### A content edit does not appear

@@ -11,6 +11,7 @@ import asyncio
 import contextlib
 import json
 import time
+from pathlib import Path
 from typing import Any, ClassVar
 
 import pytest
@@ -64,6 +65,9 @@ class FakeClient:
 
     def __init__(self, options: Any, bridge: cs.ToolBridge, script: list[list[tuple]]) -> None:
         self.options = options
+        # Read now: the adapter deletes the prompt file once connected.
+        self.prompt_path = Path(options.system_prompt["path"])
+        self.system_prompt = self.prompt_path.read_text(encoding="utf-8")
         self.bridge = bridge
         self.script = script
         self.prompts: list[str] = []
@@ -186,6 +190,19 @@ async def lookup_thing(topic: str) -> str:
 
 
 @pytest.mark.asyncio
+async def test_long_instructions_go_by_file_not_command_line():
+    long_system = "Know this.\n" * 5000  # well past Windows' 32,767 characters
+    adapter = make_llm([[("text", "ok")]])
+    await drain(
+        adapter.chat(chat_ctx=ctx(("user", "hi"), system=long_system), conn_options=opts())
+    )
+    client = FakeClient.instances[0]
+    assert client.options.system_prompt["type"] == "file"
+    assert client.system_prompt == long_system.strip()
+    assert not client.prompt_path.exists()
+
+
+@pytest.mark.asyncio
 async def test_plain_turn_streams_text_and_usage():
     adapter = make_llm([[("text", "Hello"), ("text", " there.")]])
     text, calls, usage = await drain(
@@ -196,7 +213,7 @@ async def test_plain_turn_streams_text_and_usage():
     assert usage is not None and usage.completion_tokens == 5 and usage.prompt_tokens == 13
     client = FakeClient.instances[0]
     assert client.prompts == ["hi"]
-    assert client.options.system_prompt == SYSTEM  # no tools -> suffix not appended
+    assert client.system_prompt == SYSTEM  # no tools -> suffix not appended
 
 
 @pytest.mark.asyncio
@@ -211,7 +228,7 @@ async def test_builtin_tools_are_disabled_and_cli_env_is_clean():
     assert options.strict_mcp_config is True
     assert "Bash" in options.disallowed_tools
     assert options.allowed_tools == ["mcp__voice__lookup_thing"]
-    assert options.system_prompt.endswith("Tools are mcp__voice__*.")
+    assert FakeClient.instances[0].system_prompt.endswith("Tools are mcp__voice__*.")
     for name in ("ANTHROPIC_API_KEY", "ANTHROPIC_BASE_URL", "ANTHROPIC_AUTH_TOKEN"):
         assert options.env[name] == ""
 

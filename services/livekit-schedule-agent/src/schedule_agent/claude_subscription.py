@@ -604,13 +604,25 @@ class ClaudeSubscriptionLLM(llm.LLM):
     async def _open(self, system_text: str, schemas: list[dict[str, Any]]) -> _Session:
         bridge = ToolBridge()
         options = self._options(system_text, schemas, bridge)
-        if self._client_factory is not None:
-            client = self._client_factory(options, bridge)
-        else:
-            from claude_agent_sdk import ClaudeSDKClient
+        # The SDK puts a string prompt on the CLI's command line, and Windows caps
+        # that at 32,767 characters (WinError 206, which the SDK misreports as
+        # "Claude Code not found"). Hand it over as a file instead.
+        fd, prompt_path = tempfile.mkstemp(prefix="system-prompt-", suffix=".txt", dir=self._cwd)
+        try:
+            with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as prompt_file:
+                prompt_file.write(options.system_prompt)
+            options.system_prompt = {"type": "file", "path": prompt_path}
+            if self._client_factory is not None:
+                client = self._client_factory(options, bridge)
+            else:
+                from claude_agent_sdk import ClaudeSDKClient
 
-            client = ClaudeSDKClient(options=options)
-        await client.connect()
+                client = ClaudeSDKClient(options=options)
+            await client.connect()
+        finally:
+            # The CLI has read it once connected; it names members, so don't keep it.
+            with contextlib.suppress(OSError):
+                os.unlink(prompt_path)
         return _Session(
             client=client,
             bridge=bridge,
