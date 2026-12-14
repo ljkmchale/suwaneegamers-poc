@@ -134,6 +134,16 @@ Claude Code CLI through the Agent SDK, using the owner's subscription.
   argument.
 - **Check:** `agent.log` shows `Claude subscription warm-up primed the process`.
 
+### The first answer of a session is slow
+- **Cause (seen 2026-12-14):** warm-up offered a different tool set from the
+  first turn (LiveKit 1.9 adds `lk_agents_*` task tools), so the warmed Claude
+  session was thrown away. Another cause was every turn falling back from a
+  broken subscription (see the entry above).
+- **Fix:** `warm_thinking()` in `agent.py` offers `activity.tools`, the same list
+  a turn sends.
+- **Check:** the first `LLM metrics` line of a session shows
+  `prompt_cached_tokens` near `prompt_tokens`, not a few thousand short.
+
 ## Website and content
 
 ### A content edit does not appear

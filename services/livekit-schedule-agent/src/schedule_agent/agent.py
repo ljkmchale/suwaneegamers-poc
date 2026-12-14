@@ -3705,10 +3705,15 @@ class Myra(Agent):
         A no-op on the API-key path. The adapter still rebuilds itself if the
         instructions or tool set it sees on the first real turn differ.
         """
+        # Offer exactly what a turn will: LiveKit adds its own task tools on top of
+        # ours, and a different tool set makes the adapter rebuild the session,
+        # throwing the warm-up away on the visitor's first question.
+        activity = getattr(self, "_activity", None)
+        tools = llm.ToolContext(activity.tools).flatten() if activity else list(self.tools)
         candidates = getattr(self._thinking_llm, "_llm_instances", None) or [self._thinking_llm]
         for candidate in candidates:
             if isinstance(candidate, claude_sub.ClaudeSubscriptionLLM):
-                await candidate.warmup(str(self.instructions), list(self.tools))
+                await candidate.warmup(str(self.instructions), tools)
 
     def _note_serving_model(self, metrics: Any) -> None:
         label = str(getattr(metrics, "label", "") or "")

@@ -12,6 +12,7 @@ import contextlib
 import json
 import time
 from pathlib import Path
+from types import SimpleNamespace
 from typing import Any, ClassVar
 
 import pytest
@@ -598,3 +599,28 @@ async def test_failed_prime_marks_the_session_for_rebuild():
     finally:
         cs.asyncio.wait_for = cs_wait
     assert adapter._session is not None and adapter._session.dead
+
+
+@pytest.mark.asyncio
+async def test_warm_start_offers_the_tools_a_turn_will_send():
+    from schedule_agent.agent import Myra as Myra
+
+    @function_tool
+    async def added_by_livekit() -> str:
+        """A tool LiveKit appends to every turn."""
+        return ""
+
+    offered: list[str] = []
+
+    class Recorder(ClaudeSubscriptionLLM):
+        async def warmup(self, instructions: str, tools: list | None = None) -> None:
+            offered.extend(sorted(tool.id for tool in tools or []))
+
+    agent = SimpleNamespace(
+        _thinking_llm=Recorder(model="claude-haiku-4-5"),
+        _activity=SimpleNamespace(tools=[lookup_thing, added_by_livekit]),
+        instructions=SYSTEM,
+        tools=[lookup_thing],
+    )
+    await Myra.warm_thinking(agent)
+    assert offered == ["added_by_livekit", "lookup_thing"]
