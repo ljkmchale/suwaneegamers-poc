@@ -98,6 +98,20 @@ function PlayerPortrait({ player, own, sweepDelay = 0, compact = false }: { play
   return href ? <a className={`${styles.playerTop} ${styles.statsPortrait}`} href={href} target="_blank" rel="noopener noreferrer" aria-label={`${label} (opens in a new tab)`} title={label}>{portrait}</a> : <div className={styles.playerTop}>{portrait}</div>;
 }
 
+const professionPages: Record<string, string> = {
+  alchemy: "alchemy", blacksmithing: "blacksmithing", cooking: "cooking", enchanting: "enchanting",
+  engineering: "engineering", "first aid": "first-aid", fishing: "fishing", herbalism: "herbalism",
+  leatherworking: "leatherworking", mining: "mining", skinning: "skinning", tailoring: "tailoring",
+};
+
+// Links the profession name at the start of "Alchemy" or "Alchemy 205 / 225"; unknown text stays plain.
+function ProfessionText({ text }: { text: string }) {
+  const [, lead = "", name = "", rest = ""] = text.match(/^(\s*)([A-Za-z]+(?: Aid)?)(.*)$/i) ?? [];
+  const slug = professionPages[name.toLowerCase()];
+  if (!slug) return text;
+  return <>{lead}<a href={`https://azeroth.wiki/forever/professions/${slug}`} target="_blank" rel="noopener noreferrer" title={`${name} on Azeroth Wiki (opens in a new tab)`}>{name}</a>{rest}</>;
+}
+
 function CharacterFacts({ player, showLevel = false }: { player: WarcraftPlayer; showLevel?: boolean }) {
   return <dl className={styles.characterFacts}>
     <div><dt>Race</dt><dd>{player.race || "To be decided"}</dd></div>
@@ -105,8 +119,10 @@ function CharacterFacts({ player, showLevel = false }: { player: WarcraftPlayer;
     <div><dt>Specialization</dt><dd>{player.specialization || "To be decided"}</dd></div>
     <div><dt>Professions</dt><dd>
       {player.professionRanks?.trim()
-        ? <ul className={styles.professionRanks}>{player.professionRanks.split(/\r?\n/).filter(line => line.trim()).map((line, index) => <li key={index}>{line}</li>)}</ul>
-        : player.professions || "To be decided"}
+        ? <ul className={styles.professionRanks}>{player.professionRanks.split(/\r?\n/).filter(line => line.trim()).map((line, index) => <li key={index}><ProfessionText text={line} /></li>)}</ul>
+        : player.professions
+        ? player.professions.split("/").map((name, index) => <span key={index}>{index > 0 && " / "}<ProfessionText text={name.trim()} /></span>)
+        : "To be decided"}
     </dd></div>
     {showLevel && <div><dt>Level</dt><dd>{player.level || "To be decided"}</dd></div>}
   </dl>;

@@ -20,10 +20,10 @@ export function Professions() {
             <div>
               <h3 id="alchemy-recipes-heading">Alchemy recipes</h3>
               <p>Find ingredients, skill requirements, and where to learn recipes in WoW Forever.</p>
-              <a href="https://wowforevertalents.com/professions/alchemy/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">
+              <a href="https://azeroth.wiki/forever/professions/alchemy" target="_blank" rel="noopener noreferrer">
                 Browse Alchemy recipes <span aria-hidden="true">↗</span><span className="sr-only"> (opens in a new tab)</span>
               </a>
-              <p className={styles.professionSource}>Recipe reference · WoW Forever Talents</p>
+              <p className={styles.professionSource}>Recipe reference · Azeroth Wiki</p>
             </div>
           </article>
         </div>

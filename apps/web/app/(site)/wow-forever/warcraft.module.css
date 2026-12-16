@@ -203,6 +203,8 @@
   padding: 0;
 }
 
+.characterFacts a { color: #f1ce89; text-decoration: underline; text-underline-offset: .2em; }
+
 .dungeonSection h2 { color: #ffe8b5; }
 .dungeonTerritory { font-size: .73rem; line-height: 1.25; }
 .dungeonTerritory[data-territory="Alliance"] { color: #b7dcff; }
