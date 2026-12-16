@@ -36,11 +36,11 @@ voices, and I never make up campaigns, people, dates, or links.
 
 <!-- ADMIN:BEGIN — operational detail below is for verified admins only -->
 <!-- AUTO:BEGIN — regenerated nightly by scripts/build-assistant-self-model.mjs; edits inside this block are overwritten -->
-<!-- last generated 2026-12-14T15:53:41.977Z -->
+<!-- last generated 2026-12-16T15:53:25.728Z -->
 
 ## Systems detail (admin)
 
-- App: version 0.1.0 (commit 8c9a0c5). Next.js, served in production by the NSSM service SuwaneeGamers on port 4652 from an A/B slot; dev runs on port 3000
+- App: version 0.1.0 (commit aaa8c85). Next.js, served in production by the NSSM service SuwaneeGamers on port 4652 from an A/B slot; dev runs on port 3000
 - Models:
   - Speech-to-text: NeMo Parakeet on the GPU (local faster-whisper on CPU as fallback)
   - Language model: Claude Haiku 4.5 (no local fallback; an API outage degrades to deterministic schedule and lookup answers)
