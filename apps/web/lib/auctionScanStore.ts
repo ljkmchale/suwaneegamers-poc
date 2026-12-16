@@ -33,10 +33,57 @@ function db() {
       );
       CREATE INDEX IF NOT EXISTS idx_wow_auction_scans_realm ON wow_auction_scans (realm, faction, scanned_at);
       CREATE INDEX IF NOT EXISTS idx_wow_auction_prices_item ON wow_auction_prices (item_id, scan_id);
+      -- One row per item per Eastern day (that day's latest listing): all the daily chart reads.
+      CREATE TABLE IF NOT EXISTS wow_auction_daily (
+        realm TEXT NOT NULL COLLATE NOCASE,
+        faction TEXT NOT NULL COLLATE NOCASE,
+        day TEXT NOT NULL,
+        item_id INTEGER NOT NULL,
+        uploaded_by TEXT NOT NULL,
+        name TEXT NOT NULL,
+        quantity INTEGER NOT NULL,
+        low INTEGER NOT NULL,
+        median INTEGER NOT NULL,
+        observed_at INTEGER NOT NULL,
+        scan_id INTEGER NOT NULL,
+        PRIMARY KEY (realm, faction, day, item_id, uploaded_by)
+      );
+      CREATE TABLE IF NOT EXISTS wow_auction_daily_scans (scan_id INTEGER PRIMARY KEY);
     `);
     ready = true;
   }
   return conn;
+}
+
+/**
+ * Folds scans not yet summarized into wow_auction_daily, whoever wrote them.
+ * One transaction per scan, so a backlog never holds the write lock for long.
+ */
+export function rollUpAuctionDays(): number {
+  const conn = db();
+  const pending = conn.prepare(
+    `SELECT id, scanned_at AS scannedAt FROM wow_auction_scans
+      WHERE id NOT IN (SELECT scan_id FROM wow_auction_daily_scans) ORDER BY scanned_at, id`,
+  ).all() as { id: number; scannedAt: number }[];
+  if (!pending.length) return 0;
+
+  const upsert = conn.prepare(
+    `INSERT INTO wow_auction_daily (realm, faction, day, item_id, uploaded_by, name, quantity, low, median, observed_at, scan_id)
+     SELECT s.realm, s.faction, ?, p.item_id, s.uploaded_by, p.name, p.quantity, p.low, p.median, s.scanned_at, s.id
+       FROM wow_auction_scans s JOIN wow_auction_prices p ON p.scan_id = s.id
+      WHERE s.id = ?
+     ON CONFLICT (realm, faction, day, item_id, uploaded_by) DO UPDATE SET
+       name = excluded.name, quantity = excluded.quantity, low = excluded.low, median = excluded.median,
+       observed_at = excluded.observed_at, scan_id = excluded.scan_id
+     WHERE (excluded.observed_at, excluded.scan_id) > (observed_at, scan_id)`,
+  );
+  const done = conn.prepare("INSERT OR IGNORE INTO wow_auction_daily_scans (scan_id) VALUES (?)");
+  const fold = conn.transaction((scan: { id: number; scannedAt: number }) => {
+    upsert.run(easternDay.format(scan.scannedAt * 1000), scan.id);
+    done.run(scan.id);
+  });
+  for (const scan of pending) fold(scan);
+  return pending.length;
 }
 
 export type StoredScanSummary = { id: number; realm: string; faction: string; scannedAt: number; scannedBy: string; itemCount: number };
@@ -61,6 +108,7 @@ export function saveAuctionScan(scan: AuctionScan, uploadedBy: string): { id: nu
     for (const item of scan.items) insertPrice.run(scanId, item.itemId, item.name, item.quantity, item.low, item.median);
     return scanId;
   })();
+  rollUpAuctionDays();
   return { id, duplicate: false };
 }
 
@@ -91,19 +139,21 @@ export function auctionPriceHistory(realm: string, faction: string, days = 7, no
   const today = Date.parse(`${easternDay.format(nowMs)}T00:00:00Z`);
   const dayKeys = Array.from({ length: days }, (_, index) => new Date(today - (days - 1 - index) * dayMs).toISOString().slice(0, 10));
 
+  // Read the daily summary, never the raw hourly rows: there are millions of
+  // those, and this synchronous query would freeze the whole server.
+  rollUpAuctionDays();
   const rows = db().prepare(
-    `SELECT s.scanned_at AS scannedAt, p.item_id AS itemId, p.name, p.quantity, p.low, p.median
-       FROM wow_auction_scans s JOIN wow_auction_prices p ON p.scan_id = s.id
-      WHERE s.realm = ? COLLATE NOCASE AND s.faction = ? COLLATE NOCASE AND s.scanned_at >= ?
-        AND (? IS NULL OR s.uploaded_by = ?)
-      ORDER BY s.scanned_at ASC, s.id ASC`,
-  ).all(realm, faction, Math.floor((nowMs - (days + 1) * dayMs) / 1000), uploadedBy ?? null, uploadedBy ?? null) as
-    { scannedAt: number; itemId: number; name: string; quantity: number; low: number; median: number }[];
+    `SELECT day, observed_at AS scannedAt, item_id AS itemId, name, quantity, low, median
+       FROM wow_auction_daily
+      WHERE realm = ? AND faction = ? AND day BETWEEN ? AND ?
+        AND (? IS NULL OR uploaded_by = ?)
+      ORDER BY observed_at ASC, scan_id ASC`,
+  ).all(realm, faction, dayKeys[0], dayKeys[days - 1], uploadedBy ?? null, uploadedBy ?? null) as
+    { day: string; scannedAt: number; itemId: number; name: string; quantity: number; low: number; median: number }[];
 
   const items = new Map<number, PriceHistoryItem>();
   for (const row of rows) {
-    const index = dayKeys.indexOf(easternDay.format(row.scannedAt * 1000));
-    if (index < 0) continue;
+    const index = dayKeys.indexOf(row.day);
     const item = items.get(row.itemId) ?? { itemId: row.itemId, name: row.name, quantity: 0, low: row.low, observedAt: 0, prices: dayKeys.map(() => null) };
     item.prices[index] = row.median; // rows are oldest-first, so the latest scan of the day wins
     item.name = row.name;
@@ -115,48 +165,22 @@ export function auctionPriceHistory(realm: string, faction: string, days = 7, no
   return { days: dayKeys, items: [...items.values()].sort((a, b) => a.name.localeCompare(b.name) || a.itemId - b.itemId) };
 }
 
-/** Every hourly pull is kept this long; older days keep only what the daily chart reads. */
-const FULL_DETAIL_DAYS = 14;
-// Days further back than this were thinned by earlier runs.
-const THIN_LOOKBACK_DAYS = 30;
+/** Hourly price rows are kept this long. The chart reads wow_auction_daily, which keeps every day. */
+const HOURLY_DAYS = 3;
 
 /**
- * Removes price rows that auctionPriceHistory can never show: for a completed
- * Eastern day older than FULL_DETAIL_DAYS, a row is dropped when a later scan of
- * the same day, market and uploader lists the same item. Scan records stay, so a
- * re-upload is still recognized. Returns the number of rows removed.
+ * Removes hourly price rows older than HOURLY_DAYS, once their day is in the
+ * daily summary. Scan records stay, so a re-upload is still recognized.
+ * One scan per statement, so a large purge never holds the write lock for long.
+ * Returns the number of rows removed.
  */
 export function thinAuctionPrices(nowMs = Date.now()): number {
+  rollUpAuctionDays();
   const conn = db();
-  const cutoffDay = easternDay.format(nowMs - FULL_DETAIL_DAYS * dayMs);
   const scans = conn.prepare(
-    `SELECT id, realm, faction, uploaded_by AS uploadedBy, scanned_at AS scannedAt
-       FROM wow_auction_scans WHERE scanned_at >= ? AND scanned_at < ?
-      ORDER BY scanned_at DESC, id DESC`,
-  ).all(
-    Math.floor((nowMs - (FULL_DETAIL_DAYS + THIN_LOOKBACK_DAYS) * dayMs) / 1000),
-    Math.floor((nowMs - FULL_DETAIL_DAYS * dayMs) / 1000) + 86_400,
-  ) as { id: number; realm: string; faction: string; uploadedBy: string; scannedAt: number }[];
-
-  const remove = conn.prepare(
-    `DELETE FROM wow_auction_prices WHERE scan_id = ? AND item_id IN
-       (SELECT item_id FROM wow_auction_prices WHERE scan_id IN (SELECT value FROM json_each(?)))`,
-  );
-  return conn.transaction(() => {
-    const later = new Map<string, number[]>();
-    let removed = 0;
-    for (const scan of scans) { // newest first
-      const day = easternDay.format(scan.scannedAt * 1000);
-      if (day >= cutoffDay) continue;
-      const key = JSON.stringify([scan.realm.toLowerCase(), scan.faction.toLowerCase(), scan.uploadedBy, day]);
-      const newer = later.get(key);
-      if (newer) {
-        removed += remove.run(scan.id, JSON.stringify(newer)).changes;
-        newer.push(scan.id);
-      } else {
-        later.set(key, [scan.id]);
-      }
-    }
-    return removed;
-  })();
+    `SELECT id FROM wow_auction_scans
+      WHERE scanned_at < ? AND id IN (SELECT scan_id FROM wow_auction_daily_scans)`,
+  ).all(Math.floor((nowMs - HOURLY_DAYS * dayMs) / 1000)) as { id: number }[];
+  const remove = conn.prepare("DELETE FROM wow_auction_prices WHERE scan_id = ?");
+  return scans.reduce((removed, scan) => removed + remove.run(scan.id).changes, 0);
 }

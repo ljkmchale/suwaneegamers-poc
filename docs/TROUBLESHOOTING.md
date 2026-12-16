@@ -146,6 +146,15 @@ Claude Code CLI through the Agent SDK, using the owner's subscription.
 
 ## Website and content
 
+### Every page stalls, especially after someone opens WoW Forever
+- **Cause (seen 2026-12-14):** the auction-house section read all 30 days of
+  hourly prices (2.4M rows) per view. `better-sqlite3` is synchronous, so the
+  whole server froze for ~11s and images and other pages queued behind it. It
+  looks like a slow network: transfers stall while the server reports healthy.
+- **Fix:** the chart reads `wow_auction_daily` (one row per item per day), filled
+  by `rollUpAuctionDays()`. Never put a large synchronous query in a page render;
+  time it against the real database and summarize first.
+
 ### A content edit does not appear
 - Runtime reads `content_documents` in SQLite first, then the JSON file. After
   editing JSON run `pnpm content:sync-documents`, and check the DB row when the

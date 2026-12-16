@@ -17,8 +17,8 @@ const rowCount = () => (getDb().prepare(
 ).get(realm) as { n: number }).n;
 
 describe("thinAuctionPrices", () => {
-  it("drops only superseded rows on old days and leaves the chart unchanged", () => {
-    // An old day: item 2 is listed only by the earlier scan and must survive.
+  it("drops hourly rows older than 3 days and leaves the chart unchanged", () => {
+    // An old day: all its hourly rows go; the daily summary still charts it.
     scan("2026-06-05T14:00:00Z", [[1, 100], [2, 200]]);
     scan("2026-06-05T18:00:00Z", [[1, 110]]);
     // A recent day keeps every hourly pull.
@@ -30,7 +30,7 @@ describe("thinAuctionPrices", () => {
 
     thinAuctionPrices(now);
 
-    expect(rowCount()).toBe(4);
+    expect(rowCount()).toBe(2);
     expect(auctionPriceHistory(realm, "Alliance", 30, now)).toEqual(history);
     expect(thinAuctionPrices(now)).toBe(0);
   });

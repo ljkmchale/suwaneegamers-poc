@@ -309,9 +309,10 @@ before looking up scans. The Economy section is
 read-only. The existing `/api/wow-forever/auction-scan` accepts
 `SGAuctionScan.lua` or equivalent JSON from invitees and admins.
 `lib/auctionScanStore.ts` owns
-`wow_auction_scans` and `wow_auction_prices`. The hourly `wow-auctions` job thins
-price rows older than 14 days to the last one per item per day, which is all the
-chart reads (`thinAuctionPrices`). These records have no JSON mirror.
+`wow_auction_scans`, `wow_auction_prices` and `wow_auction_daily` (one row per
+item per Eastern day, kept permanently; the only table the chart reads). The
+hourly `wow-auctions` job deletes hourly price rows older than 3 days
+(`thinAuctionPrices`). These records have no JSON mirror.
 Re-uploading the same realm, faction, and timestamp is a no-op.
 For the North American PvP Alliance and Horde markets, the signed-in Economy
 page checks Blizzard's Forever listings and commodities feeds on access
