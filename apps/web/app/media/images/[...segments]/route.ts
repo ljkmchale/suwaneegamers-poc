@@ -1,6 +1,7 @@
 import fs from "fs";
 import path from "path";
 import { Readable } from "node:stream";
+import { isPublicImagePath } from "@/lib/publicMedia";
 
 // Site images live OUTSIDE public/ (in apps/web/media/images), so they are
 // never served as Next.js static assets. Static public files are snapshotted
@@ -43,7 +44,7 @@ const CONTENT_TYPES: Record<string, string> = {
 // That is exactly the bug this route was added to prevent, and it cannot be
 // expressed in next.config: a blanket rule there forces one directive onto
 // every status, including 404s.
-const SUCCESS_CACHE_CONTROL = "public, max-age=3600, must-revalidate";
+const PUBLIC_CACHE_CONTROL = "public, max-age=3600, must-revalidate";
 
 function notFound(): Response {
   return new Response("Not found", {
@@ -90,6 +91,14 @@ export async function GET(
 
   const contentType =
     CONTENT_TYPES[path.extname(filePath).toLowerCase()] ?? "application/octet-stream";
+
+  // The proxy only lets signed-in members reach files outside the public
+  // allowlist. Those responses must never be stored by a shared cache
+  // (Cloudflare caches images by extension), or the next anonymous request
+  // would be served the cached copy without ever reaching the proxy's check.
+  const SUCCESS_CACHE_CONTROL = isPublicImagePath(path.relative(IMAGE_ROOT, filePath))
+    ? PUBLIC_CACHE_CONTROL
+    : "private, max-age=3600, must-revalidate";
 
   const isVideo = contentType === "video/mp4";
   const range = isVideo && /^bytes=(\d*)-(\d*)$/.exec(request.headers.get("range")?.trim() ?? "");

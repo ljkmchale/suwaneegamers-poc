@@ -1,8 +1,16 @@
-import { NextResponse } from "next/server";
+import { NextResponse, type NextRequest } from "next/server";
+import { isVerifiedCloudflareRequest } from "@/lib/cloudflareSecurity";
 
 export const dynamic = "force-dynamic";
 
-export function GET() {
+// Build identity is for our own deploy checks, which call the origin directly.
+// A request that arrived through Cloudflare is the public internet, so it only
+// learns that the site is up — not the commit, branch or build time.
+export function GET(request: NextRequest) {
+  const headers = { "Cache-Control": "no-store, must-revalidate" };
+  if (isVerifiedCloudflareRequest(request.headers)) {
+    return NextResponse.json({ ok: true }, { headers });
+  }
   return NextResponse.json(
     {
       version: process.env.SUWANEE_BUILD_VERSION ?? "development",
@@ -13,6 +21,6 @@ export function GET() {
       builtAt: process.env.SUWANEE_BUILD_TIME ?? "unknown",
       environment: process.env.NODE_ENV ?? "unknown",
     },
-    { headers: { "Cache-Control": "no-store, must-revalidate" } },
+    { headers },
   );
 }

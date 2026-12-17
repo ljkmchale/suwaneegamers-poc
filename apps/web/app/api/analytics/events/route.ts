@@ -7,6 +7,8 @@ import {
 } from "@/lib/analytics";
 import { getUserSession, isSignedIn } from "@/lib/userSession";
 import { ACQUISITION_COOKIE } from "@/lib/authRedirect";
+import { allowRequest } from "@/lib/rateLimit";
+import { clientIpFromHeaders } from "@/lib/securityLog";
 
 export const dynamic = "force-dynamic";
 const ANALYTICS_SUPPRESSION_COOKIE = "sg-analytics-suppressed";
@@ -40,7 +42,22 @@ function readAcquisition(request: NextRequest) {
   }
 }
 
+// This beacon is reachable without signing in (it fires on the sign-in page), so
+// it is the one place an anonymous client can write to the database. Bound how
+// much any one client can send.
+const MAX_BODY_BYTES = 32 * 1024;
+const BEACONS_PER_MINUTE = 120;
+
 export async function POST(request: NextRequest) {
+  const declaredLength = Number(request.headers.get("content-length") ?? "0");
+  if (declaredLength > MAX_BODY_BYTES) {
+    return NextResponse.json({ error: "Payload too large" }, { status: 413 });
+  }
+  const clientKey = clientIpFromHeaders(request.headers) ?? "unknown";
+  if (!allowRequest(`beacon:${clientKey}`, BEACONS_PER_MINUTE, 60_000)) {
+    return NextResponse.json({ error: "Too many requests" }, { status: 429 });
+  }
+
   const origin = request.headers.get("origin");
   const forwardedHost = request.headers.get("x-forwarded-host") ?? request.headers.get("host");
   if (origin && forwardedHost) {

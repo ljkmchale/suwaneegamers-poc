@@ -5,6 +5,8 @@ const nextConfig: NextConfig = {
   serverExternalPackages: ["better-sqlite3", "@anthropic-ai/claude-agent-sdk"],
   distDir: process.env.NEXT_DIST_DIR || ".next",
   devIndicators: false,
+  // Don't advertise the framework to scanners.
+  poweredByHeader: false,
   experimental: {
     serverActions: {
       bodySizeLimit: "10mb",
@@ -27,7 +29,22 @@ const nextConfig: NextConfig = {
     // those route handlers' responses too and force the cacheable directive
     // onto 404s — which is exactly how a missing image stayed broken behind
     // Cloudflare even after a redeploy.
-    return [];
+    //
+    // The headers below are security-only and never touch Cache-Control, so they
+    // are safe on every path. No X-Frame-Options/CSP frame rule: this site is
+    // embedded by and embeds sibling *.suwaneegamers.net apps. HSTS omits
+    // includeSubDomains because some subdomains (kb.) are still plain http.
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "Permissions-Policy", value: "microphone=(self), camera=(), geolocation=(), payment=()" },
+          { key: "Strict-Transport-Security", value: "max-age=31536000" },
+        ],
+      },
+    ];
   },
 };
 

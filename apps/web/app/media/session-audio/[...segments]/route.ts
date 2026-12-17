@@ -34,7 +34,9 @@ const CONTENT_TYPES: Record<string, string> = {
 // (exactly the bug this route was added to prevent). These headers are set here
 // rather than in next.config so they can differ by status; a blanket
 // next.config rule would force the cacheable directive onto 404s too.
-const SUCCESS_CACHE_CONTROL = "public, max-age=3600, must-revalidate";
+// "private": recordings are member-only (the proxy checks sign-in), so a shared
+// cache such as Cloudflare must not keep a copy it could hand to a stranger.
+const SUCCESS_CACHE_CONTROL = "private, max-age=3600, must-revalidate";
 
 // A missing recording is almost always transient — the file simply hasn't been
 // synced from Drive yet. Never let a CDN cache the 404, or a stale "not found"

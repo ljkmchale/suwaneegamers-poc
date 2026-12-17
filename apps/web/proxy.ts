@@ -12,6 +12,7 @@ import {
 } from "@/lib/memberBlockReviewIdentity";
 import { ACQUISITION_COOKIE } from "@/lib/authRedirect";
 import { isCanadianSignInPath } from "@/lib/geoAccess";
+import { isPublicMediaUrlPath } from "@/lib/publicMedia";
 
 // Reachable without a signed-in visitor. Everything else — pages and APIs alike
 // — requires Google sign-in.
@@ -87,6 +88,8 @@ const GEO_BLOCK_EXEMPT_PATHS = [
 ];
 
 function isGeoBlockExempt(pathname: string): boolean {
+  // The sign-in gate's own artwork must load wherever the gate itself does.
+  if (isPublicMediaUrlPath(pathname)) return true;
   return GEO_BLOCK_EXEMPT_PATHS.some((entry) =>
     entry.endsWith("/") ? pathname.startsWith(entry) : pathname === entry,
   );
@@ -163,6 +166,30 @@ export async function proxy(request: NextRequest) {
         userAgent: request.headers.get("user-agent"),
       });
       if (isVerifiedCloudflareRequest(request.headers)) await automaticallyBlockThreat(ip);
+    }
+
+    // Media files and the image optimizer sit outside the page matcher's old
+    // exemptions, because photos of members and session recordings must not be
+    // fetchable by guessing a URL. Only the short public allowlist is open; the
+    // rest needs a signed-in session. Denied callers get a bare 404 (no redirect,
+    // no acquisition cookie) so the folder can't be enumerated.
+    if (anyAuthProviderConfigured() && (pathname.startsWith("/media/") || pathname === "/_next/image")) {
+      const sourceUrl = pathname === "/_next/image" ? request.nextUrl.searchParams.get("url") ?? "" : pathname;
+      if (!isPublicMediaUrlPath(sourceUrl)) {
+        const probe = NextResponse.next();
+        const [userSession, adminSession] = await Promise.all([
+          getIronSession<UserSessionData>(request, probe, USER_SESSION_OPTIONS),
+          getIronSession<AdminSessionData>(request, probe, SESSION_OPTIONS),
+        ]);
+        const member = isSignedIn(userSession) && !(userSession.email && isMemberBlocked(userSession.email));
+        if (!member && adminSession.isAdmin !== true) {
+          return new NextResponse("Not found", {
+            status: 404,
+            headers: { "Cache-Control": "no-store", "content-type": "text/plain; charset=utf-8" },
+          });
+        }
+      }
+      return NextResponse.next();
     }
 
     if (!anyAuthProviderConfigured() || isPublicPath(pathname)) {
@@ -306,5 +333,7 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!_next/|favicon\\.ico|images/|media/|fonts/).*)"],
+  // /media/ and /_next/image are deliberately NOT excluded: the proxy decides who
+  // may fetch member photos and session audio (see the media block above).
+  matcher: ["/((?!_next/(?!image)|favicon\\.ico|images/|fonts/).*)"],
 };
