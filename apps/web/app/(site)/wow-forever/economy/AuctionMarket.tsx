@@ -392,7 +392,11 @@ export function AuctionMarket({ storageKey, watchlistEndpoint, changesEndpoint, 
   }
 
   function showCatalog() {
+    // Start from the whole catalog: a leftover search, category or sort would otherwise keep filtering it.
     setWatchOnly(false);
+    setQuery("");
+    setCategory("");
+    setSort("catalog");
     setCatalogPage(0);
     setTab("catalog");
     tabButtons.current.catalog?.focus();

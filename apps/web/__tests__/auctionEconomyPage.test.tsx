@@ -124,4 +124,19 @@ describe("Auction House Economy with addon scans", () => {
     fireEvent.click(ticker().getByRole("button", { name: "Find items" }));
     expect(screen.getByRole("tabpanel", { name: "Find items" })).toBeVisible();
   });
+
+  it("clears the search, category and sort when Find items opens the catalog", () => {
+    render(<AuctionMarket storageKey="wow-forever-economy-v1:reset" market={sampleMarket} sampleCandles={sampleCandleSeries} />);
+    fireEvent.click(screen.getByRole("tab", { name: "Find items" }));
+    const panel = within(screen.getByRole("tabpanel", { name: "Find items" }));
+    fireEvent.change(panel.getByRole("searchbox", { name: "Search items" }), { target: { value: "zzz-no-such-item" } });
+    fireEvent.change(panel.getByRole("combobox", { name: "Sort items" }), { target: { value: "price-high" } });
+    expect(panel.getByText("No items match your search and category.")).toBeInTheDocument();
+
+    fireEvent.click(within(screen.getByRole("region", { name: "Your auction price ticker" })).getByRole("button", { name: "Find items" }));
+    expect(panel.getByRole("searchbox", { name: "Search items" })).toHaveValue("");
+    expect(panel.getByRole("combobox", { name: "Category" })).toHaveValue("");
+    expect(panel.getByRole("combobox", { name: "Sort items" })).toHaveValue("catalog");
+    expect(panel.queryByText("No items match your search and category.")).not.toBeInTheDocument();
+  });
 });
