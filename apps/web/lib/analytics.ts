@@ -2,6 +2,7 @@ import "server-only";
 
 import { analyticsVisitorToken, audienceSessions, analyticsPeriod, type AnalyticsAudience } from "@/lib/analyticsFilters";
 import { createHash } from "crypto";
+import { classifyUserAgent } from "@/lib/botDetection";
 import { getDb } from "@/lib/db";
 import { pruneExpired } from "@/lib/retention";
 import { classifySitePurpose, type UsagePurpose } from "@/lib/usagePurpose";
@@ -190,6 +191,8 @@ export interface AnalyticsDashboardData {
     acquisitionSource: string;
     acquisitionCampaign: string | null;
     country: string;
+    /** From the User-Agent at first beacon: Person, Search engine, Link preview or Bot. */
+    client: string;
   }>;
   people: Array<{
     visitorKey: string;
@@ -299,6 +302,12 @@ export function anonymizeSessionId(rawId: string): string {
   return createHash("sha256").update(`${secret}:${rawId}`).digest("hex");
 }
 
+const BOT_KIND_LABELS: Record<string, string> = {
+  search_engine: "Search engine",
+  link_preview: "Link preview",
+  bot: "Bot",
+};
+
 function safeReferrerHost(value: unknown): string | null {
   if (typeof value !== "string" || !value) return null;
   try {
@@ -388,6 +397,9 @@ export function recordUsageEvents(input: {
     : /mobile|iphone|android/i.test(ua)
       ? "mobile"
       : "desktop";
+  // A signed-in member is a person whatever their UA says; otherwise keep only
+  // the verdict, not the UA itself.
+  const botKind = visitorEmail ? null : classifyUserAgent(ua);
   const entryPath = input.events[0]?.path ?? "/";
   const acquisitionPath = cleanText(input.acquisition?.landingPath, 500);
   const utmSource = cleanText(input.acquisition?.utmSource, 100);
@@ -399,8 +411,8 @@ export function recordUsageEvents(input: {
 
   const insertSession = db.prepare(`
     INSERT INTO analytics_sessions
-      (session_id, first_seen_at, last_seen_at, entry_path, last_path, referrer_host, device_type, visitor_id, visitor_email, visitor_name, acquisition_path, utm_source, utm_medium, utm_campaign, country)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      (session_id, first_seen_at, last_seen_at, entry_path, last_path, referrer_host, device_type, visitor_id, visitor_email, visitor_name, acquisition_path, utm_source, utm_medium, utm_campaign, country, bot_kind)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     ON CONFLICT(session_id) DO NOTHING
   `);
   const updateIdentity = db.prepare(`
@@ -435,7 +447,7 @@ export function recordUsageEvents(input: {
   `);
 
   db.transaction(() => {
-    insertSession.run(sessionId, now, now, acquisitionPath ?? entryPath, entryPath, referrerHost, deviceType, visitorId, visitorEmail, visitorName, acquisitionPath, utmSource, utmMedium, utmCampaign, country);
+    insertSession.run(sessionId, now, now, acquisitionPath ?? entryPath, entryPath, referrerHost, deviceType, visitorId, visitorEmail, visitorName, acquisitionPath, utmSource, utmMedium, utmCampaign, country, botKind);
     // Backfill identity on sessions that started before sign-in resolved.
     updateIdentity.run(visitorId, visitorEmail, visitorName, sessionId);
     if (visitorEmail) {
@@ -1239,6 +1251,7 @@ export function getAnalyticsDashboardData(days: number, audience: AnalyticsAudie
       s.utm_medium,
       s.utm_campaign,
       s.country,
+      s.bot_kind,
       CASE WHEN (
         SELECT COUNT(*) FROM analytics_sessions AS lifetime
         WHERE COALESCE(lifetime.visitor_email, lifetime.visitor_id, lifetime.session_id)
@@ -1267,6 +1280,7 @@ export function getAnalyticsDashboardData(days: number, audience: AnalyticsAudie
     utm_medium: string | null;
     utm_campaign: string | null;
     country: string | null;
+    bot_kind: string | null;
     visitor_label: string;
     first_time_visitor: number;
   }>).map((row) => ({
@@ -1283,6 +1297,7 @@ export function getAnalyticsDashboardData(days: number, audience: AnalyticsAudie
     acquisitionSource: acquisitionLabel(row),
     acquisitionCampaign: row.utm_campaign,
     country: row.country ?? "Unknown",
+    client: BOT_KIND_LABELS[row.bot_kind ?? ""] ?? "Person",
   }));
 
   const people = (db.prepare(`

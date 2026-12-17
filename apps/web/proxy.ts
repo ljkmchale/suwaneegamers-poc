@@ -20,6 +20,8 @@ const PUBLIC_PATHS = [
   "/platform", // public, shareable tour linked from the sign-in gate
   "/terms-of-use", // must be readable before a visitor can consent at the gate
   "/privacy-policy", // privacy practices must be readable before Google sign-in
+  "/robots.txt", // crawlers must be able to read the rules before they index anything
+  "/sitemap.xml", // lists only the pages above that a signed-out visitor can read
   "/api/auth/", // the sign-in round trip
   "/api/analytics/events", // visit beacon; it also fires on the sign-in page
   "/api/myra/health/summary", // sanitized capability status used by Myra herself
@@ -77,6 +79,8 @@ const GEO_BLOCK_ALLOWED_COUNTRY = "US";
 const GEO_BLOCK_EXEMPT_PATHS = [
   "/terms-of-use",
   "/privacy-policy",
+  "/robots.txt",
+  "/sitemap.xml",
   "/api/version",
   "/api/myra/health/summary",
   ...MACHINE_PATHS,

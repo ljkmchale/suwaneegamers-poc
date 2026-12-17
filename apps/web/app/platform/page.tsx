@@ -9,7 +9,15 @@ export const metadata: Metadata = {
   title: "The Suwanee Gamers Platform",
   description:
     "Tour the living campaign platform behind Suwanee Gamers: Chronicles, Myra, the live Myrdae map, and tools built for Dungeon Masters.",
-  robots: { index: false, follow: false },
+  alternates: { canonical: "/platform" },
+  openGraph: {
+    title: "The Suwanee Gamers Platform",
+    description:
+      "Chronicles, Myra, the live Myrdae map, and tools built for Dungeon Masters.",
+    type: "website",
+    url: "/platform",
+  },
+  robots: { index: true, follow: true },
 };
 
 const WORLD_ROUTES = [

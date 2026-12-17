@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { loadTheme, type Theme } from "@/lib/theme";
+import { SITE_URL } from "@/lib/siteUrl";
 import "./fonts/fonts.css";
 import "./globals.css";
 
@@ -62,6 +63,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const siteName = theme.siteName ?? "Suwanee Gamers";
   const siteTagline = theme.siteTagline ?? "The World of Myrdae";
   return {
+    metadataBase: new URL(SITE_URL),
     title: { template: `%s | ${siteName}`, default: `${siteName} — ${siteTagline}` },
     description:
       "Eight campaigns. Four Dungeon Masters. One living world. The official campaign portal for Suwanee Gamers — explore the world of Myrdae, track campaigns, and follow upcoming sessions.",

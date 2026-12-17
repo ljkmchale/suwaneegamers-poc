@@ -223,6 +223,9 @@ function migrateSchema(db: Database.Database): void {
   addAnalyticsSessionColumn("utm_campaign");
   // Rough geolocation only: Cloudflare's cf-ipcountry header, never the raw IP.
   addAnalyticsSessionColumn("country");
+  // Verdict from the User-Agent (search_engine | link_preview | bot); NULL means
+  // it looked like a person. Never the raw UA string.
+  addAnalyticsSessionColumn("bot_kind");
 
   // Records which model answered each voice question. Historically this
   // distinguished Claude from the retired local fallback; today it is "claude"
@@ -638,7 +641,8 @@ function initializeSchema(db: Database.Database): void {
       utm_source TEXT,
       utm_medium TEXT,
       utm_campaign TEXT,
-      country TEXT
+      country TEXT,
+      bot_kind TEXT
     );
 
     CREATE TABLE IF NOT EXISTS analytics_events (
