@@ -175,7 +175,16 @@ export async function proxy(request: NextRequest) {
     // no acquisition cookie) so the folder can't be enumerated.
     if (anyAuthProviderConfigured() && (pathname.startsWith("/media/") || pathname === "/_next/image")) {
       const sourceUrl = pathname === "/_next/image" ? request.nextUrl.searchParams.get("url") ?? "" : pathname;
-      if (!isPublicMediaUrlPath(sourceUrl)) {
+      // Next's image optimizer fetches the source file itself, through this
+      // proxy, with an EMPTY header set: no cookies and no Host. It only does so
+      // after /_next/image has already been authorized above, so letting that
+      // one hop through is what keeps next/image working for members. A request
+      // from a real client (browser, Cloudflare, curl) always carries Host.
+      const optimizerSourceFetch =
+        pathname.startsWith("/media/")
+        && !request.headers.get("host")
+        && !isVerifiedCloudflareRequest(request.headers);
+      if (!optimizerSourceFetch && !isPublicMediaUrlPath(sourceUrl)) {
         const probe = NextResponse.next();
         const [userSession, adminSession] = await Promise.all([
           getIronSession<UserSessionData>(request, probe, USER_SESSION_OPTIONS),
