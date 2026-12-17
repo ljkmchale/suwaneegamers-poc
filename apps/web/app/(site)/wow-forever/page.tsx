@@ -15,6 +15,7 @@ import { DungeonProgress } from "./DungeonProgress";
 import { Professions } from "./Professions";
 import { completedWarcraftDungeons } from "@/lib/warcraftDungeonProgress";
 import { QuestDetails } from "./QuestDetails";
+import { RosterPopover } from "./RosterPopover";
 import { GearChallenge } from "./GearChallenge";
 import { CharacterEditor } from "./CharacterEditor";
 import { AddCharacter } from "./AddCharacter";
@@ -187,10 +188,7 @@ export default async function WarcraftPage({ searchParams }: { searchParams: Pro
           </p>}
         </div>
       </div>
-      {inLayer ? <details className={styles.rosterCharacterDetails}>
-        <summary>Character details</summary>
-        {facts}
-      </details> : facts}
+      {inLayer ? <RosterPopover title="Character details">{facts}</RosterPopover> : facts}
       {alt.character.trim() &&
         <><QuestDetails key={alt.character} groupId={source.id} player={alt.name} />{renderGearChallenge(source, alt)}</>}
       {(admin || own) && <CharacterEditor player={alt} groupId={source.id} altOwnerId={altOwnerId}
@@ -211,11 +209,10 @@ export default async function WarcraftPage({ searchParams }: { searchParams: Pro
         <span>Level <PlayerLevel player={player} /></span>
       </div>
     </div>
-    <details className={styles.rosterCharacterDetails}>
-      <summary>Character details</summary>
+    <RosterPopover title="Character details">
       <CharacterFacts player={player} />
       <HunterPet player={player} />
-    </details>
+    </RosterPopover>
     {player.character.trim() &&
       <><QuestDetails key={player.character} groupId={group.id} player={player.name} />{renderGearChallenge(group, player)}</>}
     {(admin || ownPlayers.includes(player.name)) && <CharacterEditor player={player} groupId={group.id} />}

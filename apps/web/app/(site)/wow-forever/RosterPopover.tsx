@@ -6,7 +6,7 @@ import styles from "./warcraft.module.css";
 export function RosterPopover({ title, className, onOpenChange, children }: {
   title: string;
   className?: string;
-  onOpenChange: (open: boolean) => void;
+  onOpenChange?: (open: boolean) => void;
   children: ReactNode;
 }) {
   const panelId = useId();
@@ -61,7 +61,7 @@ export function RosterPopover({ title, className, onOpenChange, children }: {
         if (event.target !== event.currentTarget) return;
         const shown = event.newState === "open";
         setOpen(shown);
-        onOpenChange(shown);
+        onOpenChange?.(shown);
       }}>
       <div className={styles.rosterPopoverHeader}>
         <strong>{title}</strong>
