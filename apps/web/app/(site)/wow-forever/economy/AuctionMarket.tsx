@@ -427,7 +427,9 @@ export function AuctionMarket({ storageKey, watchlistEndpoint, changesEndpoint, 
 
   const search = query.trim().toLowerCase();
   const isSample = market.source === "sample";
-  const featured = market.items.find(item => item.id === "2319") ?? market.items[0];
+  // Until an item is picked, show the first one being watched; Medium Leather is only the fallback.
+  const firstWatched = saved.map(id => market.items.find(item => item.id === id)).find(item => item);
+  const featured = firstWatched ?? market.items.find(item => item.id === "2319") ?? market.items[0];
   const selected = market.items.find(item => item.id === selectedId) ?? featured;
   const activeItemId = selected?.id;
   const hasInitialHistory = activeItemId === initialHistory?.itemId;

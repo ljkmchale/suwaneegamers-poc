@@ -125,6 +125,12 @@ describe("Auction House Economy with addon scans", () => {
     expect(screen.getByRole("tabpanel", { name: "Find items" })).toBeVisible();
   });
 
+  it("opens the chart on the first watched item instead of Medium Leather", () => {
+    localStorage.setItem("wow-forever-economy-v1:default", JSON.stringify(["copper-ore"]));
+    render(<AuctionMarket storageKey="wow-forever-economy-v1:default" market={sampleMarket} sampleCandles={sampleCandleSeries} />);
+    expect(within(screen.getByRole("tabpanel", { name: "Price chart" })).getByRole("heading", { name: "Copper Ore" })).toBeInTheDocument();
+  });
+
   it("clears the search, category and sort when Find items opens the catalog", () => {
     render(<AuctionMarket storageKey="wow-forever-economy-v1:reset" market={sampleMarket} sampleCandles={sampleCandleSeries} />);
     fireEvent.click(screen.getByRole("tab", { name: "Find items" }));
