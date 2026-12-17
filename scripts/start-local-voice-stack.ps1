@@ -10,7 +10,7 @@ $env:CUDA_VISIBLE_DEVICES = "-1"
 
 $repoRoot = Split-Path -Parent $PSScriptRoot
 $liveKitRoot = Join-Path $env:LOCALAPPDATA "SuwaneeGamers\LiveKit"
-$liveKitExe = Join-Path $liveKitRoot "1.13.4\livekit-server.exe"
+$liveKitExe = Join-Path $liveKitRoot "1.14.0\livekit-server.exe"
 $liveKitConfig = Join-Path $liveKitRoot "livekit.yaml"
 $speachesRoot = Join-Path $env:LOCALAPPDATA "SuwaneeGamers\Speaches\source"
 $agentRoot = Join-Path $repoRoot "services\livekit-schedule-agent"

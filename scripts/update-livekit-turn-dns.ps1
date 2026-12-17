@@ -79,7 +79,7 @@ if (Test-Path -LiteralPath $liveKitConfig) {
       [IO.File]::WriteAllText($liveKitConfig, $rewritten, [Text.UTF8Encoding]::new($false))
       Write-Output "LiveKit node_ip updated from $pinnedAddress to $publicAddress; restarting LiveKit."
 
-      $liveKitExe = Join-Path $env:LOCALAPPDATA "SuwaneeGamers\LiveKit\1.13.4\livekit-server.exe"
+      $liveKitExe = Join-Path $env:LOCALAPPDATA "SuwaneeGamers\LiveKit\1.14.0\livekit-server.exe"
       Get-Process livekit-server -ErrorAction SilentlyContinue | Stop-Process -Force
       Start-Sleep -Seconds 2
       Start-Process `
