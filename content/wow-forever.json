@@ -136,22 +136,15 @@
         },
         {
           "name": "Larry",
-          "character": "Xikar Lionmaine",
-          "className": "Hunter",
-          "race": "Night Elf",
-          "level": "30",
-          "professions": "Leatherworking / Skinning",
-          "specialization": "Beast Mastery (9 pts) / Marksmanship (11 pts) / Survival (1 pts)",
-          "professionRanks": "Leatherworking 102 / 150\nSkinning 215 / 300\nCooking 144 / 150\nFishing 165 / 225\nFirst Aid 18 / 75",
-          "armoryUrl": "https://worldofwarcraft.blizzard.com/en-us/forever/us/armory/character/xikar-lionmaine",
-          "image": "/media/images/wow-forever/characters/xikar-lionmaine-armory-f3a0a73346edc212.webp",
-          "pet": {
-            "name": "Meriki",
-            "family": "Cat",
-            "level": "29",
-            "image": "/media/images/wow-forever/characters/meriki-blizzard-v2.webp",
-            "sourceUrl": "https://render.worldofwarcraft.com/forever-us/npcs/zoom/creature-display-954.jpg"
-          }
+          "character": "Nibblix Netherwick",
+          "className": "Warlock",
+          "race": "Gnome",
+          "specialization": "Affliction (5 pts) / Demonology (1 pts) / Destruction (1 pts)",
+          "professions": "Alchemy / Herbalism",
+          "professionRanks": "Alchemy 90 / 150\nHerbalism 124 / 150\nCooking 140 / 150\nFishing 121 / 150\nFirst Aid 59 / 150",
+          "level": "16",
+          "image": "/media/images/wow-forever/characters/nibblix-netherwick-armory-db09e8357a756fca.webp",
+          "armoryUrl": "https://worldofwarcraft.blizzard.com/en-us/forever/us/armory/character/nibblix-netherwick"
         },
         {
           "name": "Emma",
@@ -230,7 +223,6 @@
       },
       "dungeonCompletions": {
         "hall-of-thanes": [
-          "Larry",
           "Chip",
           "Lesley",
           "Sean",
@@ -238,7 +230,6 @@
           "Evelyn"
         ],
         "deadmines": [
-          "Larry",
           "Sean",
           "Lesley",
           "Chip",
@@ -249,7 +240,6 @@
           "Chip",
           "Lesley",
           "Sean",
-          "Larry",
           "Emma",
           "Evelyn"
         ],
@@ -264,16 +254,13 @@
         ],
         "the-stockade": [
           "character:cerenia shadethorn",
-          "character:xikar lionmaine",
           "character:eve everlast"
         ],
         "excavation-site-wetlands": [
-          "character:xikar lionmaine",
           "character:eve everlast"
         ],
         "city-of-dalaran": [
           "character:eve everlast",
-          "character:xikar lionmaine",
           "character:cerenia shadethorn"
         ],
         "razorfen-kraul": [
@@ -433,18 +420,25 @@
           "professions": ""
         },
         {
-          "name": "Nibblix Netherwick",
-          "character": "Nibblix Netherwick",
+          "name": "Xikar Lionmaine",
           "ownerName": "Larry",
-          "className": "Warlock",
-          "level": "16",
           "ownerProfileId": "390a0a45aadcfeb14b33989c",
-          "professions": "Alchemy / Herbalism",
-          "armoryUrl": "https://worldofwarcraft.blizzard.com/en-us/forever/us/armory/character/nibblix-netherwick",
-          "race": "Gnome",
-          "specialization": "Affliction (5 pts) / Demonology (1 pts) / Destruction (1 pts)",
-          "professionRanks": "Alchemy 90 / 150\nHerbalism 124 / 150\nCooking 140 / 150\nFishing 121 / 150\nFirst Aid 59 / 150",
-          "image": "/media/images/wow-forever/characters/nibblix-netherwick-armory-db09e8357a756fca.webp"
+          "character": "Xikar Lionmaine",
+          "className": "Hunter",
+          "race": "Night Elf",
+          "specialization": "Beast Mastery (9 pts) / Marksmanship (11 pts) / Survival (1 pts)",
+          "professions": "Leatherworking / Skinning",
+          "professionRanks": "Leatherworking 102 / 150\nSkinning 215 / 300\nCooking 144 / 150\nFishing 165 / 225\nFirst Aid 18 / 75",
+          "level": "30",
+          "image": "/media/images/wow-forever/characters/xikar-lionmaine-armory-f3a0a73346edc212.webp",
+          "armoryUrl": "https://worldofwarcraft.blizzard.com/en-us/forever/us/armory/character/xikar-lionmaine",
+          "pet": {
+            "name": "Meriki",
+            "family": "Cat",
+            "level": "29",
+            "image": "/media/images/wow-forever/characters/meriki-blizzard-v2.webp",
+            "sourceUrl": "https://render.worldofwarcraft.com/forever-us/npcs/zoom/creature-display-954.jpg"
+          }
         },
         {
           "name": "Falora Windseek",
@@ -507,10 +501,12 @@
       "partyName": "Azeroth Explorers",
       "dungeonCompletions": {
         "hall-of-thanes": [
-          "character:rochelle rivengale"
+          "character:rochelle rivengale",
+          "character:xikar lionmaine"
         ],
         "excavation-site-wetlands": [
-          "character:rochelle rivengale"
+          "character:rochelle rivengale",
+          "character:xikar lionmaine"
         ],
         "blackfathom-deeps": [
           "character:rochelle rivengale"
@@ -519,16 +515,20 @@
           "character:rochelle rivengale"
         ],
         "the-stockade": [
-          "character:rochelle rivengale"
+          "character:rochelle rivengale",
+          "character:xikar lionmaine"
         ],
         "wailing-caverns": [
-          "character:rochelle rivengale"
+          "character:rochelle rivengale",
+          "character:xikar lionmaine"
         ],
         "deadmines": [
-          "character:rochelle rivengale"
+          "character:rochelle rivengale",
+          "character:xikar lionmaine"
         ],
         "city-of-dalaran": [
-          "character:rochelle rivengale"
+          "character:rochelle rivengale",
+          "character:xikar lionmaine"
         ]
       }
     }
