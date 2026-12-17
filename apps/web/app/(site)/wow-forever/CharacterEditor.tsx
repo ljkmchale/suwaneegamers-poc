@@ -4,6 +4,7 @@ import { useActionState } from "react";
 import type { WarcraftPlayer } from "@/lib/wowForever";
 import { updateWarcraftCharacter, type CharacterSaveState } from "./actions";
 import { AltVisibility } from "./AltVisibility";
+import { MakeMain } from "./MakeMain";
 import styles from "./warcraft.module.css";
 
 export function CharacterEditor({ player, groupId = "group-a", altOwnerId, ownerOptions, canHideAlt }: {
@@ -33,6 +34,7 @@ export function CharacterEditor({ player, groupId = "group-a", altOwnerId, owner
       <p role={state.error ? "alert" : "status"}>{state.error || state.success}</p>
       <button disabled={pending}>{pending ? "Saving…" : "Save character"}</button>
     </form>
+    {canHideAlt && <MakeMain player={player} groupId={groupId} />}
     {canHideAlt && <AltVisibility player={player} />}
   </details>;
 }

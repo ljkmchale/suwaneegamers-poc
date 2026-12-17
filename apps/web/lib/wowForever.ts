@@ -1,5 +1,6 @@
 import { readContent, writeContent } from "@/lib/contentFiles";
 import type { WarcraftServiceStatus } from "./warcraftServiceStatus";
+import { warcraftDungeonCharacterKey } from "./warcraftDungeonProgress";
 
 export type WarcraftPet = { name: string; family: string; level: string; image: string; sourceUrl: string };
 export type WarcraftPlayer = { name: string; ownerName?: string; hidden?: boolean; character: string; className: string; race?: string; specialization?: string; professions?: string; professionRanks?: string; faction?: string; gender?: string; level: string; image?: string; armoryUrl?: string; ownerProfileId?: string; rosterOnly?: true; pet?: WarcraftPet };
@@ -76,6 +77,60 @@ export function warcraftRoster(group: WarcraftGroup, altGroup?: WarcraftGroup) {
     }
   }
   return { cards: primary.map(player => ({ player, alternates: alternatesByName.get(player.name) ?? [] })), unassigned };
+}
+
+// Everything that describes the character itself. Who owns the entry, and its place on the roster, never moves.
+const characterFields = ["character", "className", "race", "specialization", "professions", "professionRanks", "faction", "gender", "level", "image", "armoryUrl", "pet"] as const;
+
+/**
+ * Make an alt its owner's main character and demote the current main to an alt in its place.
+ * The two roster entries trade character details; each keeps its owner, visibility and slot, so
+ * the party roster, ownership checks and armory sync need no changes. Dungeon clears follow the characters.
+ */
+export function swapWarcraftMain(hub: WarcraftHub, altGroupId: string, altName: string): { error: string } | { newMain: string; oldMain: string } {
+  const groups = warcraftGroups(hub);
+  hub.groups = groups;
+  const mainGroup = groups.find(group => group.id === "group-a");
+  const altGroup = groups.find(group => group.id === altGroupId);
+  const alt = altGroup?.players.find(player => player.name === altName);
+  if (!mainGroup || !altGroup || !alt) return { error: "Alternate character not found." };
+  if (alt.hidden) return { error: "Restore this alt before making it your main." };
+  if (!alt.character.trim()) return { error: "Name this character before making it your main." };
+  const ownerId = warcraftPlayerOwner(altGroup, alt);
+  const ownerName = ownerId ? mainGroup.members[ownerId] : undefined;
+  const main = ownerName ? mainGroup.players.find(player => player.name === ownerName && !player.ownerProfileId) : undefined;
+  if (!ownerName || !main) return { error: "This alt has no main character to swap with." };
+  if (main === alt) return { error: "That character is already the main." };
+
+  const oldMain = main.character.trim();
+  const newMain = alt.character.trim();
+  const mainDetails = Object.fromEntries(characterFields.map(key => [key, main[key]]));
+  const altDetails = Object.fromEntries(characterFields.map(key => [key, alt[key]]));
+
+  // Dungeon clears: the main is credited by player name (older records) or character key, an alt by character key.
+  const mainKey = warcraftDungeonCharacterKey(oldMain);
+  const altKey = warcraftDungeonCharacterKey(newMain);
+  for (const dungeon of new Set([...Object.keys(mainGroup.dungeonCompletions ?? {}), ...Object.keys(altGroup.dungeonCompletions ?? {})])) {
+    const mainList = new Set(mainGroup.dungeonCompletions?.[dungeon] ?? []);
+    const altList = altGroup === mainGroup ? mainList : new Set(altGroup.dungeonCompletions?.[dungeon] ?? []);
+    const oldMainDone = !!oldMain && (mainList.has(mainKey) || mainList.has(main.name));
+    const newMainDone = altList.has(altKey) || altList.has(alt.name);
+    mainList.delete(mainKey); mainList.delete(main.name); altList.delete(altKey); altList.delete(alt.name);
+    if (newMainDone) mainList.add(altKey);
+    if (oldMainDone) altList.add(mainKey);
+    if (mainList.size || mainGroup.dungeonCompletions?.[dungeon]) (mainGroup.dungeonCompletions ??= {})[dungeon] = [...mainList];
+    if (altGroup !== mainGroup && (altList.size || altGroup.dungeonCompletions?.[dungeon])) (altGroup.dungeonCompletions ??= {})[dungeon] = [...altList];
+  }
+
+  for (const key of characterFields) {
+    delete (main as Record<string, unknown>)[key];
+    delete (alt as Record<string, unknown>)[key];
+  }
+  Object.assign(main, altDetails);
+  if (oldMain) Object.assign(alt, mainDetails, { name: oldMain });
+  else altGroup.players.splice(altGroup.players.indexOf(alt), 1);
+  for (const player of [main, alt]) for (const key of characterFields) if (player[key] === undefined) delete (player as Record<string, unknown>)[key];
+  return { newMain, oldMain };
 }
 
 export function getWarcraftHub(): WarcraftHub {

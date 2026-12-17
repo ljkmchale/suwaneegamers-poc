@@ -4,7 +4,7 @@ import { warcraftDungeons } from "@/lib/warcraftDungeons";
 import { warcraftDungeonCharacterKey } from "@/lib/warcraftDungeonProgress";
 import { revalidatePath } from "next/cache";
 import { requireAdmin } from "@/lib/adminAuth";
-import { getWarcraftHub, ownsWarcraftPlayer, saveWarcraftHub, warcraftGroups, warcraftAltGroupId } from "@/lib/wowForever";
+import { getWarcraftHub, ownsWarcraftPlayer, saveWarcraftHub, swapWarcraftMain, warcraftGroups, warcraftAltGroupId } from "@/lib/wowForever";
 import { getAdminSession } from "@/lib/adminSession";
 import { getUserSession } from "@/lib/userSession";
 import { getWarcraftProfileId } from "@/lib/warcraftInvitations";
@@ -46,6 +46,27 @@ export async function setWarcraftAltHidden(_previous: CharacterSaveState, data: 
     revalidatePath("/wow-forever");
   }
   return { success: hidden ? `${character} is hidden.` : `${character} is back on the roster.` };
+}
+
+export async function setWarcraftMainCharacter(_previous: CharacterSaveState, data: FormData): Promise<CharacterSaveState> {
+  const [admin, user] = await Promise.all([getAdminSession(), getUserSession()]);
+  const hub = getWarcraftHub();
+  hub.groups = warcraftGroups(hub);
+  const groupId = field(data, "groupId", 80);
+  const name = field(data, "player", 80);
+  const group = hub.groups.find(item => item.id === groupId);
+  const alt = group?.players.find(player => player.name === name);
+  const mainGroup = hub.groups.find(item => item.id === "group-a");
+  const profileId = getWarcraftProfileId(user.email);
+  if (!group || !alt || (!admin.isAdmin &&
+      (!user.email || isMemberBlocked(user.email) || !ownsWarcraftPlayer(group, alt, profileId, mainGroup)))) {
+    return { error: "You can only change the main character for your own alts." };
+  }
+  const result = swapWarcraftMain(hub, groupId, name);
+  if ("error" in result) return { error: result.error };
+  saveWarcraftHub(hub);
+  revalidatePath("/wow-forever");
+  return { success: `${result.newMain} is now the main character.${result.oldMain ? ` ${result.oldMain} moved to the alts.` : ""}` };
 }
 
 export async function addWarcraftCharacter(_previous: CharacterAddState, data: FormData): Promise<CharacterAddState> {
